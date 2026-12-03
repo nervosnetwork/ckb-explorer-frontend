@@ -1293,6 +1293,7 @@ export const TestnetContractHashTags: ContractHashTag[] = [
     txHashes: [
       '0xe3c204947c3f457410af242747146b3330a05d9f02d095b2636ac9368a3acce4-0',
       '0x1d791fd5f8edfa9199346ff8ec19d0d341a3adb4f43c26ea32a4d59b94fc1eab-0',
+      '0x188d2103c980b03d5eca008f30686e2fb92c34894467431b08e557971ca3cd93-0',
     ],
     depType: 'code',
     hashType: 'type',
@@ -1312,6 +1313,7 @@ export const TestnetContractHashTags: ContractHashTag[] = [
     txHashes: [
       '0x03507c8cbe51212d10bda95575a121afeccdbe156366c7a6db95a3e90878b0fc-0',
       '0x279ab20ee45be9a58be6cb5cfecfc16d368ca03b62e6f115f48a55e0bb161e40-0',
+      '0x912da7b9e3deae2c4132e28a665b1631746ce90e73da36bfa5c01d8a91a1e021-0',
     ],
     depType: 'code',
     hashType: 'type',
