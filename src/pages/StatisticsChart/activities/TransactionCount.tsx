@@ -2,7 +2,6 @@ import { useState } from 'react'
 import BigNumber from 'bignumber.js'
 import dayjs from 'dayjs'
 import type { EChartsOption } from 'echarts'
-import type { YAXisOption } from 'echarts/types/dist/shared'
 import { TFunction, useTranslation } from 'react-i18next'
 import { DATA_ZOOM_CONFIG, assertIsArray, handleAxis } from '../../../utils/chart'
 import { tooltipColor, tooltipWidth, SmartChartPage } from '../common'
@@ -64,13 +63,12 @@ const useOption =
       ],
       yAxis: [
         {
-          ...(type === 'log' ? { logBase: 10 } : { scale: true }),
+          ...(type === 'log' ? { type: 'log' as const, logBase: 10 } : { type: 'value' as const, scale: true }),
           position: 'left',
           name:
             isMobile || isThumbnail
               ? ''
               : `${t('statistic.transaction_count')} ${t(type === 'log' ? 'statistic.log' : '')}`,
-          type: type === 'log' ? 'log' : 'value',
           axisLine: {
             lineStyle: {
               color: chartColor.colors[0],
@@ -78,7 +76,7 @@ const useOption =
           },
           axisLabel: {
             formatter: (value: number) => handleAxis(new BigNumber(value)),
-          } as YAXisOption['axisLabel'],
+          },
         },
       ],
       series: [
