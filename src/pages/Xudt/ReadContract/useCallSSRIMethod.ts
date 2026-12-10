@@ -117,8 +117,7 @@ export function useCallSSRIMethod() {
               if (!param.value) return '0x'
               return ccc.ScriptVec.encode(param.value.map(scriptAmount => scriptAmount.script))
             case ReadContractParameterType.Tx:
-              if (!param.value) return '0x'
-              return ccc.Transaction.encode(param.value)
+              return param.value || '0x'
             case ReadContractParameterType.Byte32:
               if (!param.value) return '0x'
               return ccc.mol.Byte32.encode(param.value)
