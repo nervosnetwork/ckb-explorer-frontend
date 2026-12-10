@@ -1,7 +1,6 @@
 import { scriptToHash } from '@nervosnetwork/ckb-sdk-utils'
 import classNames from 'classnames'
-import { Trans, useTranslation } from 'react-i18next'
-import { TFunction } from 'i18next'
+import { TFunction, Trans, useTranslation } from 'react-i18next'
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react'
 import type { NFTCollection } from '../../services/ExplorerService'
 import { Link } from '../../components/Link'
