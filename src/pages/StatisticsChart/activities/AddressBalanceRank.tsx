@@ -84,7 +84,6 @@ const useOption = () => {
           name: isMobile || isThumbnail ? '' : `${t('statistic.balance_ranking')} ${t('statistic.log')}`,
           type: 'log',
           logBase: 10,
-          scale: true,
           axisLine: {
             lineStyle: {
               color: chartColor.colors[0],
