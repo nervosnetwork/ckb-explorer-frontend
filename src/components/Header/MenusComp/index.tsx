@@ -13,7 +13,7 @@ import { IS_MAINNET } from '../../../constants/common'
 import { ReactComponent as MenuIcon } from './menu.svg'
 import { ReactComponent as NewIcon } from './new.svg'
 import { useCKBNode } from '../../../hooks/useCKBNode'
-import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber } from './icons'
+import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, Quantum } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
 
@@ -134,6 +134,12 @@ const useMenuDataList = () => {
       name: t('navbar.fee_rate'),
       url: '/fee-rate-tracker',
       icon: <FeeRate />,
+    },
+    {
+      type: LinkType.Inner,
+      name: t('navbar.quantum'),
+      url: '/quantum',
+      icon: <Quantum />,
     },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]

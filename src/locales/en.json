@@ -234,7 +234,8 @@
       "fiber_network": "Fiber Network",
       "fiber_statistics": "Statistics",
       "fiber_graph_nodes": "Graph Nodes",
-      "coins": "UDT"
+      "coins": "UDT",
+      "quantum": "Quantum"
     },
     "banner": {
       "fiber_title": "Fiber Network is making Satoshi’s vision a reality",
@@ -1331,6 +1332,29 @@
     "notes": {
       "titlepre": "Legacy browser ends Jan 31. If you use the legacy API, migrate via ",
       "titlenext": " to avoid disruption"
+    },
+    "quantum": {
+      "title": "CKB Quantum-Resistant Adoption",
+      "subtitle": "How much circulating CKB is secured by the SPHINCS+ quantum-resistant lock",
+      "ratio_label": "of circulating supply",
+      "sphincs_capacity": "CKB under SPHINCS+",
+      "circulating_supply": "Circulating supply",
+      "addresses": "Funded addresses",
+      "live_cells": "Live cells",
+      "dao_capacity": "of it in Nervos DAO",
+      "trend": "Adoption trend",
+      "range_30d": "30d",
+      "range_90d": "90d",
+      "range_all": "All",
+      "no_history": "No snapshots yet (one is written daily at 00:20)",
+      "check_address": "Check an address",
+      "address_placeholder": "Enter a CKB address",
+      "check": "Check",
+      "invalid_address": "Invalid address",
+      "safe": "Quantum-resistant (SPHINCS+)",
+      "not_safe": "Not quantum-resistant (secp256k1)",
+      "balance": "Balance",
+      "load_failed": "Failed to load data"
     }
   }
 }

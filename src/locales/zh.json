@@ -242,7 +242,8 @@
       "fiber_network": "Fiber Network",
       "fiber_statistics": "总览",
       "fiber_graph_nodes": "节点",
-      "coins": "UDT"
+      "coins": "UDT",
+      "quantum": "抗量子"
     },
     "banner": {
       "fiber_title": "Fiber Network 不忘初心",
@@ -688,7 +689,6 @@
           "description": "此 Cell 是一个部署脚本，包含了一个新的智能合约或协议。"
         },
         "timelock": {
-          "description": "此 Cell 受时间锁限制。",
           "description": "此 Cell 受时间锁限制，这意味着在 {{time}} 之前无法使用"
         },
         "since_locked": {
@@ -1292,6 +1292,29 @@
     "notes": {
       "titlepre": "旧版浏览器1月底将停止服务，使用原浏览器 API 的伙伴请尽快通过 ",
       "titlenext": " 对接新的API，避免业务受影响。"
+    },
+    "quantum": {
+      "title": "CKB 抗量子采用率",
+      "subtitle": "有多少流通中的 CKB 已使用 SPHINCS+ 抗量子签名锁保护",
+      "ratio_label": "占流通总量",
+      "sphincs_capacity": "采用 SPHINCS+ 的 CKB",
+      "circulating_supply": "流通中的 CKB 总量",
+      "addresses": "有余额的地址",
+      "live_cells": "未花费的 Cell",
+      "dao_capacity": "其中位于 Nervos DAO",
+      "trend": "采用趋势",
+      "range_30d": "30 天",
+      "range_90d": "90 天",
+      "range_all": "全部",
+      "no_history": "还没有历史快照（部署后每天 00:20 生成一条）",
+      "check_address": "查询地址的锁",
+      "address_placeholder": "输入 CKB 地址",
+      "check": "查询",
+      "invalid_address": "地址无效",
+      "safe": "抗量子（SPHINCS+）",
+      "not_safe": "可被量子计算攻击（secp256k1 等）",
+      "balance": "余额",
+      "load_failed": "数据加载失败"
     }
   }
 }

@@ -42,6 +42,7 @@ const Xudts = lazy(() => import('../pages/Xudts'))
 const Xudt = lazy(() => import('../pages/Xudt'))
 const XudtExport = lazy(() => import('../pages/XudtExport'))
 const Halving = lazy(() => import('../pages/Halving'))
+const Quantum = lazy(() => import('../pages/Quantum'))
 const DifficultyHashRateChart = lazy(() => import('../pages/StatisticsChart/mining/DifficultyHashRate'))
 const DifficultyUncleRateEpochChart = lazy(() => import('../pages/StatisticsChart/mining/DifficultyUncleRateEpoch'))
 const DifficultyChart = lazy(() => import('../pages/StatisticsChart/mining/Difficulty'))
@@ -105,6 +106,10 @@ const routes: RouteProps[] = [
   {
     path: '/halving',
     component: Halving,
+  },
+  {
+    path: '/quantum',
+    component: Quantum,
   },
   {
     path: '/block/list',

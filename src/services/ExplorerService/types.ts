@@ -425,6 +425,40 @@ export interface RGBCells {
 
 // new types
 
+export namespace QuantumStats {
+  // Capacity values come back as shannon strings, like every other v2 capacity field.
+  export interface Current {
+    sphincsCapacity: string
+    sphincsDaoCapacity: string
+    sphincsLiveCellsCount: number
+    sphincsAddressesCount: number
+    circulatingSupply: string
+    circulationRatio: string
+    updatedAt: string
+  }
+
+  export interface HistoryItem {
+    statDate: string
+    sphincsCapacity: string
+    sphincsDaoCapacity: string
+    sphincsAddressesCount: number
+    sphincsLiveCellsCount: number
+    circulatingSupply: string
+    circulationRatio: string
+  }
+
+  export interface AddressInfo {
+    address: string
+    codeHash: string
+    hashType: string
+    args: string
+    quantumResistant: boolean
+    balance: string
+    liveCellsCount: number
+    daoDeposit: string
+  }
+}
+
 export namespace FeeRateTracker {
   export interface TransactionFeeRate {
     id: number
