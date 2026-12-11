@@ -6,5 +6,6 @@ import { ReactComponent as Charts } from './Charts.svg'
 import { ReactComponent as Fiber } from './Fiber.svg'
 import { ReactComponent as Faucet } from './Faucet.svg'
 import { ReactComponent as FeeRate } from './FeeRate.svg'
+import { ReactComponent as Quantum } from './Quantum.svg'
 
-export { Fiber, NervosDao, RGBPP, Faucet, Charts, Home, Assets, FeeRate }
+export { Fiber, NervosDao, RGBPP, Faucet, Charts, Home, Assets, FeeRate, Quantum }

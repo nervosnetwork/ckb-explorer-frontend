@@ -1,0 +1,164 @@
+.container {
+  padding: 24px 0 48px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.subtitle {
+  margin: 8px 0 24px;
+  color: #999;
+}
+
+.hero {
+  padding: 24px;
+  border-radius: 16px;
+  background: #26282f;
+  text-align: center;
+}
+
+.heroValue {
+  font-size: 56px;
+  font-weight: 700;
+  color: #0ff082;
+}
+
+.heroLabel {
+  margin-top: 4px;
+  color: #999;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #26282f;
+}
+
+.cardLabel {
+  color: #999;
+  font-size: 13px;
+}
+
+.cardValue {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ranges {
+  display: flex;
+  gap: 8px;
+}
+
+.range,
+.rangeActive {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #565a6a;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.rangeActive {
+  border-color: #00a7f1;
+  color: #00a7f1;
+}
+
+.chart {
+  width: 100%;
+  height: 160px;
+  margin-top: 16px;
+  background: #26282f;
+  border-radius: 12px;
+}
+
+.empty,
+.error {
+  color: #999;
+  margin-top: 12px;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+
+  input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #565a6a;
+    background: #2e3038;
+    color: #fff;
+  }
+
+  button {
+    padding: 0 18px;
+    border-radius: 8px;
+    border: none;
+    background: #00aefc;
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+.addressResult {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #26282f;
+
+  dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 6px 12px;
+    margin: 12px 0 0;
+  }
+
+  dt {
+    color: #999;
+  }
+
+  dd {
+    margin: 0;
+    word-break: break-all;
+  }
+}
+
+.mono {
+  font-family: 'Cascadia Mono', monospace;
+  font-size: 12.5px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #7f1d1d;
+  color: #fecaca;
+
+  &[data-safe='true'] {
+    background: #064e3b;
+    color: #6ce37c;
+  }
+}

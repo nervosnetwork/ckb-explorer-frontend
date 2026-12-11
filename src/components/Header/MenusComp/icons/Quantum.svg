@@ -1,0 +1,13 @@
+<svg width="28" height="29" viewBox="0 0 28 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 2.5 24 6.6v7.2c0 5.6-3.9 10.5-10 12.7-6.1-2.2-10-7.1-10-12.7V6.6L14 2.5Z"
+      stroke="url(#quantumGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="10" y="14" width="8" height="6.2" rx="1.4" stroke="url(#quantumGrad)" stroke-width="1.4"/>
+<path d="M11.8 14v-1.6a2.2 2.2 0 0 1 4.4 0V14" stroke="url(#quantumGrad)" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="14" cy="16.9" r="0.9" fill="url(#quantumGrad)"/>
+<defs>
+<linearGradient id="quantumGrad" x1="14" y1="3" x2="14" y2="26" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.55"/>
+</linearGradient>
+</defs>
+</svg>

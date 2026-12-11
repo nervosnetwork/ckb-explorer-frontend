@@ -19,6 +19,7 @@ import {
   UDTQueryResult,
   RGBTransaction,
   FeeRateTracker,
+  QuantumStats,
   NFTCollection,
   NFTItem,
   ScriptInfo,
@@ -702,6 +703,16 @@ export const apiFetcher = {
           }
         }>(res.data),
       ),
+
+  fetchQuantumStats: () => requesterV2.get('quantum_stats').then(res => toCamelcase<QuantumStats.Current>(res.data)),
+
+  fetchQuantumStatsHistory: (range: string) =>
+    requesterV2
+      .get('quantum_stats/history', { params: { range } })
+      .then(res => toCamelcase<QuantumStats.HistoryItem[]>(res.data)),
+
+  fetchQuantumStatsAddress: (address: string) =>
+    requesterV2.get(`quantum_stats/address/${address}`).then(res => toCamelcase<QuantumStats.AddressInfo>(res.data)),
 
   fetchStatisticTransactionFees: () =>
     requesterV2
