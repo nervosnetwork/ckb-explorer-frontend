@@ -79,6 +79,9 @@ const InflationRateChart = lazy(() => import('../pages/StatisticsChart/monetary/
 const LiquidityChart = lazy(() => import('../pages/StatisticsChart/monetary/Liquidity'))
 const ScriptList = lazy(() => import('../pages/ScriptList'))
 const FeeRateTracker = lazy(() => import('../pages/FeeRateTracker'))
+const NodeMap = lazy(() => import('../pages/NodeMap'))
+const NodeMapFindNode = lazy(() => import('../pages/NodeMap/Guide/FindNode'))
+const NodeMapGetConnectedInstruction = lazy(() => import('../pages/NodeMap/Guide/GetConnectedInstruction'))
 const ExportTransactions = lazy(() => import('../pages/ExportTransactions'))
 const AddressConversion = lazy(() => import('../pages/Tools/AddressConversion'))
 const Hasher = lazy(() => import('../pages/Tools/Hasher'))
@@ -340,6 +343,18 @@ const routes: RouteProps[] = [
   {
     path: '/fee-rate-tracker',
     component: FeeRateTracker,
+  },
+  {
+    path: '/nodes-map',
+    component: NodeMap,
+  },
+  {
+    path: '/nodes-map/find-node',
+    component: NodeMapFindNode,
+  },
+  {
+    path: '/nodes-map/get-connected-instruction',
+    component: NodeMapGetConnectedInstruction,
   },
   {
     path: '/404',

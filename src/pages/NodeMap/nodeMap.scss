@@ -1,0 +1,102 @@
+/* stylelint-disable selector-class-pattern */
+@font-face {
+  font-family: 'Cascadia Mono';
+  src: url('./assets/CascadiaMono.woff2') format('woff2');
+  font-display: swap;
+}
+
+.nodeMapPage {
+  min-height: calc(100vh - 64px);
+  background-color: #131417;
+  color: #fff;
+  font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+    'Helvetica Neue', sans-serif;
+  padding-bottom: 20px;
+
+  a {
+    color: #00a7f1;
+    text-decoration: none;
+  }
+
+  strong {
+    color: #6ce37c;
+  }
+
+  .ckbContainer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ckbHeaderBar {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    font-size: 18px;
+    padding: 0 20px;
+    color: white;
+    box-shadow: 0 1px 0 #464a57;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 22px;
+      background-color: #0ff082;
+      margin-right: 10px;
+    }
+
+    .headerBarTitle {
+      margin: 0;
+      vertical-align: bottom;
+
+      span {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .ckbFooterLabel {
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    color: #999;
+    padding-bottom: 15px;
+  }
+
+  .leaflet-control-attribution {
+    display: none;
+  }
+
+  .leaflet-top.leaflet-right {
+    .leaflet-control-zoom-in,
+    .leaflet-control-zoom-out {
+      display: none;
+    }
+  }
+
+  .leaflet-bar a,
+  .leaflet-bar a:hover {
+    background-color: #26282f !important;
+    border: none !important;
+    color: #00aefc !important;
+  }
+
+  .leaflet-control-zoom-in {
+    margin-bottom: 10px !important;
+  }
+
+  .fullscreen-icon {
+    background-image: url('./assets/fullscreen.svg') !important;
+  }
+
+  .leaflet-touch .leaflet-bar,
+  .leaflet-touch .leaflet-control-layers {
+    border: none !important;
+  }
+
+  .leaflet-container {
+    background-color: #131417 !important;
+    font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}

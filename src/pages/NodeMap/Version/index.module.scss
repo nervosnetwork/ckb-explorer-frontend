@@ -1,0 +1,58 @@
+.version {
+  width: 100%;
+  background-color: #2d3039;
+  border-radius: 16px;
+  overflow: hidden;
+
+  .versionGraph {
+    min-height: 350px;
+  }
+
+  .headerBar {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    font-size: 18px;
+    padding: 0 20px;
+    color: white;
+    box-shadow: 0 1px 0 #464a57;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 22px;
+      background-color: #0ff082;
+      margin-right: 10px;
+    }
+
+    .headerBarTitle {
+      margin: 0;
+      vertical-align: bottom;
+
+      span {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .helpIcon {
+    margin-left: 11px;
+    width: 18px;
+    height: 18px;
+    color: #5c6f84;
+    cursor: pointer;
+  }
+
+  .footerLabel {
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    color: #999;
+    padding-bottom: 15px;
+  }
+
+  @media (max-width: 1279px) {
+    margin-top: 20px;
+  }
+}
