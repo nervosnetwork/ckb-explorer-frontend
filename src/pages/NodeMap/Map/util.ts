@@ -243,16 +243,33 @@ export function renderMapGraph(data: NodePeer[]) {
       ],
     }).setView([0, 0], isMobileDevice() ? 1 : 2)
     _window._map = map
-    L.tileLayer(
-      `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(
-        process.env.REACT_APP_CARTO_API_KEY || '',
-      )}`,
-      {
-        minZoom: 2,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      },
-    ).addTo(map)
+    const cartoKey = process.env.REACT_APP_CARTO_API_KEY
+    if (cartoKey) {
+      L.tileLayer(
+        `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`,
+        {
+          minZoom: 2,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ).addTo(map)
+    } else {
+      L.tileLayer(
+        'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        {
+          minZoom: 2,
+          maxZoom: 16,
+          attribution: 'Tiles &copy; Esri',
+        },
+      ).addTo(map)
+      L.tileLayer(
+        'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        {
+          minZoom: 2,
+          maxZoom: 16,
+        },
+      ).addTo(map)
+    }
   }
 
   if (!data.length) return
