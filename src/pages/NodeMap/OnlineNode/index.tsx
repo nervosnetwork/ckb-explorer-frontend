@@ -53,7 +53,7 @@ const OnlineNode = ({ nodes }: OnlineNodeProps) => (
                   .
                 </p>
                 <p> - Full Nodes reported as reachable by at least four other nodes.</p>
-                <p> - Well-synced and activly validating transactions and blocks.</p>
+                <p> - Well-synced and actively validating transactions and blocks.</p>
               </div>
               <div className={popoverStyles.textItem}>
                 Nodes meeting these criteria are visible on the map for at least <span>4 epochs</span>.

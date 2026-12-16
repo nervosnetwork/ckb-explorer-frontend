@@ -152,7 +152,7 @@ const GetConnectedInstruction = () => (
 
       <MarginContainer top="4" />
 
-      <h2>Verfication</h2>
+      <h2>Verification</h2>
 
       <MarginContainer top="0.5" />
       <p>
