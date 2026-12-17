@@ -84,14 +84,10 @@ const FindNode = () => (
 
       <details>
         <summary>For Windows:</summary>
-        <CodeBlock className="language-bash">{String.raw`    curl -X POST -H "Content-Type: application/json"
-        -d
-            "{"id": 2, "jsonrpc": "2.0", "method": "local_node_info", "params": []}"
-        http://localhost:8114 | powershell -command "
-        $json = $input | ConvertFrom-Json;
-        $result = $json.result;
-        $result | ConvertTo-Json;
-        $result | ConvertTo-Json | Set-Clipboard; $result"`}</CodeBlock>
+        <CodeBlock className="language-powershell">{String.raw`$body = '{"id": 2, "jsonrpc": "2.0", "method": "local_node_info", "params": []}'
+$result = Invoke-RestMethod -Uri "http://localhost:8114" -Method Post -ContentType "application/json" -Body $body
+$result | ConvertTo-Json -Depth 10
+$result | ConvertTo-Json -Depth 10 | Set-Clipboard`}</CodeBlock>
       </details>
 
       <MarginContainer top="1.5" />
