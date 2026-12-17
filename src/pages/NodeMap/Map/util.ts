@@ -243,17 +243,8 @@ export function renderMapGraph(data: NodePeer[]) {
       ],
     }).setView([0, 0], isMobileDevice() ? 1 : 2)
     _window._map = map
-    const cartoKey = process.env.REACT_APP_CARTO_API_KEY
-    if (cartoKey) {
-      L.tileLayer(
-        `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`,
-        {
-          minZoom: 2,
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        },
-      ).addTo(map)
-    } else {
+    const addEsriTiles = () => {
+      map._isEsriTiles = true
       L.tileLayer(
         'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         {
@@ -269,6 +260,25 @@ export function renderMapGraph(data: NodePeer[]) {
           maxZoom: 16,
         },
       ).addTo(map)
+    }
+
+    const cartoKey = process.env.REACT_APP_CARTO_API_KEY
+    if (cartoKey) {
+      const cartoLayer = L.tileLayer(
+        `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`,
+        {
+          minZoom: 2,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        },
+      ).addTo(map)
+      cartoLayer.on('tileerror', () => {
+        if (map._isEsriTiles) return
+        map.removeLayer(cartoLayer)
+        addEsriTiles()
+      })
+    } else {
+      addEsriTiles()
     }
   }
 
