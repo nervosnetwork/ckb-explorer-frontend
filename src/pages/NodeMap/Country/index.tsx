@@ -87,9 +87,9 @@ const Country = ({ data }: CountryProps) => {
 
   return (
     <div className={styles.country}>
-      <div className={styles.headerBar}>Nodes by Country/Region</div>
+      <div className="ckbHeaderBar">Nodes by Country/Region</div>
       <div ref={chartRef} id="countryGraph" className={styles.countryGraph} />
-      <div className={styles.footerLabel}># of nodes</div>
+      <div className="ckbFooterLabel"># of nodes</div>
     </div>
   )
 }

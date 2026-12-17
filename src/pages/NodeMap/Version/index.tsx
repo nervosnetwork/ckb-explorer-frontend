@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { HelpCircle } from 'lucide-react'
 import * as echarts from 'echarts'
 import Popover from '../../../components/Popover'
@@ -16,14 +16,12 @@ interface VersionCount {
 }
 
 const Version = ({ data }: VersionProps) => {
-  const [unknownVersionNodeCount, setUnknownVersionNodeCount] = useState(0)
-  const [knownVersionNodeCount, setKnownVersionNodeCount] = useState(0)
   const versionCount: VersionCount = {}
-  let unknownNodes = 0
+  let unknownVersionNodeCount = 0
 
   data.forEach(({ version_short, version }) => {
     if (!version) {
-      unknownNodes += 1
+      unknownVersionNodeCount += 1
       return
     }
 
@@ -31,20 +29,19 @@ const Version = ({ data }: VersionProps) => {
     else versionCount[version_short] = 1
   })
 
+  const knownVersionNodeCount = Object.values(versionCount).reduce((total, value) => total + value, 0)
+  const graphData = Object.keys(versionCount)
+    .map(key => ({
+      name: key,
+      value: versionCount[key],
+    }))
+    .sort((pre, next) => next.value - pre.value)
+
   const chartRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const sum = Object.values(versionCount).reduce((total, value) => total + value, 0)
     if (!chartRef.current) return undefined
 
-    const graphData = Object.keys(versionCount)
-      .map(key => ({
-        name: key,
-        value: versionCount[key],
-      }))
-      .sort((pre, next) => next.value - pre.value)
-    setUnknownVersionNodeCount(unknownNodes)
-    setKnownVersionNodeCount(sum)
     const myChart = echarts.init(chartRef.current)
     const resizeHandler = () => {
       myChart.resize()
@@ -85,8 +82,8 @@ const Version = ({ data }: VersionProps) => {
 
   return (
     <div className={styles.version}>
-      <div className={styles.headerBar}>
-        <p className={styles.headerBarTitle}>
+      <div className="ckbHeaderBar">
+        <p className="headerBarTitle">
           Nodes by Version <span>(Excluded {unknownVersionNodeCount} version unknown nodes)</span>
         </p>
         <Popover
@@ -114,7 +111,7 @@ const Version = ({ data }: VersionProps) => {
         </Popover>
       </div>
       <div ref={chartRef} id="versionGraph" className={styles.versionGraph} />
-      <div className={styles.footerLabel}># of nodes</div>
+      <div className="ckbFooterLabel"># of nodes</div>
     </div>
   )
 }

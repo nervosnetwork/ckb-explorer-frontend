@@ -11,15 +11,22 @@ interface MapProps {
   data: NodePeer[]
 }
 
+type PopupStatus = 'none' | 'not_visible' | 'node_id' | 'error'
+
 const Map = ({ data }: MapProps) => {
   const [inputValue, setInputValue] = useState<string>('')
   const [nodeId, setNodeId] = useState<string>('')
-  const [errorType, setErrorType] = useState<number>(-1)
-  const [pendingStatus, setPendingStatus] = useState<boolean>(false)
+  const [popup, setPopup] = useState<PopupStatus>('none')
+  const [fetchingLocalNode, setFetchingLocalNode] = useState<boolean>(false)
   const searchedNodeIdRef = useRef<string>('')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value)
+  }
+
+  const closePopup = () => {
+    setPopup('none')
+    window.history.pushState(null, '', window.location.pathname)
   }
 
   const copyNodeIdToClipboard = () => {
@@ -29,7 +36,7 @@ const Map = ({ data }: MapProps) => {
   }
 
   const handleButtonClick = () => {
-    setPendingStatus(true)
+    setFetchingLocalNode(true)
     fetch('http://127.0.0.1:8114', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -37,86 +44,55 @@ const Map = ({ data }: MapProps) => {
     })
       .then(response => response.json())
       .then(response => {
-        if (response && response.result && response.result.node_id) {
+        if (response?.result?.node_id) {
           setNodeId(response.result.node_id)
-          setErrorType(2)
+          setPopup('node_id')
           setInputValue(response.result.node_id)
-          setPendingStatus(false)
         } else {
-          setPendingStatus(false)
-          setErrorType(3)
+          setPopup('error')
         }
       })
       .catch(error => {
-        setPendingStatus(false)
         console.error('Error fetching node info:', error)
-        setErrorType(3)
+        setPopup('error')
       })
+      .finally(() => setFetchingLocalNode(false))
   }
 
   const getInMap = async (nodeIdToSearch?: string) => {
     const searchNodeId = (nodeIdToSearch || inputValue).trim()
     if (!searchNodeId) {
-      setErrorType(1)
+      setPopup('not_visible')
       return
     }
-    setPendingStatus(true)
     try {
       const nodeInMap = await fetchPeerStatus(searchNodeId)
-      if (nodeInMap && nodeInMap.in_map && nodeInMap.info) {
-        if (nodeInMap.info.latitude != null && nodeInMap.info.longitude != null) {
-          const nodeInfo = {
-            ...nodeInMap.info,
-            id: nodeInMap.peer_id ?? nodeInMap.info.id,
-          }
-          const params = new URLSearchParams(window.location.search)
-          params.set('nodeId', nodeInMap.peer_id ?? searchNodeId)
-          window.history.pushState(null, '', `?${params.toString()}`)
-          setErrorType(-1)
-
-          renderMapWithMarker(nodeInfo, () => {
-            window.history.pushState(null, '', window.location.pathname)
-            setInputValue('')
-          })
-        } else {
-          setErrorType(1)
+      if (nodeInMap?.in_map && nodeInMap.info?.latitude != null && nodeInMap.info?.longitude != null) {
+        const nodeInfo = {
+          ...nodeInMap.info,
+          id: nodeInMap.peer_id ?? nodeInMap.info.id,
         }
+        const params = new URLSearchParams(window.location.search)
+        params.set('nodeId', nodeInMap.peer_id ?? searchNodeId)
+        window.history.pushState(null, '', `?${params.toString()}`)
+        setPopup('none')
+
+        renderMapWithMarker(nodeInfo, () => {
+          window.history.pushState(null, '', window.location.pathname)
+          setInputValue('')
+        })
       } else {
-        setErrorType(1)
+        setPopup('not_visible')
       }
     } catch (error) {
       console.error('Error checking node status:', error)
-      setErrorType(1)
-    } finally {
-      setPendingStatus(false)
+      setPopup('not_visible')
     }
   }
 
   const renderPopup = () => {
-    switch (errorType) {
-      case 0:
-        return (
-          <div className={styles.popup}>
-            <img width={20} height={26} src="/nodes-map/lightOpen.svg" alt="light-open" />
-            <span>
-              &nbsp;
-              <br />
-              Your node is connectable and visible on the network！
-              <br /> Map location is approximated based on IP address :) <br /> &nbsp;
-            </span>
-            <img
-              width={18}
-              height={18}
-              src="/nodes-map/close.svg"
-              alt="close"
-              onClick={() => {
-                setErrorType(-1)
-                window.history.pushState(null, '', window.location.pathname)
-              }}
-            />
-          </div>
-        )
-      case 1:
+    switch (popup) {
+      case 'not_visible':
         return (
           <div className={styles.popup}>
             <img width={20} height={26} src="/nodes-map/lightClose.svg" alt="light-close" />
@@ -124,46 +100,22 @@ const Map = ({ data }: MapProps) => {
               Your node isn&apos;t currently visible,
               <Link to="/nodes-map/get-connected-instruction">let&apos;s connect!</Link>
             </span>
-            <img
-              width={18}
-              height={18}
-              src="/nodes-map/close.svg"
-              alt="close"
-              onClick={() => {
-                setErrorType(-1)
-                window.history.pushState(null, '', window.location.pathname)
-              }}
-            />
+            <img width={18} height={18} src="/nodes-map/close.svg" alt="close" onClick={closePopup} />
           </div>
         )
-      case 2:
+      case 'node_id':
         return (
           <div className={styles.popup}>
             <div className={styles.nodeIdInfo}>
               <span>
                 Node ID: <span>{nodeId}</span>
               </span>
-              <img
-                width={20}
-                height={26}
-                src="/nodes-map/copy.svg"
-                alt="copy"
-                onClick={() => copyNodeIdToClipboard()}
-              />
+              <img width={20} height={26} src="/nodes-map/copy.svg" alt="copy" onClick={copyNodeIdToClipboard} />
             </div>
-            <img
-              width={18}
-              height={18}
-              src="/nodes-map/close.svg"
-              alt="close"
-              onClick={() => {
-                setErrorType(-1)
-                window.history.pushState(null, '', window.location.pathname)
-              }}
-            />
+            <img width={18} height={18} src="/nodes-map/close.svg" alt="close" onClick={closePopup} />
           </div>
         )
-      case 3:
+      case 'error':
         return (
           <div className={styles.popup}>
             <div className={styles.noNodeIdErrorInfo}>
@@ -173,16 +125,7 @@ const Map = ({ data }: MapProps) => {
                 <Link to="/nodes-map/find-node"> Check out other ways to find your Node ID.</Link>
               </div>
             </div>
-            <img
-              width={18}
-              height={18}
-              src="/nodes-map/close.svg"
-              alt="close"
-              onClick={() => {
-                setErrorType(-1)
-                window.history.pushState(null, '', window.location.pathname)
-              }}
-            />
+            <img width={18} height={18} src="/nodes-map/close.svg" alt="close" onClick={closePopup} />
           </div>
         )
       default:
@@ -240,7 +183,7 @@ const Map = ({ data }: MapProps) => {
             />
           </div>
           <div onClick={handleButtonClick} className={styles.searchButton}>
-            {pendingStatus ? 'Checking...' : 'Get My Node ID'}
+            {fetchingLocalNode ? 'Checking...' : 'Get My Node ID'}
           </div>
         </div>
       </div>
