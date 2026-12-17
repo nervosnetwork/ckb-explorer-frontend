@@ -99,4 +99,20 @@
     background-color: #131417 !important;
     font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
+
+  .node-count-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid rgb(15 240 130 / 70%);
+    background-color: rgb(19 20 23 / 82%);
+    color: #6ce37c;
+    font-family: 'Cascadia Mono', monospace;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 0 12px rgb(15 240 130 / 35%);
+  }
 }

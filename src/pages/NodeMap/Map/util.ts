@@ -286,11 +286,53 @@ export function renderMapGraph(data: NodePeer[]) {
   map.addControl(L.control.zoom({ position: 'bottomright' }))
   map.addControl(L.control.fullscreen({ position: 'topright' }))
 
-  const heatMapData: object[] = []
-  data.forEach(({ latitude, longitude }) => {
-    if (latitude === null && longitude === null) return
-    heatMapData.push([latitude, longitude, 5000])
-  })
-
+  const validNodes = data.filter(
+    ({ latitude, longitude }) =>
+      latitude != null && longitude != null && !Number.isNaN(latitude) && !Number.isNaN(longitude),
+  )
+  const heatMapData: object[] = validNodes.map(({ latitude, longitude }) => [latitude, longitude, 5000])
   L.heatLayer(heatMapData, { radius: 15 }).addTo(map)
+
+  const countLayer = L.layerGroup().addTo(map)
+  const renderNodeCounts = () => {
+    countLayer.clearLayers()
+    const zoom = map.getZoom()
+    const cellSize = Math.max(0.05, 60 / 2 ** zoom)
+    const clusters = new Map<string, { count: number; latSum: number; lngSum: number }>()
+
+    validNodes.forEach(({ latitude, longitude }) => {
+      const key = `${Math.floor(latitude / cellSize)}:${Math.floor(longitude / cellSize)}`
+      const cluster = clusters.get(key)
+      if (cluster) {
+        cluster.count += 1
+        cluster.latSum += latitude
+        cluster.lngSum += longitude
+      } else {
+        clusters.set(key, { count: 1, latSum: latitude, lngSum: longitude })
+      }
+    })
+
+    clusters.forEach(cluster => {
+      const { count } = cluster
+      if (count < 2 && zoom < 9) return
+      const size = Math.min(48, 24 + Math.sqrt(count) * 3)
+      const fontSize = count >= 100 ? 11 : 12
+      const icon = L.divIcon({
+        html: `<div class="node-count-marker" style="min-width:${size}px;height:${size}px;font-size:${fontSize}px">${count}</div>`,
+        className: '',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+      })
+      L.marker([cluster.latSum / count, cluster.lngSum / count], {
+        icon,
+        interactive: false,
+        zIndexOffset: 600,
+      }).addTo(countLayer)
+    })
+  }
+
+  if (map._nodeCountHandler) map.off('zoomend', map._nodeCountHandler)
+  map._nodeCountHandler = renderNodeCounts
+  map.on('zoomend', renderNodeCounts)
+  renderNodeCounts()
 }
