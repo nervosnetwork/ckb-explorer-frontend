@@ -297,6 +297,7 @@ export function renderMapGraph(data: NodePeer[]) {
   const renderNodeCounts = () => {
     countLayer.clearLayers()
     const zoom = map.getZoom()
+    if (zoom < 3) return
     const cellSize = Math.max(0.05, 60 / 2 ** zoom)
     const clusters = new Map<string, { count: number; latSum: number; lngSum: number }>()
 
