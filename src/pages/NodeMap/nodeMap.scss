@@ -104,15 +104,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 5px;
+    padding: 0 4px;
     box-sizing: border-box;
     border-radius: 999px;
-    border: 1px solid rgb(15 240 130 / 60%);
-    background-color: rgb(19 20 23 / 60%);
-    color: #6ce37c;
+    border: 1px solid rgb(15 240 130 / 35%);
+    background-color: rgb(19 20 23 / 45%);
+    color: rgb(143 227 176 / 90%);
     font-family: 'Cascadia Mono', monospace;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
-    box-shadow: 0 0 10px rgb(15 240 130 / 25%);
+    opacity: 0.85;
+    box-shadow: 0 0 6px rgb(15 240 130 / 15%);
   }
 }

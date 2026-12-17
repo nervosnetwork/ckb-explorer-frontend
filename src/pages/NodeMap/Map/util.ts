@@ -326,8 +326,8 @@ export function renderMapGraph(data: NodePeer[]) {
     clusters.forEach(cluster => {
       const { count } = cluster
       if (count < 2 && zoom < 9) return
-      const size = Math.min(48, 24 + Math.sqrt(count) * 3)
-      const fontSize = count >= 100 ? 11 : 12
+      const size = Math.min(34, 18 + Math.sqrt(count) * 1.6)
+      const fontSize = count >= 100 ? 9 : 10
       const icon = L.divIcon({
         html: `<div class="node-count-marker" style="min-width:${size}px;height:${size}px;font-size:${fontSize}px">${count}</div>`,
         className: '',
