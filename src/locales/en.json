@@ -196,6 +196,7 @@
       "wallet": "Wallet",
       "charts": "Charts",
       "fee_rate": "Fee Rate",
+      "nodes_map": "Nodes Map",
       "nervos_dao": "Nervos DAO",
       "faucet": "Faucet",
       "rgbpp": "RGB++",

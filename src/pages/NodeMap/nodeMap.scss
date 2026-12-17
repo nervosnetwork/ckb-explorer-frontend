@@ -1,0 +1,266 @@
+/* stylelint-disable selector-class-pattern */
+@font-face {
+  font-family: 'Cascadia Mono';
+  src: url('./assets/CascadiaMono.woff2') format('woff2');
+  font-display: swap;
+}
+
+.nodeMapPage {
+  min-height: calc(100vh - 64px);
+  background-color: #131417;
+  color: #fff;
+  font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+    'Helvetica Neue', sans-serif;
+  padding-bottom: 20px;
+
+  a {
+    color: #00a7f1;
+    text-decoration: none;
+  }
+
+  strong {
+    color: #6ce37c;
+  }
+
+  .ckbContainer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ckbHeaderBar {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    font-size: 18px;
+    padding: 0 20px;
+    color: white;
+    box-shadow: 0 1px 0 #464a57;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 22px;
+      background-color: #0ff082;
+      margin-right: 10px;
+    }
+
+    .headerBarTitle {
+      margin: 0;
+      vertical-align: bottom;
+
+      span {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .ckbFooterLabel {
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    color: #999;
+    padding-bottom: 15px;
+  }
+
+  .leaflet-control-attribution {
+    display: none;
+  }
+
+  .leaflet-top.leaflet-right {
+    .leaflet-control-zoom-in,
+    .leaflet-control-zoom-out {
+      display: none;
+    }
+  }
+
+  .leaflet-bar a,
+  .leaflet-bar a:hover {
+    background-color: #26282f !important;
+    border: none !important;
+    color: #00aefc !important;
+  }
+
+  .leaflet-control-zoom-in {
+    margin-bottom: 10px !important;
+  }
+
+  .fullscreen-icon {
+    background-image: url('./assets/fullscreen.svg') !important;
+  }
+
+  .leaflet-touch .leaflet-bar,
+  .leaflet-touch .leaflet-control-layers {
+    border: none !important;
+  }
+
+  .leaflet-container {
+    background-color: #131417 !important;
+    font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .node-count-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid rgb(15 240 130 / 35%);
+    background-color: rgb(19 20 23 / 45%);
+    color: rgb(143 227 176 / 90%);
+    font-family: 'Cascadia Mono', monospace;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 0.85;
+    box-shadow: 0 0 6px rgb(15 240 130 / 15%);
+  }
+
+  .search-node-marker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: linear-gradient(135deg, #0ff082 0%, #6ce37c 100%);
+    box-shadow:
+      0 4px 12px rgb(15 240 130 / 40%),
+      0 0 0 8px rgb(15 240 130 / 10%);
+    animation: node-map-pulse 2s infinite;
+  }
+
+  .marker-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 4px rgb(0 0 0 / 30%);
+  }
+
+  .leaflet-popup-content {
+    margin: 0 !important;
+  }
+
+  .right-side-popup {
+    z-index: 10000 !important;
+
+    .leaflet-popup-content-wrapper {
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .leaflet-popup-content {
+      width: auto !important;
+      margin: 0 !important;
+    }
+
+    .leaflet-popup-tip-container,
+    .leaflet-popup-tip {
+      display: none !important;
+    }
+  }
+
+  .node-info-popup {
+    position: relative;
+    width: 430px;
+    overflow: hidden;
+    border: 1px solid #565a6a;
+    border-radius: 16px;
+    background: #2e3038;
+    box-shadow: 0 12px 48px rgb(0 0 0 / 40%);
+    color: white;
+    font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .node-id-section {
+    padding: 16px 20px 12px;
+  }
+
+  .field-label {
+    margin-bottom: 6px;
+    color: #6ce37c;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .node-id-value {
+    padding: 12px 16px;
+    border: 1px solid #565a6a;
+    border-radius: 10px;
+    background: #131417;
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 10%);
+    font-family: 'Cascadia Mono', monospace;
+    font-size: 13px;
+    word-break: break-all;
+  }
+
+  .node-details {
+    display: flex;
+    gap: 20px;
+    padding: 12px 20px 20px;
+  }
+
+  .detail-item {
+    flex: 1;
+  }
+
+  .version-value {
+    margin-top: 4px;
+    color: #0ff082;
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgb(15 240 130 / 30%);
+  }
+
+  .location-value {
+    margin-top: 4px;
+    color: rgb(255 255 255 / 95%);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .popup-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    color: #565a6a;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #0ff082;
+    }
+  }
+}
+
+@keyframes node-map-pulse {
+  0% {
+    box-shadow:
+      0 4px 12px rgb(15 240 130 / 40%),
+      0 0 0 8px rgb(15 240 130 / 10%);
+  }
+
+  50% {
+    box-shadow:
+      0 4px 16px rgb(15 240 130 / 60%),
+      0 0 0 12px rgb(15 240 130 / 20%);
+  }
+
+  100% {
+    box-shadow:
+      0 4px 12px rgb(15 240 130 / 40%),
+      0 0 0 8px rgb(15 240 130 / 10%);
+  }
+}
