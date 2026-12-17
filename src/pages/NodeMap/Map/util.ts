@@ -309,7 +309,10 @@ export function renderMapGraph(data: NodePeer[]) {
     const zoom = map.getZoom()
     if (zoom < 3) return
     const cellSize = Math.max(0.05, 60 / 2 ** zoom)
-    const clusters = new Map<string, { count: number; latSum: number; lngSum: number }>()
+    const clusters = new Map<
+      string,
+      { count: number; latSum: number; lngSum: number; points: { lat: number; lng: number }[] }
+    >()
 
     validNodes.forEach(({ latitude, longitude }) => {
       const key = `${Math.floor(latitude / cellSize)}:${Math.floor(longitude / cellSize)}`
@@ -318,14 +321,33 @@ export function renderMapGraph(data: NodePeer[]) {
         cluster.count += 1
         cluster.latSum += latitude
         cluster.lngSum += longitude
+        cluster.points.push({ lat: latitude, lng: longitude })
       } else {
-        clusters.set(key, { count: 1, latSum: latitude, lngSum: longitude })
+        clusters.set(key, {
+          count: 1,
+          latSum: latitude,
+          lngSum: longitude,
+          points: [{ lat: latitude, lng: longitude }],
+        })
       }
     })
 
     clusters.forEach(cluster => {
       const { count } = cluster
       if (count < 2 && zoom < 9) return
+      const centerLat = cluster.latSum / count
+      const centerLng = cluster.lngSum / count
+      let anchor = cluster.points[0]
+      let minDist = Number.POSITIVE_INFINITY
+      cluster.points.forEach(point => {
+        const dLat = point.lat - centerLat
+        const dLng = point.lng - centerLng
+        const dist = dLat * dLat + dLng * dLng
+        if (dist < minDist) {
+          minDist = dist
+          anchor = point
+        }
+      })
       const size = Math.min(34, 18 + Math.sqrt(count) * 1.6)
       const fontSize = count >= 100 ? 9 : 10
       const icon = L.divIcon({
@@ -334,7 +356,7 @@ export function renderMapGraph(data: NodePeer[]) {
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
       })
-      L.marker([cluster.latSum / count, cluster.lngSum / count], {
+      L.marker([anchor.lat, anchor.lng], {
         icon,
         interactive: false,
         zIndexOffset: 600,
