@@ -1,0 +1,26 @@
+.connectHint {
+  margin: -8px 0 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+
+  a {
+    color: #00a7f1;
+  }
+}
+
+.group {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  overflow: hidden;
+
+  .chartWrapper {
+    flex-basis: calc(50% - 5px);
+
+    @media screen and (max-width: 1279px) {
+      flex-basis: 100%;
+    }
+  }
+}
