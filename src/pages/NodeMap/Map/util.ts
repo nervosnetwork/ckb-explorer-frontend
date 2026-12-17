@@ -1,11 +1,9 @@
 /* eslint-disable no-underscore-dangle */
 import type { NodePeer } from '../types'
-import { isMobileDevice } from '../utils'
 
 declare global {
   interface Window {
     _map: any
-    _closeNodePopup?: () => void
     L: any
   }
 }
@@ -35,35 +33,40 @@ export function renderMapWithMarker(nodeInfo: any, onClose?: () => void) {
   })
   const marker = L.marker([nodeInfo.latitude, nodeInfo.longitude], { icon: searchIcon }).addTo(map)
 
-  const popupContent = `
-    <div class="node-info-popup">
-      <span class="popup-close-btn" onclick="window._closeNodePopup()">×</span>
-      <div class="node-id-section">
-        <div class="field-label">NODE ID</div>
-        <div class="node-id-value">${nodeInfo.id}</div>
-      </div>
-      <div class="node-details">
-        <div class="detail-item">
-          <div class="field-label">VERSION</div>
-          <div class="version-value">${nodeInfo.version_short || nodeInfo.version}</div>
-        </div>
-        <div class="detail-item">
-          <div class="field-label">LOCATION</div>
-          <div class="location-value">${nodeInfo.city}, ${nodeInfo.country}</div>
-        </div>
-      </div>
-    </div>
-  `
-
-  window._closeNodePopup = () => {
-    map.closePopup()
-    map.removeLayer(marker)
-    if (onClose) onClose()
-    window.history.pushState(null, '', window.location.pathname)
+  const createElement = (tag: string, className: string, text?: string) => {
+    const el = document.createElement(tag)
+    el.className = className
+    if (text !== undefined) el.textContent = text
+    return el
   }
 
+  const popupEl = createElement('div', 'node-info-popup')
+  const closeButton = createElement('button', 'popup-close-btn', '×') as HTMLButtonElement
+  closeButton.type = 'button'
+  closeButton.setAttribute('aria-label', 'Close')
+  closeButton.addEventListener('click', () => map.closePopup())
+  popupEl.appendChild(closeButton)
+
+  const idSection = createElement('div', 'node-id-section')
+  idSection.appendChild(createElement('div', 'field-label', 'NODE ID'))
+  idSection.appendChild(createElement('div', 'node-id-value', String(nodeInfo.id ?? '')))
+  popupEl.appendChild(idSection)
+
+  const details = createElement('div', 'node-details')
+  const versionItem = createElement('div', 'detail-item')
+  versionItem.appendChild(createElement('div', 'field-label', 'VERSION'))
+  versionItem.appendChild(
+    createElement('div', 'version-value', String(nodeInfo.version_short || nodeInfo.version || '')),
+  )
+  const locationItem = createElement('div', 'detail-item')
+  locationItem.appendChild(createElement('div', 'field-label', 'LOCATION'))
+  locationItem.appendChild(createElement('div', 'location-value', `${nodeInfo.city ?? ''}, ${nodeInfo.country ?? ''}`))
+  details.appendChild(versionItem)
+  details.appendChild(locationItem)
+  popupEl.appendChild(details)
+
   marker
-    .bindPopup(popupContent, {
+    .bindPopup(popupEl, {
       closeButton: false,
       autoPan: false,
       className: 'right-side-popup',
@@ -72,8 +75,9 @@ export function renderMapWithMarker(nodeInfo: any, onClose?: () => void) {
     .openPopup()
 
   marker.on('popupclose', () => {
-    map.removeLayer(marker)
+    if (map.hasLayer(marker)) map.removeLayer(marker)
     if (onClose) onClose()
+    window.history.pushState(null, '', window.location.pathname)
   })
 
   map.setView([nodeInfo.latitude, nodeInfo.longitude], 6)
@@ -93,7 +97,7 @@ export function renderMapGraph(data: NodePeer[]) {
         [-90, -180],
         [90, 180],
       ],
-    }).setView([0, 0], isMobileDevice() ? 1 : 2)
+    }).setView([0, 0], 2)
     _window._map = map
     const addEsriTiles = () => {
       map._isEsriTiles = true
