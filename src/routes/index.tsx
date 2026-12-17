@@ -91,9 +91,6 @@ const MoleculeParser = lazy(() => import('../pages/Tools/MoleculeParser'))
 const HardFork = lazy(() => import('../pages/HardFork'))
 // ======
 const FiberGraph = lazy(() => import('../pages/Fiber/Graph'))
-const FiberPeerList = lazy(() => import('../pages/Fiber/PeerList'))
-const FiberPeer = lazy(() => import('../pages/Fiber/Peer'))
-const FiberChannel = lazy(() => import('../pages/Fiber/Channel'))
 const FiberGraphNodeList = lazy(() => import('../pages/Fiber/GraphNodeList'))
 const FiberGraphNode = lazy(() => import('../pages/Fiber/GraphNode'))
 const FiberGraphChannelList = lazy(() => import('../pages/Fiber/GraphChannelList'))
@@ -397,18 +394,6 @@ const routes: RouteProps[] = [
     component: MoleculeParser,
   },
   { path: '/fiber/graph', component: FiberGraph },
-  {
-    path: '/fiber/peers',
-    component: FiberPeerList,
-  },
-  {
-    path: '/fiber/peers/:id',
-    component: FiberPeer,
-  },
-  {
-    path: '/fiber/channels/:id',
-    component: FiberChannel,
-  },
   {
     path: '/fiber/graph/nodes',
     component: FiberGraphNodeList,
