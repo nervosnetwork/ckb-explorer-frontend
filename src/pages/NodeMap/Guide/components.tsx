@@ -171,6 +171,7 @@ export const BreadCrumbs = ({ title }: { title: string }) => (
     </div>
     <div className={styles.firstLevel}>
       <Link to="/"> Home Page /</Link>
+      <Link to="/nodes-map"> Nodes Map /</Link>
     </div>
     <p className={styles.secondLevel}>&nbsp;{title}</p>
   </div>

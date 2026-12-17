@@ -25,6 +25,10 @@
 
     a {
       color: #999 !important;
+
+      & + a {
+        margin-left: 6px;
+      }
     }
   }
 

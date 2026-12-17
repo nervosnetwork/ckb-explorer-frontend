@@ -351,7 +351,7 @@ export function renderMapGraph(data: NodePeer[]) {
       const size = Math.min(34, 18 + Math.sqrt(count) * 1.6)
       const fontSize = count >= 100 ? 9 : 10
       const icon = L.divIcon({
-        html: `<div class="node-count-marker" style="min-width:${size}px;height:${size}px;font-size:${fontSize}px">${count}</div>`,
+        html: `<div class="node-count-marker" title="${count} nodes in this area" style="min-width:${size}px;height:${size}px;font-size:${fontSize}px">${count}</div>`,
         className: '',
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],

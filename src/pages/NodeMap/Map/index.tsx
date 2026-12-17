@@ -55,27 +55,40 @@ const Map = ({ data }: MapProps) => {
   }
 
   const getInMap = async (nodeIdToSearch?: string) => {
-    setPendingStatus(true)
-    const searchNodeId = nodeIdToSearch || inputValue
-    const nodeInMap = await fetchPeerStatus(searchNodeId)
-    setPendingStatus(false)
-    if (nodeInMap && nodeInMap.in_map) {
-      if (nodeInMap.info && nodeInMap.info.latitude != null && nodeInMap.info.longitude != null) {
-        const nodeInfo = {
-          ...nodeInMap.info,
-          id: nodeInMap.peer_id ?? nodeInMap.info.id,
-        }
-        const params = new URLSearchParams(window.location.search)
-        params.set('nodeId', nodeInMap.peer_id ?? searchNodeId)
-        window.history.pushState(null, '', `?${params.toString()}`)
-
-        renderMapWithMarker(nodeInfo, () => {
-          window.history.pushState(null, '', window.location.pathname)
-          setInputValue('')
-        })
-      }
-    } else {
+    const searchNodeId = (nodeIdToSearch || inputValue).trim()
+    if (!searchNodeId) {
       setErrorType(1)
+      return
+    }
+    setPendingStatus(true)
+    try {
+      const nodeInMap = await fetchPeerStatus(searchNodeId)
+      if (nodeInMap && nodeInMap.in_map && nodeInMap.info) {
+        if (nodeInMap.info.latitude != null && nodeInMap.info.longitude != null) {
+          const nodeInfo = {
+            ...nodeInMap.info,
+            id: nodeInMap.peer_id ?? nodeInMap.info.id,
+          }
+          const params = new URLSearchParams(window.location.search)
+          params.set('nodeId', nodeInMap.peer_id ?? searchNodeId)
+          window.history.pushState(null, '', `?${params.toString()}`)
+          setErrorType(-1)
+
+          renderMapWithMarker(nodeInfo, () => {
+            window.history.pushState(null, '', window.location.pathname)
+            setInputValue('')
+          })
+        } else {
+          setErrorType(1)
+        }
+      } else {
+        setErrorType(1)
+      }
+    } catch (error) {
+      console.error('Error checking node status:', error)
+      setErrorType(1)
+    } finally {
+      setPendingStatus(false)
     }
   }
 
