@@ -1,7 +1,11 @@
-<svg width="28" height="29" viewBox="0 0 28 29" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-    <path d="M14 3.5 23 7v7c0 5-3.6 9.4-9 11.5C8.6 23.4 5 19 5 14V7z"/>
-    <rect x="10" y="13" width="8" height="6" rx="1.5"/>
-    <path d="M11.5 13v-2a2.5 2.5 0 0 1 5 0v2"/>
-  </g>
+<svg width="28" height="29" viewBox="0 0 28 29" fill="none" stroke="url(#quantum-lock-gradient)" stroke-width="2" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14 3.5 23 7v7c0 5-3.6 9.4-9 11.5C8.6 23.4 5 19 5 14V7z"/>
+  <rect x="10" y="13" width="8" height="6" rx="1.5"/>
+  <path d="M11.5 13v-2a2.5 2.5 0 0 1 5 0v2"/>
+  <defs>
+    <linearGradient id="quantum-lock-gradient" x1="14" y1="2.46" x2="14" y2="39.27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
 </svg>
