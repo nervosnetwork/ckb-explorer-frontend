@@ -53,7 +53,7 @@ const QuantumPage = () => {
   if (isError) {
     return (
       <Content>
-        <div className={styles.container}>
+        <div className={`${styles.container} container`}>
           <h1 className={styles.title}>{t('quantum.title')}</h1>
           <p className={styles.error}>
             {t('quantum.load_failed')}: {(error as Error)?.message}
@@ -75,7 +75,7 @@ const QuantumPage = () => {
 
   return (
     <Content>
-      <div className={styles.container}>
+      <div className={`${styles.container} container`}>
         <h1 className={styles.title}>{t('quantum.title')}</h1>
         <p className={styles.subtitle}>{t('quantum.subtitle')}</p>
 
