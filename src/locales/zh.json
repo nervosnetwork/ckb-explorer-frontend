@@ -1301,6 +1301,11 @@
         "intro": "CKB 的锁脚本规定了花费 Cell 的条件。SPHINCS+ 锁使用基于哈希的签名来验证交易，用户可以将 CKB 转入使用这种锁的地址。",
         "article": "阅读 Nervos 官方介绍（英文）"
       },
+      "wallet": {
+        "title": "CKB 抗量子钱包",
+        "intro": "Quantum Purse 是一款社区开发的 CKB 桌面钱包，支持创建 SPHINCS+ 地址和签署交易。",
+        "link": "访问 Quantum Purse 官网"
+      },
       "method": {
         "title": "统计口径",
         "intro": "采用率 = 使用 SPHINCS+ 锁的 CKB 金额 ÷ 主网流通量。点击带虚线的金额可查看完整数值。",

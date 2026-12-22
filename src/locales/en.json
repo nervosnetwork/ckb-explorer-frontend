@@ -1341,6 +1341,11 @@
         "intro": "A lock script sets the rules for spending a cell. The SPHINCS+ lock verifies hash-based signatures. You can use it by transferring CKB to an address secured by this lock.",
         "article": "Read the official Nervos guide"
       },
+      "wallet": {
+        "title": "Post-quantum wallet",
+        "intro": "Quantum Purse is a community-built CKB desktop wallet for creating SPHINCS+ addresses and signing transactions.",
+        "link": "Visit Quantum Purse"
+      },
       "method": {
         "title": "Methodology",
         "intro": "Adoption is the share of circulating mainnet CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",

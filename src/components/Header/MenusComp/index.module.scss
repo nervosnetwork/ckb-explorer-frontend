@@ -229,3 +229,13 @@
   display: flex;
   align-items: center;
 }
+
+.headerMenusItem,
+.mobileMenuInnerLink {
+  &[aria-current='page'] .quantumIcon,
+  &:focus-visible .quantumIcon,
+  &:hover .quantumIcon {
+    color: var(--primary-color);
+    mix-blend-mode: normal;
+  }
+}

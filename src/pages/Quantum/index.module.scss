@@ -499,6 +499,12 @@
   }
 }
 
+.wallet {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
 .method {
   display: grid;
   grid-template-columns: 1fr 1.7fr;

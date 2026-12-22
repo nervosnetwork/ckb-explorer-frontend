@@ -60,6 +60,16 @@ const Methodology = () => {
         <a href="https://docs.nervos.org/docs/ckb-features/native-quantum-resistance" target="_blank" rel="noreferrer">
           {t('quantum.lock.article')} <ArrowUpRight size={14} />
         </a>
+        <div className={styles.wallet}>
+          <h2>
+            <Wallet size={20} />
+            {t('quantum.wallet.title')}
+          </h2>
+          <p>{t('quantum.wallet.intro')}</p>
+          <a href="https://www.quantumpurse.org/" target="_blank" rel="noreferrer">
+            {t('quantum.wallet.link')} <ArrowUpRight size={14} />
+          </a>
+        </div>
       </div>
       <div>
         <h2>
