@@ -108,10 +108,6 @@ const routes: RouteProps[] = [
     component: Halving,
   },
   {
-    path: '/quantum',
-    component: Quantum,
-  },
-  {
     path: '/block/list',
     component: BlockList,
   },
@@ -417,6 +413,7 @@ const routes: RouteProps[] = [
   },
 ]
 if (IS_MAINNET) {
+  routes.push({ path: '/quantum', component: Quantum })
   routes.push({
     path: '/hardfork',
     component: HardFork,

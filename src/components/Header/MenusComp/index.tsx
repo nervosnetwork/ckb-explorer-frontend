@@ -135,13 +135,9 @@ const useMenuDataList = () => {
       url: '/fee-rate-tracker',
       icon: <FeeRate />,
     },
-    {
-      type: LinkType.Inner,
-      name: t('navbar.quantum'),
-      url: '/quantum',
-      icon: <Quantum />,
-    },
-    ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
+    ...(IS_MAINNET
+      ? [{ type: LinkType.Inner, name: t('navbar.quantum'), url: '/quantum', icon: <Quantum /> }]
+      : [FiberMenuItem, FaucetMenuItem]),
   ]
   return list
 }

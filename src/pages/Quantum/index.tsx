@@ -16,6 +16,7 @@ const formatPercent = (ratio: string | undefined) => {
   if (!ratio) return '0'
   const value = Number(ratio) * 100
   if (!Number.isFinite(value)) return '0'
+  if (value > 0 && value < 0.0001) return '<0.0001'
   return value === 0 ? '0' : value.toFixed(4)
 }
 
