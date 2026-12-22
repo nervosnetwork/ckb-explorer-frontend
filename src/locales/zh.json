@@ -204,6 +204,7 @@
       "wallet": "钱包",
       "charts": "图表",
       "fee_rate": "费率",
+      "nodes_map": "节点地图",
       "nervos_dao": "Nervos DAO",
       "faucet": "水龙头",
       "rgbpp": "RGB++",
@@ -1294,6 +1295,7 @@
       "titlenext": " 对接新的API，避免业务受影响。"
     },
     "quantum": {
+      "as_of": "数据更新于",
       "title": "CKB 抗量子采用率",
       "subtitle": "有多少流通中的 CKB 已使用 SPHINCS+ 抗量子签名锁保护",
       "ratio_label": "占流通总量",

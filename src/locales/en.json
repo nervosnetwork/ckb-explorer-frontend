@@ -196,6 +196,7 @@
       "wallet": "Wallet",
       "charts": "Charts",
       "fee_rate": "Fee Rate",
+      "nodes_map": "Nodes Map",
       "nervos_dao": "Nervos DAO",
       "faucet": "Faucet",
       "rgbpp": "RGB++",
@@ -1334,6 +1335,7 @@
       "titlenext": " to avoid disruption"
     },
     "quantum": {
+      "as_of": "Updated",
       "title": "CKB Quantum-Resistant Adoption",
       "subtitle": "How much circulating CKB is secured by the SPHINCS+ quantum-resistant lock",
       "ratio_label": "of circulating supply",

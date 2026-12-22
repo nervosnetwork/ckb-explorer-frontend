@@ -1,0 +1,22 @@
+.version {
+  width: 100%;
+  background-color: #2d3039;
+  border-radius: 16px;
+  overflow: hidden;
+
+  .versionGraph {
+    min-height: 350px;
+  }
+
+  .helpIcon {
+    margin-left: 11px;
+    width: 18px;
+    height: 18px;
+    color: #5c6f84;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1279px) {
+    margin-top: 20px;
+  }
+}

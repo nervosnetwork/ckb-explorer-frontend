@@ -1320,57 +1320,6 @@ export const apiFetcher = {
   // ==================
   // Fiber
   // ==================
-  getFiberPeerList: (page = 1, pageSize = 10) => {
-    return requesterV2
-      .get(
-        `/fiber/peers?${new URLSearchParams({
-          page: page.toString(),
-          page_size: pageSize.toString(),
-        })}`,
-      )
-      .then(res =>
-        toCamelcase<
-          Response.Response<{
-            fiberPeers: Fiber.Peer.ItemInList[]
-            meta: {
-              total: number
-              pageSize: number
-            }
-          }>
-        >(res.data),
-      )
-  },
-
-  getFiberPeerDetail: (id: string) => {
-    return requesterV2
-      .get(`/fiber/peers/${id}`)
-      .then(res => toCamelcase<Response.Response<Fiber.Peer.Detail>>(res.data))
-  },
-
-  getFiberChannel: (id: string) => {
-    return requesterV2
-      .get(`/fiber/channels/${id}`)
-      .then(res => toCamelcase<Response.Response<Fiber.Channel.Detail>>(res.data))
-  },
-
-  addFiberPeer: (params: { rpc: string; id: string; name?: string }) => {
-    return requesterV2
-      .post(`/fiber/peers`, {
-        name: params.name,
-        rpc_listening_addr: params.rpc,
-        peer_id: params.id,
-      })
-      .catch(e => {
-        if (Array.isArray(e.response?.data)) {
-          const res = e.response.data[0]
-          if (res) {
-            throw new Error(res.title)
-          }
-        }
-        throw e
-      })
-  },
-
   getGraphNodes: ({
     addressHash,
     page = 1,

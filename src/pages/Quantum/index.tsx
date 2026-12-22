@@ -82,6 +82,11 @@ const QuantumPage = () => {
         <div className={styles.hero}>
           <div className={styles.heroValue}>{formatPercent(current?.circulationRatio)}%</div>
           <div className={styles.heroLabel}>{t('quantum.ratio_label')}</div>
+          {current && (
+            <div className={styles.heroLabel}>
+              {t('quantum.as_of')} {new Date(current.updatedAt).toLocaleString()}
+            </div>
+          )}
         </div>
 
         <div className={styles.cards}>
@@ -124,15 +129,25 @@ const QuantumPage = () => {
             </div>
           </div>
           {points.length > 1 ? (
-            <svg className={styles.chart} viewBox="0 0 100 100" preserveAspectRatio="none">
-              <polyline
-                points={polyline}
-                fill="none"
-                stroke="#00A7F1"
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
+            <>
+              <svg className={styles.chart} viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline
+                  points={polyline}
+                  fill="none"
+                  stroke="#00A7F1"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              <div className={styles.sectionHeader}>
+                <span>
+                  {points[0].statDate} · {formatPercent(points[0].circulationRatio)}%
+                </span>
+                <span>
+                  {points[points.length - 1].statDate} · {formatPercent(points[points.length - 1].circulationRatio)}%
+                </span>
+              </div>
+            </>
           ) : (
             <p className={styles.empty}>{t('quantum.no_history')}</p>
           )}
