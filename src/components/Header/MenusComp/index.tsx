@@ -141,7 +141,7 @@ const useMenuDataList = () => {
       type: LinkType.Inner,
       name: t('navbar.nodes_map'),
       url: '/nodes-map',
-      icon: <NodesMap />,
+      icon: <NodesMap className={styles.navIcon} />,
     },
     ...(IS_MAINNET
       ? [
@@ -149,7 +149,7 @@ const useMenuDataList = () => {
             type: LinkType.Inner,
             name: t('navbar.quantum'),
             url: '/quantum',
-            icon: <Quantum className={styles.quantumIcon} />,
+            icon: <Quantum className={styles.navIcon} />,
           },
         ]
       : [FiberMenuItem, FaucetMenuItem]),
@@ -365,7 +365,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
               className={styles.headerMenusItem}
               to={menu.url ?? '/'}
               key={menu.name}
-              title={menu.name}
+              aria-label={menu.name}
               aria-current={page === menu.url ? 'page' : undefined}
               data-popup={menu.name}
             >
@@ -382,7 +382,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
               target="_blank"
               rel="noopener noreferrer"
               key={menu.name}
-              title={menu.name}
+              aria-label={menu.name}
               data-popup={menu.name}
             >
               {menu.icon}

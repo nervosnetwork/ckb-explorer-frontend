@@ -232,10 +232,18 @@
 
 .headerMenusItem,
 .mobileMenuInnerLink {
-  &[aria-current='page'] .quantumIcon,
-  &:focus-visible .quantumIcon,
-  &:hover .quantumIcon {
-    color: var(--primary-color);
+  .navIcon {
+    color: #98a4ab;
+  }
+
+  &:hover .navIcon,
+  &:focus-visible .navIcon {
+    color: white;
+    filter: none;
     mix-blend-mode: normal;
+  }
+
+  &[aria-current='page'] .navIcon {
+    color: var(--primary-color);
   }
 }
