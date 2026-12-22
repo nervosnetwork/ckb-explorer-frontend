@@ -428,6 +428,7 @@ export interface RGBCells {
 export namespace QuantumStats {
   // Capacity values come back as shannon strings, like every other v2 capacity field.
   export interface Current {
+    blockNumber?: number
     sphincsCapacity: string
     sphincsDaoCapacity: string
     sphincsLiveCellsCount: number

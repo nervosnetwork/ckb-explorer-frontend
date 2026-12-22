@@ -2,37 +2,37 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import BigNumber from 'bignumber.js'
+import {
+  ArrowUpRight,
+  BookOpen,
+  Boxes,
+  Clock3,
+  Landmark,
+  RefreshCw,
+  ScanLine,
+  Search,
+  ShieldCheck,
+  Wallet,
+} from 'lucide-react'
 import Content from '../../components/Content'
+import { Link } from '../../components/Link'
 import Loading from '../../components/Loading'
 import { explorerService, QuantumStats } from '../../services/ExplorerService'
-import { localeNumberString } from '../../utils/number'
+import type { RequestError } from '../../services/ExplorerService/requester'
+import Trend from './Trend'
+import { compactCkb, formatPercent } from './format'
 import styles from './index.module.scss'
-
-const RANGES = ['30d', '90d', 'all'] as const
-type Range = (typeof RANGES)[number]
-
-const formatPercent = (ratio: string | undefined) => {
-  if (ratio === undefined) return '—'
-  if (!ratio) return '0'
-  const value = Number(ratio) * 100
-  if (!Number.isFinite(value)) return '0'
-  if (value > 0 && value < 0.0001) return '<0.0001'
-  return value === 0 ? '0' : value.toFixed(4)
-}
 
 const Capacity = ({ shannon }: { shannon?: string }) => {
   const { t, i18n } = useTranslation()
   const amount = new BigNumber(shannon ?? '').shiftedBy(-8)
   if (!amount.isFinite()) return <>—</>
   const exact = amount.toFormat()
-  const compact = new Intl.NumberFormat(i18n.language, {
-    notation: 'compact',
-    maximumFractionDigits: amount.lt(1) ? 8 : 2,
-  }).format(amount.toNumber())
-  if (compact === exact) return <>{exact} CKB</>
+  const compact = compactCkb(amount, i18n.language)
+  if (compact === `${exact} CKB`) return <>{exact} CKB</>
   return (
     <details className={styles.capacity}>
-      <summary title={t('quantum.exact')}>{compact} CKB</summary>
+      <summary title={t('quantum.exact')}>{compact}</summary>
       <span>{exact} CKB</span>
     </details>
   )
@@ -51,16 +51,19 @@ const Methodology = () => {
   return (
     <section className={styles.method}>
       <div>
-        <h2>{t('quantum.method.title')}</h2>
+        <h2>
+          <BookOpen size={20} />
+          {t('quantum.method.title')}
+        </h2>
         <p>{t('quantum.method.intro')}</p>
       </div>
       <div>
         {Object.entries(sources).map(([key, url]) => (
-          <details key={key} open>
+          <details key={key} open={key === 'adoption'}>
             <summary>{t(`quantum.method.${key}.question`)}</summary>
             <p>{t(`quantum.method.${key}.answer`)}</p>
             <a href={url} target="_blank" rel="noreferrer">
-              {t(`quantum.method.${key}.source`)}
+              {t(`quantum.method.${key}.source`)} <ArrowUpRight size={14} />
             </a>
           </details>
         ))}
@@ -69,179 +72,200 @@ const Methodology = () => {
   )
 }
 
-const QuantumPage = () => {
+const Overview = ({ stats }: { stats: QuantumStats.Current }) => {
   const { t, i18n } = useTranslation()
-  const [range, setRange] = useState<Range>('30d')
+  const total = new BigNumber(stats.sphincsCapacity)
+  const daoShare = total.gt(0) ? new BigNumber(stats.sphincsDaoCapacity).div(total).toNumber() : null
+  const count = new Intl.NumberFormat(i18n.language)
+
+  return (
+    <section className={styles.overview} aria-label={t('quantum.title')}>
+      <div className={styles.hero}>
+        <div className={styles.kicker}>
+          <ShieldCheck size={18} />
+          {t('quantum.ratio_label')}
+        </div>
+        <div className={styles.heroValue}>{formatPercent(Number(stats.circulationRatio))}</div>
+        <dl className={styles.totals}>
+          <div>
+            <dt>{t('quantum.sphincs_capacity')}</dt>
+            <dd>
+              <Capacity shannon={stats.sphincsCapacity} />
+            </dd>
+          </div>
+          <div>
+            <dt>{t('quantum.circulating_supply')}</dt>
+            <dd>
+              <Capacity shannon={stats.circulatingSupply} />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <dl className={styles.breakdown}>
+        <div>
+          <dt>
+            <Wallet size={17} />
+            {t('quantum.addresses')}
+          </dt>
+          <dd>{count.format(stats.sphincsAddressesCount)}</dd>
+        </div>
+        <div>
+          <dt>
+            <Boxes size={17} />
+            {t('quantum.live_cells')}
+          </dt>
+          <dd>{count.format(stats.sphincsLiveCellsCount)}</dd>
+        </div>
+        <div className={styles.dao}>
+          <dt>
+            <Landmark size={17} />
+            {t('quantum.dao_capacity')}
+          </dt>
+          <dd>
+            <Capacity shannon={stats.sphincsDaoCapacity} />
+            <div className={styles.bar} aria-hidden="true">
+              <div style={{ width: `${(daoShare ?? 0) * 100}%` }} />
+            </div>
+            <div className={styles.daoLabel}>
+              {t('quantum.dao_share')}
+              <strong>{daoShare === null ? '—' : `${(daoShare * 100).toFixed(2)}%`}</strong>
+            </div>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  )
+}
+
+const AddressLookup = () => {
+  const { t } = useTranslation()
   const [address, setAddress] = useState('')
   const [submitted, setSubmitted] = useState('')
-
-  const {
-    data: current,
-    isLoading,
-    isError,
-    error,
-  } = useQuery<QuantumStats.Current>(['quantum-stats'], () => explorerService.api.fetchQuantumStats(), {
-    refetchInterval: 1000 * 60 * 10,
-  })
-
-  const { data: history } = useQuery<QuantumStats.HistoryItem[]>(['quantum-stats-history', range], () =>
-    explorerService.api.fetchQuantumStatsHistory(range),
-  )
-
-  const { data: addressInfo, isError: addressError } = useQuery<QuantumStats.AddressInfo>(
+  const { data, isFetching, error, refetch } = useQuery<QuantumStats.AddressInfo, RequestError>(
     ['quantum-stats-address', submitted],
     () => explorerService.api.fetchQuantumStatsAddress(submitted),
     { enabled: submitted !== '', retry: false },
   )
+  return (
+    <section className={styles.lookup}>
+      <div>
+        <h2>
+          <ScanLine size={21} />
+          {t('quantum.check_address')}
+        </h2>
+        <p>{t('quantum.address_intro')}</p>
+      </div>
+      <form
+        className={styles.search}
+        onSubmit={event => {
+          event.preventDefault()
+          const value = address.trim()
+          if (!value || isFetching) return
+          if (value === submitted) refetch()
+          else setSubmitted(value)
+        }}
+      >
+        <input
+          aria-label={t('quantum.address_placeholder')}
+          placeholder={t('quantum.address_placeholder')}
+          value={address}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={event => {
+            setAddress(event.target.value)
+            setSubmitted('')
+          }}
+        />
+        <button type="submit" disabled={!address.trim() || isFetching}>
+          <Search size={17} />
+          {t(isFetching ? 'quantum.checking' : 'quantum.check')}
+        </button>
+      </form>
+      {submitted && error && (
+        <p role="alert" className={styles.error}>
+          {t(error.response?.status === 422 ? 'quantum.invalid_address' : 'quantum.load_failed')}
+        </p>
+      )}
+      {submitted && data && (
+        <div className={styles.result} aria-live="polite">
+          <strong data-match={data.quantumResistant}>
+            {t(data.quantumResistant ? 'quantum.safe' : 'quantum.not_safe')}
+          </strong>
+          <dl>
+            <dt>code_hash</dt>
+            <dd>{data.codeHash}</dd>
+            <dt>hash_type</dt>
+            <dd>{data.hashType}</dd>
+            <dt>args</dt>
+            <dd>{data.args}</dd>
+            <dt>{t('quantum.balance')}</dt>
+            <dd>
+              <Capacity shannon={data.balance} />
+            </dd>
+          </dl>
+        </div>
+      )}
+    </section>
+  )
+}
 
+const QuantumPage = () => {
+  const { t, i18n } = useTranslation()
+  const {
+    data: current,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery(['quantum-stats'], () => explorerService.api.fetchQuantumStats(), { refetchInterval: 1000 * 60 * 10 })
   if (isLoading) return <Loading show />
 
-  // The v2 API is not part of every deployment yet; say so instead of rendering zeros.
-  if (isError) {
-    return (
-      <Content>
-        <div className={`${styles.container} container`}>
-          <h1 className={styles.title}>{t('quantum.title')}</h1>
-          <p className={styles.error}>
-            {t('quantum.load_failed')}: {(error as Error)?.message}
-          </p>
-        </div>
-      </Content>
-    )
-  }
-
-  const points = history ?? []
-  const maxRatio = Math.max(...points.map(p => Number(p.circulationRatio) || 0), 0.00000001)
-  const polyline = points
-    .map((p, i) => {
-      const x = points.length === 1 ? 0 : (i / (points.length - 1)) * 100
-      const y = 100 - ((Number(p.circulationRatio) || 0) / maxRatio) * 100
-      return `${x},${y}`
-    })
-    .join(' ')
-
   return (
-    <Content>
-      <div className={`${styles.container} container`}>
-        <h1 className={styles.title}>{t('quantum.title')}</h1>
-        <p className={styles.subtitle}>{t('quantum.subtitle')}</p>
-
-        <div className={styles.hero}>
-          <div className={styles.heroValue}>{formatPercent(current?.circulationRatio)}%</div>
-          <div className={styles.heroLabel}>{t('quantum.ratio_label')}</div>
-          {current && (
-            <div className={styles.heroLabel}>
-              {t('quantum.as_of')} {new Date(current.updatedAt).toLocaleString(i18n.language)}
-            </div>
-          )}
-        </div>
-
-        <div className={styles.cards}>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>{t('quantum.sphincs_capacity')}</div>
-            <div className={styles.cardValue}>
-              <Capacity shannon={current?.sphincsCapacity} />
-            </div>
+    <Content style={{ background: '#0b1012' }}>
+      <div className={`${styles.page} container`}>
+        <div className={styles.heading}>
+          <div>
+            <h1>{t('quantum.title')}</h1>
+            <p>{t('quantum.subtitle')}</p>
           </div>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>{t('quantum.circulating_supply')}</div>
-            <div className={styles.cardValue}>
-              <Capacity shannon={current?.circulatingSupply} />
-            </div>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>{t('quantum.addresses')}</div>
-            <div className={styles.cardValue}>{localeNumberString(current?.sphincsAddressesCount ?? 0)}</div>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>{t('quantum.live_cells')}</div>
-            <div className={styles.cardValue}>{localeNumberString(current?.sphincsLiveCellsCount ?? 0)}</div>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>{t('quantum.dao_capacity')}</div>
-            <div className={styles.cardValue}>
-              <Capacity shannon={current?.sphincsDaoCapacity} />
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2>{t('quantum.trend')}</h2>
-            <div className={styles.ranges}>
-              {RANGES.map(r => (
-                <button
-                  key={r}
-                  type="button"
-                  className={r === range ? styles.rangeActive : styles.range}
-                  onClick={() => setRange(r)}
-                >
-                  {t(`quantum.range_${r}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-          {points.length > 1 ? (
-            <>
-              <svg className={styles.chart} viewBox="0 0 100 100" preserveAspectRatio="none">
-                <polyline
-                  points={polyline}
-                  fill="none"
-                  stroke="#00A7F1"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-              <div className={styles.sectionHeader}>
-                <span>
-                  {points[0].statDate} · {formatPercent(points[0].circulationRatio)}%
-                </span>
-                <span>
-                  {points[points.length - 1].statDate} · {formatPercent(points[points.length - 1].circulationRatio)}%
-                </span>
-              </div>
-            </>
-          ) : (
-            <p className={styles.empty}>{t('quantum.no_history')}</p>
-          )}
-        </div>
-
-        <div className={styles.section}>
-          <h2>{t('quantum.check_address')}</h2>
-          <div className={styles.search}>
-            <input
-              placeholder={t('quantum.address_placeholder')}
-              value={address}
-              onChange={e => setAddress(e.target.value)}
-              onKeyDown={e => {
-                if (e.key === 'Enter') setSubmitted(address.trim())
-              }}
-            />
-            <button type="button" onClick={() => setSubmitted(address.trim())}>
-              {t('quantum.check')}
+          <div className={styles.timestamp}>
+            {current && (
+              <>
+                {current.blockNumber != null && (
+                  <Link to={`/block/${current.blockNumber}`}>#{current.blockNumber.toLocaleString(i18n.language)}</Link>
+                )}
+                <Clock3 size={15} />
+                {t('quantum.as_of')}
+                <time dateTime={current.updatedAt}>
+                  {new Date(current.updatedAt).toLocaleString(i18n.language, {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </time>
+              </>
+            )}
+            <button
+              type="button"
+              title={t('quantum.refresh')}
+              aria-label={t('quantum.refresh')}
+              disabled={isFetching}
+              onClick={() => refetch()}
+            >
+              <RefreshCw size={15} />
             </button>
           </div>
-          {submitted && addressError && <p className={styles.error}>{t('quantum.invalid_address')}</p>}
-          {addressInfo && (
-            <div className={styles.addressResult}>
-              <div className={styles.badge} data-safe={addressInfo.quantumResistant}>
-                {addressInfo.quantumResistant ? t('quantum.safe') : t('quantum.not_safe')}
-              </div>
-              <dl>
-                <dt>code_hash</dt>
-                <dd className={styles.mono}>{addressInfo.codeHash}</dd>
-                <dt>hash_type</dt>
-                <dd className={styles.mono}>{addressInfo.hashType}</dd>
-                <dt>args</dt>
-                <dd className={styles.mono}>{addressInfo.args}</dd>
-                <dt>{t('quantum.balance')}</dt>
-                <dd>
-                  <Capacity shannon={addressInfo.balance} />
-                </dd>
-              </dl>
-            </div>
-          )}
         </div>
+        {isError && (
+          <p className={styles.error} role="alert">
+            {t('quantum.load_failed')}
+          </p>
+        )}
+        {current && <Overview stats={current} />}
+        <Trend />
+        <AddressLookup />
         <Methodology />
       </div>
     </Content>
