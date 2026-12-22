@@ -49,7 +49,10 @@ export const TipsArea = ({ children }: { children: ReactNode }) => (
 export const CodeBlock = ({ children, className }: { children: ReactNode; className?: string }) => {
   const text = typeof children === 'string' ? children : String(children ?? '')
   const [copied, setCopied] = useState(false)
-  const showCopy = className?.includes('language-bash') || className?.includes('language-html')
+  const showCopy =
+    className?.includes('language-bash') ||
+    className?.includes('language-html') ||
+    className?.includes('language-powershell')
 
   const copy = () => {
     navigator.clipboard
