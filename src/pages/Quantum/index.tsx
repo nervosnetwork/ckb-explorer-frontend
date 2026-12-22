@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import BigNumber from 'bignumber.js'
 import Content from '../../components/Content'
 import Loading from '../../components/Loading'
 import { explorerService, QuantumStats } from '../../services/ExplorerService'
-import { shannonToCkb } from '../../utils/util'
 import { localeNumberString } from '../../utils/number'
 import styles from './index.module.scss'
 
@@ -20,10 +20,57 @@ const formatPercent = (ratio: string | undefined) => {
   return value === 0 ? '0' : value.toFixed(4)
 }
 
-const formatCkb = (shannon: string | undefined) => (shannon ? localeNumberString(shannonToCkb(shannon)) : '0')
+const Capacity = ({ shannon }: { shannon?: string }) => {
+  const { t, i18n } = useTranslation()
+  const amount = new BigNumber(shannon ?? '').shiftedBy(-8)
+  if (!amount.isFinite()) return <>—</>
+  const exact = amount.toFormat()
+  const compact = new Intl.NumberFormat(i18n.language, {
+    notation: 'compact',
+    maximumFractionDigits: amount.lt(1) ? 8 : 2,
+  }).format(amount.toNumber())
+  if (compact === exact) return <>{exact} CKB</>
+  return (
+    <details className={styles.capacity}>
+      <summary title={t('quantum.exact')}>{compact} CKB</summary>
+      <span>{exact} CKB</span>
+    </details>
+  )
+}
+
+const sources = {
+  adoption: 'https://github.com/nervosnetwork/quantum-resistant-lock-script#mainnet',
+  supply:
+    'https://github.com/nervosnetwork/ckb-explorer/blob/d572af84530e4caa3137e49d5ce6bb81634d31cb/app/models/market_data.rb#L111-L115',
+  updates:
+    'https://github.com/nervosnetwork/ckb-explorer/blob/d572af84530e4caa3137e49d5ce6bb81634d31cb/app/services/quantum_stats/collector.rb',
+}
+
+const Methodology = () => {
+  const { t } = useTranslation()
+  return (
+    <section className={styles.method}>
+      <div>
+        <h2>{t('quantum.method.title')}</h2>
+        <p>{t('quantum.method.intro')}</p>
+      </div>
+      <div>
+        {Object.entries(sources).map(([key, url]) => (
+          <details key={key} open>
+            <summary>{t(`quantum.method.${key}.question`)}</summary>
+            <p>{t(`quantum.method.${key}.answer`)}</p>
+            <a href={url} target="_blank" rel="noreferrer">
+              {t(`quantum.method.${key}.source`)}
+            </a>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 const QuantumPage = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [range, setRange] = useState<Range>('30d')
   const [address, setAddress] = useState('')
   const [submitted, setSubmitted] = useState('')
@@ -84,7 +131,7 @@ const QuantumPage = () => {
           <div className={styles.heroLabel}>{t('quantum.ratio_label')}</div>
           {current && (
             <div className={styles.heroLabel}>
-              {t('quantum.as_of')} {new Date(current.updatedAt).toLocaleString()}
+              {t('quantum.as_of')} {new Date(current.updatedAt).toLocaleString(i18n.language)}
             </div>
           )}
         </div>
@@ -92,11 +139,15 @@ const QuantumPage = () => {
         <div className={styles.cards}>
           <div className={styles.card}>
             <div className={styles.cardLabel}>{t('quantum.sphincs_capacity')}</div>
-            <div className={styles.cardValue}>{formatCkb(current?.sphincsCapacity)} CKB</div>
+            <div className={styles.cardValue}>
+              <Capacity shannon={current?.sphincsCapacity} />
+            </div>
           </div>
           <div className={styles.card}>
             <div className={styles.cardLabel}>{t('quantum.circulating_supply')}</div>
-            <div className={styles.cardValue}>{formatCkb(current?.circulatingSupply)} CKB</div>
+            <div className={styles.cardValue}>
+              <Capacity shannon={current?.circulatingSupply} />
+            </div>
           </div>
           <div className={styles.card}>
             <div className={styles.cardLabel}>{t('quantum.addresses')}</div>
@@ -108,7 +159,9 @@ const QuantumPage = () => {
           </div>
           <div className={styles.card}>
             <div className={styles.cardLabel}>{t('quantum.dao_capacity')}</div>
-            <div className={styles.cardValue}>{formatCkb(current?.sphincsDaoCapacity)} CKB</div>
+            <div className={styles.cardValue}>
+              <Capacity shannon={current?.sphincsDaoCapacity} />
+            </div>
           </div>
         </div>
 
@@ -182,11 +235,14 @@ const QuantumPage = () => {
                 <dt>args</dt>
                 <dd className={styles.mono}>{addressInfo.args}</dd>
                 <dt>{t('quantum.balance')}</dt>
-                <dd>{formatCkb(addressInfo.balance)} CKB</dd>
+                <dd>
+                  <Capacity shannon={addressInfo.balance} />
+                </dd>
               </dl>
             </div>
           )}
         </div>
+        <Methodology />
       </div>
     </Content>
   )

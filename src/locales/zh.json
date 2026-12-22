@@ -1295,6 +1295,26 @@
       "titlenext": " 对接新的API，避免业务受影响。"
     },
     "quantum": {
+      "exact": "查看完整金额",
+      "method": {
+        "title": "统计口径",
+        "intro": "采用率 = 使用 SPHINCS+ 锁的 CKB 金额 ÷ 主网流通量。点击带虚线的金额可查看完整数值。",
+        "adoption": {
+          "question": "哪些 CKB 计入抗量子采用率？",
+          "answer": "统计主网上直接使用指定 SPHINCS+ 锁的未花费 Cell 面值，包括 Nervos DAO 存款和正在提取的 Cell。同一有余额的地址只计一次，一个人可以持有多个地址。其他锁和链下支付不在统计范围内。",
+          "source": "SPHINCS+ 主网部署记录"
+        },
+        "supply": {
+          "question": "流通量如何计算？",
+          "answer": "Explorer 从已发行总量中扣除创世销毁、尚未发放的二级发行、仍在锁定期的分配额度和漏洞赏金地址余额。历史采用率使用对应日期的流通量。",
+          "source": "查看流通量公式"
+        },
+        "updates": {
+          "question": "数据多久更新一次？",
+          "answer": "页面在前台时每 10 分钟请求一次最新统计。历史趋势按北京时间（UTC+8）每天结束时的未花费 Cell 计算，次日生成快照。",
+          "source": "查看统计代码"
+        }
+      },
       "as_of": "数据更新于",
       "title": "CKB 抗量子采用率",
       "subtitle": "有多少流通中的 CKB 已使用 SPHINCS+ 抗量子签名锁保护",

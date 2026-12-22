@@ -1335,6 +1335,26 @@
       "titlenext": " to avoid disruption"
     },
     "quantum": {
+      "exact": "Show exact amount",
+      "method": {
+        "title": "Methodology",
+        "intro": "Adoption is the share of circulating mainnet CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",
+        "adoption": {
+          "question": "Which CKB counts toward adoption?",
+          "answer": "We sum unspent cells locked directly by the tracked SPHINCS+ script, including Nervos DAO deposits and pending withdrawals. Each funded address counts once. One person may hold several addresses. Other locks and off-chain payments are outside this measure.",
+          "source": "SPHINCS+ mainnet deployment"
+        },
+        "supply": {
+          "question": "How is circulating supply calculated?",
+          "answer": "Explorer deducts the genesis burn, undistributed secondary issuance, allocations still under lockup and the bug bounty balance from total issuance. Each historical ratio uses the supply for that day.",
+          "source": "Circulating supply formula"
+        },
+        "updates": {
+          "question": "How often do the figures update?",
+          "answer": "While this page is visible, it requests current statistics every 10 minutes. Daily snapshots are generated the following day from cells unspent at the end of each day in UTC+8.",
+          "source": "View the calculation"
+        }
+      },
       "as_of": "Updated",
       "title": "CKB Quantum-Resistant Adoption",
       "subtitle": "How much circulating CKB is secured by the SPHINCS+ quantum-resistant lock",
