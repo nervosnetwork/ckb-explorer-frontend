@@ -1336,6 +1336,11 @@
     },
     "quantum": {
       "exact": "Show exact amount",
+      "lock": {
+        "title": "Post-quantum locks on CKB",
+        "intro": "A lock script sets the rules for spending a cell. The SPHINCS+ lock verifies hash-based signatures. You can use it by transferring CKB to an address secured by this lock.",
+        "article": "Read the official Nervos guide"
+      },
       "method": {
         "title": "Methodology",
         "intro": "Adoption is the share of circulating mainnet CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",

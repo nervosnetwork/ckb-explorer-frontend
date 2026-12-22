@@ -511,11 +511,11 @@
   }
 
   details {
-    padding-bottom: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
 
-    + details {
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+    &:first-of-type {
+      margin-top: 18px;
     }
   }
 

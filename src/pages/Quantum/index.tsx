@@ -5,6 +5,7 @@ import BigNumber from 'bignumber.js'
 import {
   ArrowUpRight,
   BookOpen,
+  ChartNoAxesCombined,
   Boxes,
   Clock3,
   Landmark,
@@ -53,11 +54,19 @@ const Methodology = () => {
       <div>
         <h2>
           <BookOpen size={20} />
+          {t('quantum.lock.title')}
+        </h2>
+        <p>{t('quantum.lock.intro')}</p>
+        <a href="https://docs.nervos.org/docs/ckb-features/native-quantum-resistance" target="_blank" rel="noreferrer">
+          {t('quantum.lock.article')} <ArrowUpRight size={14} />
+        </a>
+      </div>
+      <div>
+        <h2>
+          <ChartNoAxesCombined size={20} />
           {t('quantum.method.title')}
         </h2>
         <p>{t('quantum.method.intro')}</p>
-      </div>
-      <div>
         {Object.entries(sources).map(([key, url]) => (
           <details key={key} open={key === 'adoption'}>
             <summary>{t(`quantum.method.${key}.question`)}</summary>
