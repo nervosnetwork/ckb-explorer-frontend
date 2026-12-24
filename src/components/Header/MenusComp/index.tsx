@@ -143,16 +143,13 @@ const useMenuDataList = () => {
       url: '/nodes-map',
       icon: <NodesMap className={styles.navIcon} />,
     },
-    ...(IS_MAINNET
-      ? [
-          {
-            type: LinkType.Inner,
-            name: t('navbar.quantum'),
-            url: '/quantum',
-            icon: <Quantum className={styles.navIcon} />,
-          },
-        ]
-      : [FiberMenuItem, FaucetMenuItem]),
+    {
+      type: LinkType.Inner,
+      name: t('navbar.quantum'),
+      url: '/quantum',
+      icon: <Quantum className={styles.navIcon} />,
+    },
+    ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
   return list
 }

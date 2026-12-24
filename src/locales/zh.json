@@ -1308,11 +1308,11 @@
       },
       "method": {
         "title": "统计口径",
-        "intro": "采用率 = 使用 SPHINCS+ 锁的 CKB 金额 ÷ 主网流通量。点击带虚线的金额可查看完整数值。",
+        "intro": "采用率 = 使用 SPHINCS+ 锁的 CKB 金额 ÷ 流通量。点击带虚线的金额可查看完整数值。",
         "adoption": {
           "question": "哪些 CKB 计入抗量子采用率？",
-          "answer": "统计主网上直接使用指定 SPHINCS+ 锁的未花费 Cell 面值，包括 Nervos DAO 存款和正在提取的 Cell。同一有余额的地址只计一次，一个人可以持有多个地址。其他锁和链下支付不在统计范围内。",
-          "source": "SPHINCS+ 主网部署记录"
+          "answer": "统计当前网络上直接使用指定 SPHINCS+ 锁的未花费 Cell 面值，包括 Nervos DAO 存款和正在提取的 Cell。同一有余额的地址只计一次，一个人可以持有多个地址。其他锁和链下支付不在统计范围内。",
+          "source": "SPHINCS+ {{network}}部署记录"
         },
         "supply": {
           "question": "流通量如何计算？",
@@ -1327,10 +1327,10 @@
       },
       "as_of": "数据更新于",
       "title": "CKB 抗量子采用率",
-      "subtitle": "追踪 CKB 主网上直接使用 SPHINCS+ 签名锁的资产。",
-      "ratio_label": "占主网流通量",
+      "subtitle": "追踪 CKB {{network}}上直接使用 SPHINCS+ 签名锁的资产。",
+      "ratio_label": "占流通量",
       "sphincs_capacity": "SPHINCS+ 锁定金额",
-      "circulating_supply": "主网流通量",
+      "circulating_supply": "流通量",
       "addresses": "有余额的地址",
       "live_cells": "未花费的 Cell",
       "dao_capacity": "Nervos DAO 中的 CKB",
@@ -1340,9 +1340,9 @@
       "range_all": "全部",
       "no_history": "至少需要两天的快照才能显示趋势",
       "check_address": "地址锁查询",
-      "address_placeholder": "输入 ckb1 开头的地址",
+      "address_placeholder": "输入 {{prefix}} 开头的地址",
       "check": "查询",
-      "invalid_address": "地址无效",
+      "invalid_address": "请输入以 {{prefix}} 开头的有效地址",
       "safe": "抗量子（SPHINCS+）",
       "not_safe": "未使用统计范围内的 SPHINCS+ 锁",
       "balance": "余额",
@@ -1350,11 +1350,13 @@
       "dao_share": "占 SPHINCS+ 锁定金额",
       "share": "采用率",
       "amount": "锁定金额 (CKB)",
-      "address_intro": "检查主网地址是否使用 SPHINCS+ 锁。",
+      "address_intro": "检查当前网络的地址是否使用 SPHINCS+ 锁。",
       "checking": "查询中",
       "refresh": "刷新统计",
       "loading": "加载中…",
-      "retry": "加载失败，点击重试"
+      "retry": "加载失败，点击重试",
+      "mainnet": "主网",
+      "testnet": "测试网"
     }
   }
 }

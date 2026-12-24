@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Content from '../../components/Content'
 import { Link } from '../../components/Link'
+import { IS_MAINNET } from '../../constants/common'
 import Loading from '../../components/Loading'
 import { explorerService, QuantumStats } from '../../services/ExplorerService'
 import type { RequestError } from '../../services/ExplorerService/requester'
@@ -39,12 +40,15 @@ const Capacity = ({ shannon }: { shannon?: string }) => {
   )
 }
 
+const network = IS_MAINNET ? 'mainnet' : 'testnet'
+const prefix = IS_MAINNET ? 'ckb1' : 'ckt1'
+
 const sources = {
-  adoption: 'https://github.com/nervosnetwork/quantum-resistant-lock-script#mainnet',
+  adoption: `https://github.com/nervosnetwork/quantum-resistant-lock-script#${network}`,
   supply:
     'https://github.com/nervosnetwork/ckb-explorer/blob/d572af84530e4caa3137e49d5ce6bb81634d31cb/app/models/market_data.rb#L111-L115',
   updates:
-    'https://github.com/nervosnetwork/ckb-explorer/blob/d572af84530e4caa3137e49d5ce6bb81634d31cb/app/services/quantum_stats/collector.rb',
+    'https://github.com/nervosnetwork/ckb-explorer/blob/4be38c71146d6866ea62d9598e4636894c938780/app/services/quantum_stats/collector.rb',
 }
 
 const Methodology = () => {
@@ -82,7 +86,7 @@ const Methodology = () => {
             <summary>{t(`quantum.method.${key}.question`)}</summary>
             <p>{t(`quantum.method.${key}.answer`)}</p>
             <a href={url} target="_blank" rel="noreferrer">
-              {t(`quantum.method.${key}.source`)} <ArrowUpRight size={14} />
+              {t(`quantum.method.${key}.source`, { network: t(`quantum.${network}`) })} <ArrowUpRight size={14} />
             </a>
           </details>
         ))}
@@ -185,8 +189,8 @@ const AddressLookup = () => {
         }}
       >
         <input
-          aria-label={t('quantum.address_placeholder')}
-          placeholder={t('quantum.address_placeholder')}
+          aria-label={t('quantum.address_placeholder', { prefix })}
+          placeholder={t('quantum.address_placeholder', { prefix })}
           value={address}
           autoComplete="off"
           spellCheck={false}
@@ -202,7 +206,7 @@ const AddressLookup = () => {
       </form>
       {submitted && error && (
         <p role="alert" className={styles.error}>
-          {t(error.response?.status === 422 ? 'quantum.invalid_address' : 'quantum.load_failed')}
+          {t(error.response?.status === 422 ? 'quantum.invalid_address' : 'quantum.load_failed', { prefix })}
         </p>
       )}
       {submitted && data && (
@@ -245,7 +249,7 @@ const QuantumPage = () => {
         <div className={styles.heading}>
           <div>
             <h1>{t('quantum.title')}</h1>
-            <p>{t('quantum.subtitle')}</p>
+            <p>{t('quantum.subtitle', { network: t(`quantum.${network}`) })}</p>
           </div>
           <div className={styles.timestamp}>
             {current && (

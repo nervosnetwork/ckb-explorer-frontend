@@ -1348,11 +1348,11 @@
       },
       "method": {
         "title": "Methodology",
-        "intro": "Adoption is the share of circulating mainnet CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",
+        "intro": "Adoption is the share of circulating CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",
         "adoption": {
           "question": "Which CKB counts toward adoption?",
           "answer": "We sum unspent cells locked directly by the tracked SPHINCS+ script, including Nervos DAO deposits and pending withdrawals. Each funded address counts once. One person may hold several addresses. Other locks and off-chain payments are outside this measure.",
-          "source": "SPHINCS+ mainnet deployment"
+          "source": "SPHINCS+ {{network}} deployment"
         },
         "supply": {
           "question": "How is circulating supply calculated?",
@@ -1367,7 +1367,7 @@
       },
       "as_of": "Updated",
       "title": "CKB Post-Quantum Adoption",
-      "subtitle": "Track CKB held directly under the SPHINCS+ signature lock on mainnet.",
+      "subtitle": "Track CKB held directly under the SPHINCS+ signature lock on {{network}}.",
       "ratio_label": "Share of circulating CKB",
       "sphincs_capacity": "CKB under SPHINCS+",
       "circulating_supply": "Circulating supply",
@@ -1380,9 +1380,9 @@
       "range_all": "All",
       "no_history": "The trend needs at least two daily snapshots.",
       "check_address": "Check an address",
-      "address_placeholder": "Enter a ckb1 address",
+      "address_placeholder": "Enter a {{prefix}} address",
       "check": "Check",
-      "invalid_address": "Invalid address",
+      "invalid_address": "Enter a valid {{prefix}} address",
       "safe": "Quantum-resistant (SPHINCS+)",
       "not_safe": "Does not use the tracked SPHINCS+ lock",
       "balance": "Balance",
@@ -1390,11 +1390,13 @@
       "dao_share": "Share of SPHINCS+ holdings",
       "share": "Supply share",
       "amount": "Amount (CKB)",
-      "address_intro": "See if a mainnet address uses the SPHINCS+ lock.",
+      "address_intro": "Check whether an address on this network uses the SPHINCS+ lock.",
       "checking": "Checking",
       "refresh": "Refresh statistics",
       "loading": "Loading…",
-      "retry": "Could not load data. Retry"
+      "retry": "Could not load data. Retry",
+      "mainnet": "mainnet",
+      "testnet": "testnet"
     }
   }
 }

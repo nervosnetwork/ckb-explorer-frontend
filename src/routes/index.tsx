@@ -343,6 +343,10 @@ const routes: RouteProps[] = [
     component: FeeRateTracker,
   },
   {
+    path: '/quantum',
+    component: Quantum,
+  },
+  {
     path: '/nodes-map',
     component: NodeMap,
   },
@@ -413,7 +417,6 @@ const routes: RouteProps[] = [
   },
 ]
 if (IS_MAINNET) {
-  routes.push({ path: '/quantum', component: Quantum })
   routes.push({
     path: '/hardfork',
     component: HardFork,
