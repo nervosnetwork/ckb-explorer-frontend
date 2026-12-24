@@ -712,7 +712,9 @@ export const apiFetcher = {
       .then(res => toCamelcase<QuantumStats.HistoryItem[]>(res.data)),
 
   fetchQuantumStatsAddress: (address: string) =>
-    requesterV2.get(`quantum_stats/address/${encodeURIComponent(address)}`).then(res => toCamelcase<QuantumStats.AddressInfo>(res.data)),
+    requesterV2
+      .get(`quantum_stats/address/${encodeURIComponent(address)}`)
+      .then(res => toCamelcase<QuantumStats.AddressInfo>(res.data)),
 
   fetchStatisticTransactionFees: () =>
     requesterV2
