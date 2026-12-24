@@ -5,6 +5,7 @@ import BigNumber from 'bignumber.js'
 import { ChartNoAxesCombined } from 'lucide-react'
 import { explorerService, QuantumStats } from '../../services/ExplorerService'
 import { compactCkb, formatPercent } from './format'
+import { validDay } from './validation'
 import styles from './index.module.scss'
 
 const ranges = ['30d', '90d', 'all'] as const
@@ -32,7 +33,7 @@ const Plot = ({ days, metric }: { days: QuantumStats.HistoryItem[]; metric: Metr
     return value.toLocaleString(i18n.language)
   }
   const last = days.length - 1
-  const selected = Math.min(cursor ?? last, last)
+  const selected = cursor !== null && Number.isInteger(cursor) ? Math.max(0, Math.min(cursor, last)) : last
   const showYear = days[0].statDate.slice(0, 4) !== days[last].statDate.slice(0, 4)
   const y = (value: number) => 100 - (value / top) * 100
   const x = (index: number) => (index / last) * 100
@@ -79,7 +80,8 @@ const Plot = ({ days, metric }: { days: QuantumStats.HistoryItem[]; metric: Metr
         onPointerMove={event => {
           if (event.pointerType !== 'mouse') return
           const { left, width } = event.currentTarget.getBoundingClientRect()
-          setCursor(Math.max(0, Math.round(((event.clientX - left) / width) * last)))
+          if (width <= 0) return
+          setCursor(Math.round(((event.clientX - left) / width) * last))
         }}
         onPointerLeave={event => {
           if (event.pointerType === 'mouse') setCursor(null)
@@ -101,9 +103,11 @@ const Trend = () => {
   const { t } = useTranslation()
   const [range, setRange] = useState<(typeof ranges)[number]>('30d')
   const [metric, setMetric] = useState<Metric>('share')
-  const { data, isLoading, isError, refetch } = useQuery(['quantum-stats-history', range], () =>
-    explorerService.api.fetchQuantumStatsHistory(range),
-  )
+  const { data, isLoading, isError, refetch } = useQuery(['quantum-stats-history', range], async () => {
+    const days = await explorerService.api.fetchQuantumStatsHistory(range)
+    if (!Array.isArray(days) || !days.every(validDay)) throw new Error('Invalid quantum statistics history')
+    return days
+  })
 
   return (
     <section className={styles.trend}>

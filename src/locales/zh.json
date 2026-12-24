@@ -1303,7 +1303,7 @@
       },
       "wallet": {
         "title": "CKB 抗量子钱包",
-        "intro": "Quantum Purse 是一款社区开发的 CKB 桌面钱包，支持创建 SPHINCS+ 地址和签署交易。",
+        "intro": "Quantum Purse 是一款社区开发的 CKB 桌面钱包，支持创建 SPHINCS+ 地址和签署交易。访问第三方网站时，请自行核实下载来源。",
         "link": "访问 Quantum Purse 官网"
       },
       "method": {
@@ -1343,14 +1343,15 @@
       "address_placeholder": "输入 {{prefix}} 开头的地址",
       "check": "查询",
       "invalid_address": "请输入以 {{prefix}} 开头的有效地址",
-      "safe": "抗量子（SPHINCS+）",
+      "safe": "已匹配统计范围内的 SPHINCS+ 锁",
       "not_safe": "未使用统计范围内的 SPHINCS+ 锁",
       "balance": "余额",
       "load_failed": "数据加载失败",
+      "wrong_network": "统计接口与当前网络不一致，已暂停显示。",
       "dao_share": "占 SPHINCS+ 锁定金额",
       "share": "采用率",
       "amount": "锁定金额 (CKB)",
-      "address_intro": "检查当前网络的地址是否使用 SPHINCS+ 锁。",
+      "address_intro": "仅检查地址的锁脚本是否与当前网络的统计范围匹配，无法验证密钥归属或资金能否花费。",
       "checking": "查询中",
       "refresh": "刷新统计",
       "loading": "加载中…",

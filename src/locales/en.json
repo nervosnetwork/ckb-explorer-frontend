@@ -1343,7 +1343,7 @@
       },
       "wallet": {
         "title": "Post-quantum wallet",
-        "intro": "Quantum Purse is a community-built CKB desktop wallet for creating SPHINCS+ addresses and signing transactions.",
+        "intro": "Quantum Purse is a community-built CKB desktop wallet for creating SPHINCS+ addresses and signing transactions. Verify the download source on this third-party site.",
         "link": "Visit Quantum Purse"
       },
       "method": {
@@ -1383,14 +1383,15 @@
       "address_placeholder": "Enter a {{prefix}} address",
       "check": "Check",
       "invalid_address": "Enter a valid {{prefix}} address",
-      "safe": "Quantum-resistant (SPHINCS+)",
+      "safe": "Matches the tracked SPHINCS+ lock",
       "not_safe": "Does not use the tracked SPHINCS+ lock",
       "balance": "Balance",
       "load_failed": "Failed to load data",
+      "wrong_network": "The statistics API is on a different network. Results are hidden.",
       "dao_share": "Share of SPHINCS+ holdings",
       "share": "Supply share",
       "amount": "Amount (CKB)",
-      "address_intro": "Check whether an address on this network uses the SPHINCS+ lock.",
+      "address_intro": "This checks only whether the address matches the tracked lock on this network. It cannot verify key ownership or whether funds can be spent.",
       "checking": "Checking",
       "refresh": "Refresh statistics",
       "loading": "Loading…",

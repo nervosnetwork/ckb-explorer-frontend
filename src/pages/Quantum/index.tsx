@@ -23,6 +23,7 @@ import { explorerService, QuantumStats } from '../../services/ExplorerService'
 import type { RequestError } from '../../services/ExplorerService/requester'
 import Trend from './Trend'
 import { compactCkb, formatPercent } from './format'
+import { matchesAddress, maxAddressLength, validAddress, validStats } from './validation'
 import styles from './index.module.scss'
 
 const Capacity = ({ shannon }: { shannon?: string }) => {
@@ -43,12 +44,11 @@ const Capacity = ({ shannon }: { shannon?: string }) => {
 const network = IS_MAINNET ? 'mainnet' : 'testnet'
 const prefix = IS_MAINNET ? 'ckb1' : 'ckt1'
 
+const backendSource = 'https://github.com/nervosnetwork/ckb-explorer/blob/5474c0ed8d8252c24d97900a78be7ef293c734f4'
 const sources = {
   adoption: `https://github.com/nervosnetwork/quantum-resistant-lock-script#${network}`,
-  supply:
-    'https://github.com/nervosnetwork/ckb-explorer/blob/d572af84530e4caa3137e49d5ce6bb81634d31cb/app/models/market_data.rb#L111-L115',
-  updates:
-    'https://github.com/nervosnetwork/ckb-explorer/blob/4be38c71146d6866ea62d9598e4636894c938780/app/services/quantum_stats/collector.rb',
+  supply: `${backendSource}/app/models/market_data.rb#L111-L115`,
+  updates: `${backendSource}/app/services/quantum_stats/collector.rb`,
 }
 
 const Methodology = () => {
@@ -164,9 +164,14 @@ const AddressLookup = () => {
   const { t } = useTranslation()
   const [address, setAddress] = useState('')
   const [submitted, setSubmitted] = useState('')
+  const [invalid, setInvalid] = useState(false)
   const { data, isFetching, error, refetch } = useQuery<QuantumStats.AddressInfo, RequestError>(
     ['quantum-stats-address', submitted],
-    () => explorerService.api.fetchQuantumStatsAddress(submitted),
+    async () => {
+      const result = await explorerService.api.fetchQuantumStatsAddress(submitted)
+      if (!matchesAddress(result, submitted)) throw new Error('Unexpected address response')
+      return result
+    },
     { enabled: submitted !== '', retry: false },
   )
   return (
@@ -184,6 +189,10 @@ const AddressLookup = () => {
           event.preventDefault()
           const value = address.trim()
           if (!value || isFetching) return
+          if (!validAddress(value, prefix)) {
+            setInvalid(true)
+            return
+          }
           if (value === submitted) refetch()
           else setSubmitted(value)
         }}
@@ -192,11 +201,14 @@ const AddressLookup = () => {
           aria-label={t('quantum.address_placeholder', { prefix })}
           placeholder={t('quantum.address_placeholder', { prefix })}
           value={address}
+          maxLength={maxAddressLength}
+          aria-invalid={invalid || error?.response?.status === 422}
           autoComplete="off"
           spellCheck={false}
           onChange={event => {
             setAddress(event.target.value)
             setSubmitted('')
+            setInvalid(false)
           }}
         />
         <button type="submit" disabled={!address.trim() || isFetching}>
@@ -204,12 +216,14 @@ const AddressLookup = () => {
           {t(isFetching ? 'quantum.checking' : 'quantum.check')}
         </button>
       </form>
-      {submitted && error && (
+      {(invalid || (submitted && error)) && (
         <p role="alert" className={styles.error}>
-          {t(error.response?.status === 422 ? 'quantum.invalid_address' : 'quantum.load_failed', { prefix })}
+          {t(invalid || error?.response?.status === 422 ? 'quantum.invalid_address' : 'quantum.load_failed', {
+            prefix,
+          })}
         </p>
       )}
-      {submitted && data && (
+      {submitted && data && !error && !isFetching && (
         <div className={styles.result} aria-live="polite">
           <strong data-match={data.quantumResistant}>
             {t(data.quantumResistant ? 'quantum.safe' : 'quantum.not_safe')}
@@ -242,6 +256,8 @@ const QuantumPage = () => {
     refetch,
   } = useQuery(['quantum-stats'], () => explorerService.api.fetchQuantumStats(), { refetchInterval: 1000 * 60 * 10 })
   if (isLoading) return <Loading show />
+  const wrongNetwork = current && current.network !== network
+  const ready = current && !wrongNetwork && validStats(current) && Number.isFinite(Date.parse(current.updatedAt))
 
   return (
     <Content style={{ background: '#0b1012' }}>
@@ -252,7 +268,7 @@ const QuantumPage = () => {
             <p>{t('quantum.subtitle', { network: t(`quantum.${network}`) })}</p>
           </div>
           <div className={styles.timestamp}>
-            {current && (
+            {ready && (
               <>
                 {current.blockNumber != null && (
                   <Link to={`/block/${current.blockNumber}`}>#{current.blockNumber.toLocaleString(i18n.language)}</Link>
@@ -281,14 +297,14 @@ const QuantumPage = () => {
             </button>
           </div>
         </div>
-        {isError && (
+        {(isError || !ready) && (
           <p className={styles.error} role="alert">
-            {t('quantum.load_failed')}
+            {t(wrongNetwork ? 'quantum.wrong_network' : 'quantum.load_failed')}
           </p>
         )}
-        {current && <Overview stats={current} />}
-        <Trend />
-        <AddressLookup />
+        {ready && <Overview stats={current} />}
+        {!wrongNetwork && <Trend />}
+        {!wrongNetwork && <AddressLookup />}
         <Methodology />
       </div>
     </Content>
