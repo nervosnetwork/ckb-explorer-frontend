@@ -65,7 +65,13 @@
   }
 
   .leaflet-control-attribution {
-    display: none;
+    background: rgb(19 20 23 / 70%) !important;
+    color: #999 !important;
+    font-size: 10px;
+
+    a {
+      color: #6ce37c !important;
+    }
   }
 
   .leaflet-top.leaflet-right {
@@ -233,7 +239,11 @@
     top: 16px;
     right: 20px;
     z-index: 10;
+    padding: 0;
+    border: none;
+    background: transparent;
     color: #565a6a;
+    font-family: inherit;
     font-size: 20px;
     line-height: 1;
     cursor: pointer;

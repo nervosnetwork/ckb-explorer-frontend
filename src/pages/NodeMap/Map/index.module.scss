@@ -106,9 +106,17 @@
 
     .searchButton {
       height: 36px;
+      padding: 0;
+      border: none;
+      background: none;
       color: #6ce37c;
       font-family: "Cascadia Mono", monospace;
       cursor: pointer;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
     }
   }
 }

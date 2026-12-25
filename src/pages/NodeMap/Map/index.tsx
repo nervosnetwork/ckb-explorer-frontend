@@ -182,9 +182,14 @@ const Map = ({ data }: MapProps) => {
               }}
             />
           </div>
-          <div onClick={handleButtonClick} className={styles.searchButton}>
+          <button
+            type="button"
+            onClick={handleButtonClick}
+            className={styles.searchButton}
+            disabled={fetchingLocalNode}
+          >
             {fetchingLocalNode ? 'Checking...' : 'Get My Node ID'}
-          </div>
+          </button>
         </div>
       </div>
       <Quote />
