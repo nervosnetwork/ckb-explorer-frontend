@@ -1,6 +1,5 @@
 import { ComponentProps, CSSProperties, ReactElement, ReactNode, useEffect, useMemo, useRef } from 'react'
 import classNames from 'classnames'
-import 'echarts-gl'
 import * as echarts from 'echarts/core'
 import {
   TitleComponent,
