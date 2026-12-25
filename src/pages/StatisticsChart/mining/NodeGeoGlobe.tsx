@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Activity, ArrowLeft, Map as MapIcon, MousePointer2, Orbit, Pause, Play, RotateCcw } from 'lucide-react'
+import { Trans, useTranslation } from 'react-i18next'
+import { Activity, ArrowLeft, Map as MapIcon, Mouse, Move, Orbit, Pause, Play, RotateCcw, ZoomIn } from 'lucide-react'
 import * as echarts from 'echarts/core'
 import { TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
@@ -16,16 +16,6 @@ echarts.use([TooltipComponent, CanvasRenderer])
 
 const initialView = { alpha: 28, beta: 191, distance: 255 }
 
-// Intercept both wheel events before zrender handles them on the child canvas.
-// Leave ordinary scroll to the page, even when the globe fills the viewport.
-function handleGlobeWheel(event: Event) {
-  if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey)) {
-    event.preventDefault()
-  } else {
-    event.stopPropagation()
-  }
-}
-
 type Props = {
   data: NodeGeoData & { total: number }
   color: string
@@ -36,7 +26,8 @@ const NodeGeoGlobe = ({ data, color }: Props) => {
   const language = useCurrentLanguage()
   const countLabel = t('statistic.node_count')
   const container = useRef<HTMLDivElement>(null)
-  const [animated, setAnimated] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [animated, setAnimated] = useState(true)
+  const [showZoomHint, setShowZoomHint] = useState(false)
   const [showArcs, setShowArcs] = useState(true)
   const [supported] = useState(() => Boolean(document.createElement('canvas').getContext('webgl')))
   const mapped = useMemo(() => data.points.reduce((sum, point) => sum + point.count, 0), [data.points])
@@ -117,10 +108,37 @@ const NodeGeoGlobe = ({ data, color }: Props) => {
     if (!element) return
     const chart = echarts.getInstanceByDom(element)
     const resize = () => chart?.resize()
+    let hasHinted = false
+    let hintTimer: number | undefined
+
+    // Capture both wheel events before zrender receives them on the canvas.
+    const handleGlobeWheel = (event: Event) => {
+      if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault()
+        if (hintTimer !== undefined) {
+          window.clearTimeout(hintTimer)
+          hintTimer = undefined
+          setShowZoomHint(false)
+        }
+        return
+      }
+
+      // Let the page scroll normally. Hint once, even on a long trackpad gesture.
+      event.stopPropagation()
+      if (hasHinted || (event instanceof WheelEvent && event.deltaY === 0)) return
+      hasHinted = true
+      setShowZoomHint(true)
+      hintTimer = window.setTimeout(() => {
+        hintTimer = undefined
+        setShowZoomHint(false)
+      }, 3000)
+    }
+
     element.addEventListener('wheel', handleGlobeWheel, { capture: true, passive: false })
     element.addEventListener('mousewheel', handleGlobeWheel, { capture: true, passive: false })
     window.addEventListener('resize', resize)
     return () => {
+      window.clearTimeout(hintTimer)
       element.removeEventListener('wheel', handleGlobeWheel, true)
       element.removeEventListener('mousewheel', handleGlobeWheel, true)
       window.removeEventListener('resize', resize)
@@ -194,9 +212,25 @@ const NodeGeoGlobe = ({ data, color }: Props) => {
             </button>
           </div>
           <div className={styles.hint}>
-            <MousePointer2 size={15} aria-hidden="true" />
-            {t('statistic.node_geo.hint')}
+            <span>
+              <Move size={16} aria-hidden="true" />
+              {t('statistic.node_geo.drag')}
+            </span>
+            <span>
+              <Mouse size={16} aria-hidden="true" />
+              <span>
+                <Trans i18nKey="statistic.node_geo.zoom" components={{ keycap: <kbd /> }} />
+              </span>
+            </span>
           </div>
+        </div>
+      )}
+      {showZoomHint && (
+        <div className={styles.zoomHint} role="status">
+          <ZoomIn size={22} aria-hidden="true" />
+          <span>
+            <Trans i18nKey="statistic.node_geo.zoom_help" components={{ keycap: <kbd /> }} />
+          </span>
         </div>
       )}
     </section>
