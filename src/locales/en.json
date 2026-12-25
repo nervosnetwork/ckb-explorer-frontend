@@ -322,11 +322,12 @@
       "node_geo_distribution": "Node Geo Distribution",
       "node_geo": {
         "globe_link": "3D Globe",
+        "map_link": "2D Map",
         "overview": "Node overview",
         "located": "Mapped nodes",
         "locations": "Locations",
         "legend": "Larger dots indicate more nodes",
-        "hint": "Drag to rotate · Scroll to zoom",
+        "hint": "Drag to rotate · Ctrl/⌘ + scroll to zoom",
         "controls": "Map controls",
         "pause": "Pause animation",
         "play": "Play animation",

@@ -21,6 +21,11 @@
   font-variant-numeric: tabular-nums;
 
   button {
+    color: inherit;
+  }
+
+  button,
+  .mapLink {
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
@@ -28,7 +33,6 @@
     gap: 9px;
     cursor: pointer;
     font: inherit;
-    color: inherit;
     white-space: nowrap;
 
     &:hover {
@@ -81,7 +85,7 @@
   }
 }
 
-.language,
+.mapLink,
 .buttons {
   border: 1px solid #a6bfd530;
   background: #0b1722ed;
@@ -89,8 +93,21 @@
   backdrop-filter: blur(12px);
 }
 
-.language {
-  padding: 10px 15px;
+.mapLink {
+  padding: 9px 13px;
+  color: #b6f8d6;
+  border-color: rgb(70 230 191 / 40%);
+  text-decoration: none;
+
+  svg {
+    color: var(--mint);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: white;
+    border-color: var(--mint);
+  }
 }
 
 .summary {
@@ -232,9 +249,19 @@
   }
 }
 
-@media (max-width: 950px) {
-  .hint,
+@media (max-width: 1050px) {
   .legend {
+    display: none;
+  }
+
+  .hint {
+    right: auto;
+    bottom: calc(100% + 12px);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hint {
     display: none;
   }
 }
@@ -274,8 +301,13 @@
     font-size: 15px;
   }
 
-  .language {
-    padding: 9px;
+  .map .mapLink {
+    padding: 9px 10px;
+    gap: 6px;
+
+    svg:first-child {
+      display: none;
+    }
   }
 
   .buttons button {

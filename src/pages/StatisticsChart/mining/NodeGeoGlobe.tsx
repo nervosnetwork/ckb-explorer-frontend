@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Activity, Languages, MousePointer2, Orbit, Pause, Play, RotateCcw } from 'lucide-react'
+import { Activity, ArrowLeft, Map as MapIcon, MousePointer2, Orbit, Pause, Play, RotateCcw } from 'lucide-react'
 import * as echarts from 'echarts/core'
 import { TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { useChangeLanguage, useCurrentLanguage } from '../../../utils/i18n'
+import { Link } from '../../../components/Link'
+import { useCurrentLanguage } from '../../../utils/i18n'
 import 'echarts-gl/lib/component/globe'
 import 'echarts-gl/lib/chart/lines3D'
 import 'echarts-gl/lib/chart/scatter3D'
@@ -15,6 +16,16 @@ echarts.use([TooltipComponent, CanvasRenderer])
 
 const initialView = { alpha: 28, beta: 191, distance: 255 }
 
+// Intercept both wheel events before zrender handles them on the child canvas.
+// Leave ordinary scroll to the page, even when the globe fills the viewport.
+function handleGlobeWheel(event: Event) {
+  if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault()
+  } else {
+    event.stopPropagation()
+  }
+}
+
 type Props = {
   data: NodeGeoData & { total: number }
   color: string
@@ -23,8 +34,6 @@ type Props = {
 const NodeGeoGlobe = ({ data, color }: Props) => {
   const { t } = useTranslation()
   const language = useCurrentLanguage()
-  const { changeLanguage } = useChangeLanguage()
-  const nextLanguage = language === 'zh' ? 'en' : 'zh'
   const countLabel = t('statistic.node_count')
   const container = useRef<HTMLDivElement>(null)
   const [animated, setAnimated] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -108,8 +117,12 @@ const NodeGeoGlobe = ({ data, color }: Props) => {
     if (!element) return
     const chart = echarts.getInstanceByDom(element)
     const resize = () => chart?.resize()
+    element.addEventListener('wheel', handleGlobeWheel, { capture: true, passive: false })
+    element.addEventListener('mousewheel', handleGlobeWheel, { capture: true, passive: false })
     window.addEventListener('resize', resize)
     return () => {
+      element.removeEventListener('wheel', handleGlobeWheel, true)
+      element.removeEventListener('mousewheel', handleGlobeWheel, true)
       window.removeEventListener('resize', resize)
       chart?.dispose()
     }
@@ -126,15 +139,11 @@ const NodeGeoGlobe = ({ data, color }: Props) => {
       )}
       <div className={styles.heading}>
         <h1>{t('statistic.node_geo_distribution')}</h1>
-        <button
-          type="button"
-          className={styles.language}
-          onClick={() => changeLanguage(nextLanguage)}
-          title={t('navbar.language')}
-        >
-          <Languages size={17} aria-hidden="true" />
-          <span lang={nextLanguage}>{t(`navbar.language_${nextLanguage}`)}</span>
-        </button>
+        <Link to="/nodes-map" className={styles.mapLink} title={t('navbar.nodes_map')}>
+          <ArrowLeft size={15} aria-hidden="true" />
+          <MapIcon size={18} aria-hidden="true" />
+          {t('statistic.node_geo.map_link')}
+        </Link>
       </div>
 
       <div className={styles.summary}>
