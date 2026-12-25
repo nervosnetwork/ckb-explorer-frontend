@@ -1,6 +1,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import { FC, memo, PropsWithChildren, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
 import { Link } from '../../Link'
@@ -9,11 +10,12 @@ import styles from './index.module.scss'
 import { LanguageModal } from '../LanguageComp/LanguageModal'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
+import { removeI18nPrefix } from '../../../utils/i18n'
 import { IS_MAINNET } from '../../../constants/common'
 import { ReactComponent as MenuIcon } from './menu.svg'
 import { ReactComponent as NewIcon } from './new.svg'
 import { useCKBNode } from '../../../hooks/useCKBNode'
-import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap } from './icons'
+import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap, Quantum } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
 
@@ -139,7 +141,13 @@ const useMenuDataList = () => {
       type: LinkType.Inner,
       name: t('navbar.nodes_map'),
       url: '/nodes-map',
-      icon: <NodesMap />,
+      icon: <NodesMap className={styles.navIcon} />,
+    },
+    {
+      type: LinkType.Inner,
+      name: t('navbar.quantum'),
+      url: '/quantum',
+      icon: <Quantum className={styles.navIcon} />,
     },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
@@ -274,6 +282,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
 
 export default memo(({ isMobile }: { isMobile: boolean }) => {
   const menuList = useMenuDataList()
+  const page = removeI18nPrefix(useLocation().pathname).replace(/\/$/, '') || '/'
 
   return isMobile ? (
     <MobileMenuItem>
@@ -298,7 +307,12 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
 
           if (menu.type === LinkType.Inner) {
             return (
-              <Link className={styles.mobileMenuInnerLink} key={menu.name} to={menu.url ?? '/'}>
+              <Link
+                className={styles.mobileMenuInnerLink}
+                key={menu.name}
+                to={menu.url ?? '/'}
+                aria-current={page === menu.url ? 'page' : undefined}
+              >
                 {menu.icon}
                 {menu.name}
                 {isNew ? <NewBadge /> : null}
@@ -348,7 +362,8 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
               className={styles.headerMenusItem}
               to={menu.url ?? '/'}
               key={menu.name}
-              title={menu.name}
+              aria-label={menu.name}
+              aria-current={page === menu.url ? 'page' : undefined}
               data-popup={menu.name}
             >
               {menu.icon}
@@ -364,7 +379,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
               target="_blank"
               rel="noopener noreferrer"
               key={menu.name}
-              title={menu.name}
+              aria-label={menu.name}
               data-popup={menu.name}
             >
               {menu.icon}

@@ -235,7 +235,8 @@
       "fiber_network": "Fiber Network",
       "fiber_statistics": "Statistics",
       "fiber_graph_nodes": "Graph Nodes",
-      "coins": "UDT"
+      "coins": "UDT",
+      "quantum": "Quantum"
     },
     "banner": {
       "fiber_title": "Fiber Network is making Satoshi’s vision a reality",
@@ -1332,6 +1333,71 @@
     "notes": {
       "titlepre": "Legacy browser ends Jan 31. If you use the legacy API, migrate via ",
       "titlenext": " to avoid disruption"
+    },
+    "quantum": {
+      "exact": "Show exact amount",
+      "lock": {
+        "title": "Post-quantum locks on CKB",
+        "intro": "A lock script sets the rules for spending a cell. The SPHINCS+ lock verifies hash-based signatures. You can use it by transferring CKB to an address secured by this lock.",
+        "article": "Read the official Nervos guide"
+      },
+      "wallet": {
+        "title": "Post-quantum wallet",
+        "intro": "Quantum Purse is a community-built CKB desktop wallet for creating SPHINCS+ addresses and signing transactions. Verify the download source on this third-party site.",
+        "link": "Visit Quantum Purse"
+      },
+      "method": {
+        "title": "Methodology",
+        "intro": "Adoption is the share of circulating CKB held under the SPHINCS+ lock. Select an underlined amount to see its exact value.",
+        "adoption": {
+          "question": "Which CKB counts toward adoption?",
+          "answer": "We sum unspent cells locked directly by the tracked SPHINCS+ script, including Nervos DAO deposits and pending withdrawals. Each funded address counts once. One person may hold several addresses. Other locks and off-chain payments are outside this measure.",
+          "source": "SPHINCS+ {{network}} deployment"
+        },
+        "supply": {
+          "question": "How is circulating supply calculated?",
+          "answer": "Explorer deducts the genesis burn, undistributed secondary issuance, allocations still under lockup and the bug bounty balance from total issuance. Each historical ratio uses the supply for that day.",
+          "source": "Circulating supply formula"
+        },
+        "updates": {
+          "question": "How often do the figures update?",
+          "answer": "While this page is visible, it requests current statistics every 10 minutes. Daily snapshots are generated the following day from cells unspent at the end of each day in UTC+8.",
+          "source": "View the calculation"
+        }
+      },
+      "as_of": "Updated",
+      "title": "CKB Post-Quantum Adoption",
+      "subtitle": "Track CKB held directly under the SPHINCS+ signature lock on {{network}}.",
+      "ratio_label": "Share of circulating CKB",
+      "sphincs_capacity": "CKB under SPHINCS+",
+      "circulating_supply": "Circulating supply",
+      "addresses": "Funded addresses",
+      "live_cells": "Live cells",
+      "dao_capacity": "CKB in Nervos DAO",
+      "trend": "Adoption trend",
+      "range_30d": "30d",
+      "range_90d": "90d",
+      "range_all": "All",
+      "no_history": "The trend needs at least two daily snapshots.",
+      "check_address": "Check an address",
+      "address_placeholder": "Enter a {{prefix}} address",
+      "check": "Check",
+      "invalid_address": "Enter a valid {{prefix}} address",
+      "safe": "Matches the tracked SPHINCS+ lock",
+      "not_safe": "Does not use the tracked SPHINCS+ lock",
+      "balance": "Balance",
+      "load_failed": "Failed to load data",
+      "wrong_network": "The statistics API is on a different network. Results are hidden.",
+      "dao_share": "Share of SPHINCS+ holdings",
+      "share": "Supply share",
+      "amount": "Amount (CKB)",
+      "address_intro": "This checks only whether the address matches the tracked lock on this network. It cannot verify key ownership or whether funds can be spent.",
+      "checking": "Checking",
+      "refresh": "Refresh statistics",
+      "loading": "Loading…",
+      "retry": "Could not load data. Retry",
+      "mainnet": "mainnet",
+      "testnet": "testnet"
     }
   }
 }

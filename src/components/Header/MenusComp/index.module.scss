@@ -229,3 +229,17 @@
   display: flex;
   align-items: center;
 }
+
+.headerMenusItem,
+.mobileMenuInnerLink {
+  &:focus-visible .navIcon,
+  &[aria-current='page'] .navIcon {
+    stroke: currentcolor;
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  &[aria-current='page'] .navIcon {
+    color: var(--primary-color);
+  }
+}

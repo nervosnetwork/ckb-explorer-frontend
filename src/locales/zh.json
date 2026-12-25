@@ -243,7 +243,8 @@
       "fiber_network": "Fiber Network",
       "fiber_statistics": "总览",
       "fiber_graph_nodes": "节点",
-      "coins": "UDT"
+      "coins": "UDT",
+      "quantum": "抗量子"
     },
     "banner": {
       "fiber_title": "Fiber Network 不忘初心",
@@ -689,7 +690,6 @@
           "description": "此 Cell 是一个部署脚本，包含了一个新的智能合约或协议。"
         },
         "timelock": {
-          "description": "此 Cell 受时间锁限制。",
           "description": "此 Cell 受时间锁限制，这意味着在 {{time}} 之前无法使用"
         },
         "since_locked": {
@@ -1293,6 +1293,71 @@
     "notes": {
       "titlepre": "旧版浏览器1月底将停止服务，使用原浏览器 API 的伙伴请尽快通过 ",
       "titlenext": " 对接新的API，避免业务受影响。"
+    },
+    "quantum": {
+      "exact": "查看完整金额",
+      "lock": {
+        "title": "CKB 抗量子锁",
+        "intro": "CKB 的锁脚本规定了花费 Cell 的条件。SPHINCS+ 锁使用基于哈希的签名来验证交易，用户可以将 CKB 转入使用这种锁的地址。",
+        "article": "阅读 Nervos 官方介绍（英文）"
+      },
+      "wallet": {
+        "title": "CKB 抗量子钱包",
+        "intro": "Quantum Purse 是一款社区开发的 CKB 桌面钱包，支持创建 SPHINCS+ 地址和签署交易。访问第三方网站时，请自行核实下载来源。",
+        "link": "访问 Quantum Purse 官网"
+      },
+      "method": {
+        "title": "统计口径",
+        "intro": "采用率 = 使用 SPHINCS+ 锁的 CKB 金额 ÷ 流通量。点击带虚线的金额可查看完整数值。",
+        "adoption": {
+          "question": "哪些 CKB 计入抗量子采用率？",
+          "answer": "统计当前网络上直接使用指定 SPHINCS+ 锁的未花费 Cell 面值，包括 Nervos DAO 存款和正在提取的 Cell。同一有余额的地址只计一次，一个人可以持有多个地址。其他锁和链下支付不在统计范围内。",
+          "source": "SPHINCS+ {{network}}部署记录"
+        },
+        "supply": {
+          "question": "流通量如何计算？",
+          "answer": "Explorer 从已发行总量中扣除创世销毁、尚未发放的二级发行、仍在锁定期的分配额度和漏洞赏金地址余额。历史采用率使用对应日期的流通量。",
+          "source": "查看流通量公式"
+        },
+        "updates": {
+          "question": "数据多久更新一次？",
+          "answer": "页面在前台时每 10 分钟请求一次最新统计。历史趋势按北京时间（UTC+8）每天结束时的未花费 Cell 计算，次日生成快照。",
+          "source": "查看统计代码"
+        }
+      },
+      "as_of": "数据更新于",
+      "title": "CKB 抗量子采用率",
+      "subtitle": "追踪 CKB {{network}}上直接使用 SPHINCS+ 签名锁的资产。",
+      "ratio_label": "占流通量",
+      "sphincs_capacity": "SPHINCS+ 锁定金额",
+      "circulating_supply": "流通量",
+      "addresses": "有余额的地址",
+      "live_cells": "未花费的 Cell",
+      "dao_capacity": "Nervos DAO 中的 CKB",
+      "trend": "采用趋势",
+      "range_30d": "30 天",
+      "range_90d": "90 天",
+      "range_all": "全部",
+      "no_history": "至少需要两天的快照才能显示趋势",
+      "check_address": "地址锁查询",
+      "address_placeholder": "输入 {{prefix}} 开头的地址",
+      "check": "查询",
+      "invalid_address": "请输入以 {{prefix}} 开头的有效地址",
+      "safe": "已匹配统计范围内的 SPHINCS+ 锁",
+      "not_safe": "未使用统计范围内的 SPHINCS+ 锁",
+      "balance": "余额",
+      "load_failed": "数据加载失败",
+      "wrong_network": "统计接口与当前网络不一致，已暂停显示。",
+      "dao_share": "占 SPHINCS+ 锁定金额",
+      "share": "采用率",
+      "amount": "锁定金额 (CKB)",
+      "address_intro": "仅检查地址的锁脚本是否与当前网络的统计范围匹配，无法验证密钥归属或资金能否花费。",
+      "checking": "查询中",
+      "refresh": "刷新统计",
+      "loading": "加载中…",
+      "retry": "加载失败，点击重试",
+      "mainnet": "主网",
+      "testnet": "测试网"
     }
   }
 }
