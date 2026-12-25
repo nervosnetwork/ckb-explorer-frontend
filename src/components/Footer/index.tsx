@@ -1,4 +1,5 @@
 import { ReactNode, memo, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SubmitTokenInfo } from '../SubmitTokenInfo'
 import { ReactComponent as XIcon } from './footer_X.svg'
@@ -10,6 +11,7 @@ import { ReactComponent as ForumIcon } from './footer_forum.svg'
 import { ReactComponent as Discord } from './footer_discord.svg'
 import { ReactComponent as Open } from './open.svg'
 import { getCurrentYear } from '../../utils/date'
+import { addI18nPrefix } from '../../utils/i18n'
 import styles from './index.module.scss'
 
 interface FooterLinkItem {
@@ -130,6 +132,7 @@ const Footers: { name: string; items: FooterLinkItem[] }[] = [
 
 export default memo(() => {
   const [t] = useTranslation()
+  const { locale } = useParams<{ locale?: string }>()
   const [isTokenFormDisplayed, setIsTokenFormDisplayed] = useState<boolean>(false)
 
   // const onSubmitToken = () => {
@@ -164,7 +167,7 @@ export default memo(() => {
                   }
                   return (
                     <a
-                      href={item.url}
+                      href={addI18nPrefix(item.url, locale)}
                       rel="noopener noreferrer"
                       key={item.label}
                       title={t(`footer.${item.label}`)}
