@@ -20,6 +20,13 @@
       background: var(--dim-color);
     }
 
+    &[aria-current] {
+      color: #333;
+      font-weight: 600;
+      background: var(--primary-hover-bg-color);
+      box-shadow: inset 3px 0 var(--primary-color);
+    }
+
     &[data-is-inset='true'] {
       padding-left: 28px;
     }
@@ -55,8 +62,6 @@
   .moreIcon {
     width: 22px;
     height: 22px;
-    color: white;
-    transition: all 0.2s;
   }
 
   .newIcon {
@@ -64,12 +69,6 @@
     width: 20px;
     height: 20px;
     right: -24px;
-  }
-
-  &:hover {
-    .moreIcon {
-      color: var(--primary-color-hover);
-    }
   }
 }
 
@@ -88,7 +87,7 @@
   --dim-color: rgb(244 244 245);
 
   position: relative;
-  color: white;
+  color: #b5bfca;
   display: flex;
   align-items: center;
   margin-right: 50px;
@@ -102,14 +101,25 @@
     margin-right: 16px;
   }
 
-  svg:hover {
-    filter: drop-shadow(0 0 4px var(--primary-color));
-    mix-blend-mode: difference;
+  &:hover,
+  &:focus-visible {
+    color: #fff;
   }
 
-  &:hover {
-    font-weight: 400;
-    color: var(--primary-color-hover);
+  &[aria-current] {
+    color: var(--primary-color);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      background: currentcolor;
+    }
   }
 
   &[data-popup] {
@@ -183,44 +193,35 @@
   margin: 0 56px;
 }
 
-.mobileMenuOuterLink {
-  color: white;
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: regular;
-  margin-top: 22px;
-  height: 21px;
-  gap: 8px;
-
-  &:hover {
-    font-weight: medium;
-    color: var(--primary-color-hover);
-
-    svg {
-      filter: drop-shadow(0 0 4px var(--primary-color));
-      mix-blend-mode: difference;
-    }
-  }
-}
-
+.mobileMenuOuterLink,
 .mobileMenuInnerLink {
-  color: white;
+  position: relative;
+  color: #d0d7de;
   display: flex;
   align-items: center;
   font-size: 14px;
-  font-weight: regular;
+  font-weight: 400;
   margin-top: 22px;
   height: 21px;
   gap: 8px;
 
-  &:hover {
-    font-weight: medium;
-    color: var(--primary-color-hover);
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+  }
 
-    svg {
-      filter: drop-shadow(0 0 4px var(--primary-color));
-      mix-blend-mode: difference;
+  &[aria-current] {
+    color: var(--primary-dimmed-color);
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      width: 3px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--primary-color);
     }
   }
 }
