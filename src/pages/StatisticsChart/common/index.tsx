@@ -20,6 +20,7 @@ import type { CallbackDataParams } from 'echarts/types/dist/shared'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import Loading from '../../../components/Loading'
+import { QueryError } from '../../../components/QueryResult'
 import ChartNoDataImage from './chart_no_data.png'
 import ChartNoDataAggronImage from './chart_no_data_aggron.png'
 import { isMainnet } from '../../../utils/chain'
@@ -256,16 +257,34 @@ export function SmartChartPage<T>({
         },
   }
 
-  const content = query.isLoading ? (
-    <ChartLoading show isThumbnail={isThumbnail} />
-  ) : (
-    <ReactChartCore option={finalOption} isThumbnail={isThumbnail} {...chartProps} style={style} />
-  )
+  let content: ReactElement
+  if (query.isError && !dataList.length) {
+    // Thumbnails are already links to the detail page, so only add a retry button on the detail page.
+    content = (
+      <div className={classNames(styles.loadingPanel, isThumbnail && styles.isThumbnail)}>
+        <QueryError onRetry={isThumbnail ? undefined : () => query.refetch()} />
+      </div>
+    )
+  } else if (!dataList.length) {
+    content = <ChartLoading show={query.isLoading} isThumbnail={isThumbnail} />
+  } else {
+    content = (
+      <>
+        {query.isError && <QueryError stale onRetry={isThumbnail ? undefined : () => query.refetch()} />}
+        <ReactChartCore option={finalOption} isThumbnail={isThumbnail} {...chartProps} style={style} />
+      </>
+    )
+  }
 
   return isThumbnail ? (
     content
   ) : (
-    <ChartPage title={title} description={description} data={toCSV?.(dataList)} style={style}>
+    <ChartPage
+      title={title}
+      description={description}
+      data={dataList.length ? toCSV?.(dataList) : undefined}
+      style={style}
+    >
       {content}
       {note != null && <div className={styles.chartNotePanel}>{note}</div>}
     </ChartPage>

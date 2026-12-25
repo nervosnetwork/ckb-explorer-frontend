@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query'
 import Content from '../../components/Content'
 import { explorerService } from '../../services/ExplorerService'
 import { QueryResult } from '../../components/QueryResult'
+import NotFound from '../../components/QueryResult/Error'
 import RgbppBanner from '../../components/RgbppBanner'
-import { defaultTransactionInfo } from './state'
 import { useSearchParams } from '../../hooks'
 import { useCKBNode } from '../../hooks/useCKBNode'
 import { LayoutLiteProfessional } from '../../constants/common'
@@ -36,65 +36,61 @@ export default () => {
     },
   )
 
-  const nodeTxQuery = useQuery(['node', 'transaction', txHash], () => nodeService.rpc.getTransaction(txHash), {
-    enabled: nodeActivated,
-  })
+  const nodeTxQuery = useQuery(
+    ['node', 'transaction', txHash],
+    async () => (await nodeService.rpc.getTransaction(txHash)) ?? null,
+    {
+      enabled: nodeActivated,
+    },
+  )
 
-  const transaction = query.data ?? defaultTransactionInfo
   const searchParams = useSearchParams('layout')
   const layout = searchParams.layout === Lite ? Lite : Professional
 
   return (
     <Content>
-      {transaction.isRgbTransaction ? <RgbppBanner path={`/transaction/${transaction.transactionHash}`} /> : null}
-      <div className={`${styles.transactionDiv} container`}>
-        {nodeActivated ? (
+      {nodeActivated ? (
+        <div className={`${styles.transactionDiv} container`}>
           <QueryResult query={nodeTxQuery} delayLoading>
             {nodeTx =>
-              nodeTx ? (
-                <NodeTransactionOverviewCard transactionWithStatus={nodeTx} />
+              nodeTx?.transaction ? (
+                <>
+                  <NodeTransactionOverviewCard transactionWithStatus={nodeTx} />
+                  <TransactionDetailsHeader showLayoutSwitcher={false} layout={layout} />
+                  <NodeTransactionComp transaction={nodeTx.transaction} blockNumber={Number(nodeTx.blockNumber)} />
+                </>
               ) : (
-                <div>{`Transaction ${txHash} not loaded`}</div>
+                <NotFound />
               )
             }
           </QueryResult>
-        ) : (
-          <TransactionOverviewCard
-            txHash={txHash}
-            transaction={transaction}
-            layout={layout}
-            isRGB={transaction.isRgbTransaction}
-          />
-        )}
-
-        {transaction.isRgbTransaction && <RGBDigestComp hash={txHash} txid={transaction.rgbTxid ?? undefined} />}
-
-        <TransactionDetailsHeader showLayoutSwitcher={!nodeActivated} layout={layout} />
-
-        {nodeActivated ? (
-          <QueryResult query={nodeTxQuery}>
-            {nodeTx =>
-              nodeTx && nodeTx.transaction ? (
-                <NodeTransactionComp transaction={nodeTx.transaction} blockNumber={Number(nodeTx.blockNumber)} />
-              ) : (
-                <div>{`Transaction ${txHash} not loaded`}</div>
-              )
-            }
-          </QueryResult>
-        ) : (
-          <>
-            {layout === Professional ? (
-              <QueryResult query={query} delayLoading>
-                {transaction => (transaction ? <TransactionComp transaction={transaction} /> : <div />)}
-              </QueryResult>
-            ) : (
-              <QueryResult query={query} delayLoading>
-                {transaction => <TransactionCompLite isCellbase={transaction?.isCellbase ?? false} />}
-              </QueryResult>
-            )}
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <QueryResult query={query} delayLoading>
+          {transaction => (
+            <>
+              {transaction.isRgbTransaction && <RgbppBanner path={`/transaction/${transaction.transactionHash}`} />}
+              <div className={`${styles.transactionDiv} container`}>
+                <TransactionOverviewCard
+                  txHash={txHash}
+                  transaction={transaction}
+                  layout={layout}
+                  isRGB={transaction.isRgbTransaction}
+                />
+                {transaction.isRgbTransaction && (
+                  <RGBDigestComp hash={txHash} txid={transaction.rgbTxid ?? undefined} />
+                )}
+                <TransactionDetailsHeader showLayoutSwitcher layout={layout} />
+                {layout === Professional ? (
+                  <TransactionComp transaction={transaction} />
+                ) : (
+                  <TransactionCompLite isCellbase={transaction.isCellbase} />
+                )}
+              </div>
+            </>
+          )}
+        </QueryResult>
+      )}
     </Content>
   )
 }

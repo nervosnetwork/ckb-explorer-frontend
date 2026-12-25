@@ -10,6 +10,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { handleAxis } from '../../../utils/chart'
+import { QueryError } from '../../../components/QueryResult'
 import SmallLoading from '../../../components/Loading/SmallLoading'
 import ChartNoDataImage from '../../../assets/chart_no_data_white.png'
 import { useIsExtraLarge } from '../../../hooks'
@@ -119,6 +120,14 @@ export default memo(() => {
     const last14Days = -15 // one day offset
     return fullStatisticHashRates.slice(last14Days)
   }, [fullStatisticHashRates])
+
+  if (query.isError && !query.data?.length) {
+    return (
+      <div className={styles.chartLoadingPanel}>
+        <QueryError onRetry={() => query.refetch()} />
+      </div>
+    )
+  }
 
   if (query.isLoading || statisticHashRates.length === 0) {
     return (

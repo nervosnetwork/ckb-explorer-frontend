@@ -1,4 +1,3 @@
-/* eslint-disable unused-imports/no-unused-imports */
 import { useParams, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ClientBlock } from '@ckb-ccc/core'
@@ -10,7 +9,7 @@ import { useCKBNode } from '../../hooks/useCKBNode'
 import { explorerService } from '../../services/ExplorerService'
 import { assert } from '../../utils/error'
 import { QueryResult } from '../../components/QueryResult'
-import { defaultBlockInfo } from './state'
+import NotFound from '../../components/QueryResult/Error'
 import { Block } from '../../models/Block'
 import { isBlockNumber, compactToDifficulty } from '../../utils/number'
 import { encodeNewAddress } from '../../utils/address'
@@ -50,19 +49,20 @@ function transformBlock(block: Block): BlockOverviewCardProps['block'] {
 }
 
 export default () => {
-  const { isActivated: nodeModeActivated } = useCKBNode()
+  const { nodeService, isActivated: nodeModeActivated } = useCKBNode()
   const { search } = useLocation()
   const { param: blockHeightOrHash } = useParams<{ param: string }>()
   const { currentPage, pageSize: pageSizeParam, setPage } = usePaginationParamsInPage()
   const filter = new URLSearchParams(search).get('filter')
-  const { nodeService } = useCKBNode()
 
   const nodeBlockQuery = useQuery(
     ['node', 'block', 'info', blockHeightOrHash],
-    () =>
-      isBlockNumber(blockHeightOrHash)
-        ? nodeService.rpc.getBlockByNumber(blockHeightOrHash)
-        : nodeService.rpc.getBlockByHash(blockHeightOrHash),
+    async () => {
+      const result = isBlockNumber(blockHeightOrHash)
+        ? await nodeService.rpc.getBlockByNumber(blockHeightOrHash)
+        : await nodeService.rpc.getBlockByHash(blockHeightOrHash)
+      return result ?? null
+    },
     {
       enabled: nodeModeActivated,
     },
@@ -72,53 +72,58 @@ export default () => {
     enabled: !nodeModeActivated,
   })
 
-  const nodeBlock = nodeBlockQuery.data ? transformNodeBlock(nodeBlockQuery.data) : transformBlock(defaultBlockInfo)
-  const block = nodeModeActivated ? nodeBlock : transformBlock(blockQuery.data ?? defaultBlockInfo)
-  const { blockHash } = block
+  const blockHash = blockQuery.data?.blockHash
   const queryBlockTransactions = useQuery(
     ['block-transactions', blockHash, currentPage, pageSizeParam, filter],
-    async () => {
+    () => {
       assert(!!blockHash)
-      try {
-        const { transactions, total, pageSize } = await explorerService.api.fetchTransactionsByBlockHash(blockHash, {
-          page: currentPage,
-          size: pageSizeParam,
-          filter,
-        })
-
-        return { transactions, total, pageSize }
-      } catch (e) {
-        console.error(e)
-        return {
-          transactions: [],
-          total: 0,
-        }
-      }
+      return explorerService.api.fetchTransactionsByBlockHash(blockHash, {
+        page: currentPage,
+        size: pageSizeParam,
+        filter,
+      })
     },
     {
-      enabled: blockHash != null && !nodeModeActivated,
+      enabled: !!blockHash && !nodeModeActivated,
     },
   )
-
-  const pageSize = queryBlockTransactions.data?.pageSize ?? pageSizeParam
 
   return (
     <Content>
       <div className={`${styles.blockDetailPanel} container`}>
-        <BlockOverviewCard block={block} />
-
         {nodeModeActivated ? (
-          <NodeBlockTransactionList transactions={nodeBlockQuery.data?.transactions ?? []} blockNumber={block.number} />
+          <QueryResult query={nodeBlockQuery} delayLoading>
+            {nodeBlock =>
+              nodeBlock ? (
+                <>
+                  <BlockOverviewCard block={transformNodeBlock(nodeBlock)} />
+                  <NodeBlockTransactionList
+                    transactions={nodeBlock.transactions}
+                    blockNumber={Number(nodeBlock.header.number)}
+                  />
+                </>
+              ) : (
+                <NotFound />
+              )
+            }
+          </QueryResult>
         ) : (
-          <QueryResult query={queryBlockTransactions} delayLoading>
-            {data => (
-              <BlockComp
-                onPageChange={setPage}
-                currentPage={currentPage}
-                pageSize={pageSize}
-                total={data?.total ?? 0}
-                transactions={data?.transactions ?? []}
-              />
+          <QueryResult query={blockQuery} delayLoading>
+            {block => (
+              <>
+                <BlockOverviewCard block={transformBlock(block)} />
+                <QueryResult query={queryBlockTransactions} delayLoading>
+                  {data => (
+                    <BlockComp
+                      onPageChange={setPage}
+                      currentPage={currentPage}
+                      pageSize={data.pageSize ?? pageSizeParam}
+                      total={data.total}
+                      transactions={data.transactions}
+                    />
+                  )}
+                </QueryResult>
+              </>
             )}
           </QueryResult>
         )}

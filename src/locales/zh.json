@@ -18,6 +18,10 @@
       "seconds": "秒",
       "minaraTime": "美国东部时间: 2022 年 05 月 10 日",
       "extra": "额外信息",
+      "load_failed": "数据加载失败",
+      "refresh_failed": "刷新失败，正在显示上次获取的数据。",
+      "retry": "重试",
+      "stats_retrying": "网络统计暂时无法更新，正在自动重试。",
       "no_data": "暂无数据"
     },
     "unit": {
