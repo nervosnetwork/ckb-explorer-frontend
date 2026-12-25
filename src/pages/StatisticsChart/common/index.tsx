@@ -9,6 +9,7 @@ import {
   GeoComponent,
   LegendComponent,
   MarkLineComponent,
+  DatasetComponent,
   DataZoomComponent,
   BrushComponent,
 } from 'echarts/components'
@@ -40,6 +41,7 @@ echarts.use([
   CanvasRenderer,
   LegendComponent,
   MarkLineComponent,
+  DatasetComponent,
   DataZoomComponent,
   BrushComponent,
   LineChart,
