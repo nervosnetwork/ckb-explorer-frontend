@@ -9,7 +9,7 @@ if (!node) {
 
 export const getPeers = async (): Promise<RawPeer[]> => {
   const params = new URLSearchParams({
-    network: IS_MAINNET ? 'minara' : 'pudge',
+    network: IS_MAINNET ? 'main' : 'test',
     offline_timeout: '10080',
     unknown_offline_timeout: '10080',
   })
