@@ -1,12 +1,20 @@
 import { useObservableState } from 'observable-hooks'
-import { explorerService } from '.'
+import { explorerService, initStatistics } from '.'
+
+export function useStatisticsState() {
+  return useObservableState(explorerService.statisticsState$)
+}
+
+export function useLatestBlockNumberState() {
+  return useObservableState(explorerService.latestBlockNumberState$)
+}
 
 export function useStatistics() {
-  return useObservableState(explorerService.latestStatistics$)
+  return useStatisticsState().data ?? initStatistics
 }
 
 export function useLatestBlockNumber() {
-  return useObservableState(explorerService.latestBlockNumber$)
+  return useLatestBlockNumberState().data ?? 0
 }
 
 export function useBlockchainAlerts() {

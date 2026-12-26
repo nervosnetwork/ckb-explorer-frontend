@@ -15,6 +15,7 @@ import { createGlobalState, useGlobalState } from '../../utils/state'
 import MobileMenu from './MobileMenu'
 import { useCKBNode } from '../../hooks/useCKBNode'
 import { Link } from '../Link'
+import { removeI18nPrefix } from '../../utils/i18n'
 import SimpleButton from '../SimpleButton'
 // import Notification from '../Notification'
 
@@ -64,7 +65,8 @@ export default () => {
   const history = useHistory()
   // TODO: This hard-coded implementation is not ideal, but currently the header is loaded before the page component,
   // so we can only handle it this way temporarily, otherwise there will be flickering during loading.
-  const defaultSearchBarVisible = pathname !== '/' && pathname !== '/search/fail'
+  const pagePath = removeI18nPrefix(pathname) || '/'
+  const defaultSearchBarVisible = pagePath !== '/' && pagePath !== '/search/fail'
   const isShowSearchBar = useIsShowSearchBarInHeader()
   const [mobileMenuVisible, setMobileMenuVisible] = useState(false)
 

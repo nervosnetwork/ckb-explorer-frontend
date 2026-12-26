@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import * as echarts from 'echarts'
+import { initPieChart } from '../pieChart'
 import type { NodePeer } from '../types'
 import { isMobileDevice } from '../utils'
 import styles from './index.module.scss'
@@ -49,7 +49,7 @@ const Country = ({ data }: CountryProps) => {
         value: filteredData[key],
       }))
 
-    const myChart = echarts.init(chartRef.current)
+    const myChart = initPieChart(chartRef.current)
     const resizeHandler = () => {
       myChart.resize()
     }

@@ -14,7 +14,7 @@ import {
   checkIsCellBase,
   calculateTransactionSize,
 } from '../../../utils/transaction'
-import { useLatestBlockNumber } from '../../../services/ExplorerService'
+import { useLatestBlockNumberState } from '../../../services/ExplorerService'
 import { NodeRpc } from '../../../services/NodeService'
 import { Card, CardCellInfo, CardCellsLayout, HashCardHeader } from '../../../components/Card'
 import RawTransactionView from '../../../components/RawTransactionView'
@@ -56,7 +56,7 @@ export const NodeTransactionOverviewCard: FC<{
   const { nodeService } = useCKBNode()
   const { t } = useTranslation()
   const isMobile = useIsMobile()
-  const tipBlockNumber = useLatestBlockNumber()
+  const { data: tipBlockNumber } = useLatestBlockNumberState()
   const [detailTab, setDetailTab] = useState<'params' | 'raw' | null>(null)
   const txHash = transaction.hash()
 
@@ -77,13 +77,7 @@ export const NodeTransactionOverviewCard: FC<{
     },
   )
 
-  const confirmation = (() => {
-    if (tipBlockNumber && txStatus === 'committed' && blockNumber) {
-      return Number(tipBlockNumber) - Number(blockNumber.toString())
-    }
-
-    return 0
-  })()
+  const confirmation = tipBlockNumber != null && blockNumber != null ? tipBlockNumber - Number(blockNumber) : undefined
   const formatConfirmation = useFormatConfirmation()
 
   if (!transaction) {
@@ -131,7 +125,7 @@ export const NodeTransactionOverviewCard: FC<{
   const txStatusData: CardCellInfo = {
     title: t('transaction.status'),
     tooltip: t('glossary.transaction_status'),
-    content: formatConfirmation(confirmation),
+    content: confirmation != null && confirmation >= 0 ? formatConfirmation(confirmation) : '—',
   }
 
   const txSizeData: CardCellInfo = {
@@ -164,13 +158,7 @@ export const NodeTransactionOverviewCard: FC<{
 
   const overviewItems: CardCellInfo<'left' | 'right'>[] = (() => {
     if (txStatus === 'committed') {
-      return [
-        blockHeightData,
-        timestampData,
-        ...(confirmation >= 0 ? [feeWithFeeRateData, txStatusData] : []),
-        txSizeData,
-        txCyclesData,
-      ]
+      return [blockHeightData, timestampData, feeWithFeeRateData, txStatusData, txSizeData, txCyclesData]
     }
 
     if (txStatus === 'rejected') {

@@ -31,6 +31,8 @@ import { useCKBNode } from '../../hooks/useCKBNode'
 import { useTransactions } from '../../hooks/transaction'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/Tabs'
 import SimpleButton from '../../components/SimpleButton'
+import { QueryError } from '../../components/QueryResult'
+import { useCotaItems } from './useCotaItems'
 
 enum AssetInfo {
   UDT = 1,
@@ -153,26 +155,7 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
     [[] as UDTAccount[], [] as UDTAccount[]],
   )
 
-  const { data: initList } = useQuery(
-    ['cota-list', address.addressHash],
-    () => explorerService.api.fetchNFTItemByOwner(address.addressHash, 'cota'),
-    {
-      enabled: !!address?.addressHash,
-    },
-  )
-
-  const { data: cotaList } = useQuery(
-    ['cota-list', initList?.pagination?.series],
-    () =>
-      Promise.all(
-        (initList?.pagination.series ?? []).map(p =>
-          explorerService.api.fetchNFTItemByOwner(address.addressHash, 'cota', p),
-        ),
-      ).then(resList => resList.flatMap(res => res.data)),
-    {
-      enabled: !!initList?.pagination?.series?.length,
-    },
-  )
+  const cota = useCotaItems(address.addressHash)
 
   const { data: deploymentCells } = useQuery(
     ['address', 'deployment_cells', address.addressHash],
@@ -217,7 +200,7 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
     },
   ]
 
-  const hasAssets = udts.length > 0 || (cotaList?.length && cotaList.length > 0)
+  const hasAssets = udts.length > 0 || cota.items.length > 0
   const hasInscriptions = inscriptions.length > 0
   const hasCells = +address.liveCellsCount > 0
   const hasDeploymentCells = Boolean(deploymentCells?.total && deploymentCells.total > 0)
@@ -241,6 +224,8 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
       <div className={styles.cardTitle}>{t('address.overview')}</div>
 
       <CardCellsLayout type="leftSingle-right" cells={overviewItems} borderTop />
+
+      {cota.isError && <QueryError onRetry={cota.retry} />}
 
       {hasAssets || hasInscriptions || hasCells ? (
         <div className={styles.addressUDTAssetsPanel}>
@@ -317,7 +302,7 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
             {!!hasAssets && (
               <TabsContent value={AssetInfo.UDT.toString()} style={{ width: '100%' }}>
                 <div className={styles.assetCardList}>
-                  <DefinedTokens udts={udts} cotaList={cotaList} />
+                  <DefinedTokens udts={udts} cotaList={cota.items} />
                 </div>
               </TabsContent>
             )}

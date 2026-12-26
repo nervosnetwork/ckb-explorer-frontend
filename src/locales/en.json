@@ -18,6 +18,10 @@
       "seconds": "SECS",
       "minaraTime": "Est May 10th 2022",
       "extra": "Extra",
+      "load_failed": "Could not load data.",
+      "refresh_failed": "Refresh failed. Showing the last available data.",
+      "retry": "Retry",
+      "stats_retrying": "Network statistics could not be updated. Retrying automatically.",
       "no_data": "No Data"
     },
     "unit": {
