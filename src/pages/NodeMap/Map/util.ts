@@ -1,4 +1,8 @@
 /* eslint-disable no-underscore-dangle */
+// The plugins extend window.L, so Leaflet must initialize first in this route.
+import 'leaflet'
+import 'leaflet.heat'
+import 'leaflet.fullscreen'
 import type { NodePeer } from '../types'
 
 declare global {

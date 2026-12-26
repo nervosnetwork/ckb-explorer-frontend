@@ -32,6 +32,22 @@ module.exports = {
       config.plugins = []
     }
     const isProduction = process.env.NODE_ENV === 'production'
+    if (isProduction) {
+      // Cache the app shell's dependencies separately without pulling in lazy routes.
+      const { optimization } = config
+      optimization.splitChunks = {
+        ...optimization.splitChunks,
+        cacheGroups: {
+          ...optimization.splitChunks?.cacheGroups,
+          initialVendors: {
+            test: /[\\/]node_modules[\\/]/,
+            chunks: 'initial',
+            name: 'vendors',
+            priority: 10,
+          },
+        },
+      }
+    }
     if (isProduction && process.env.SENTRY_AUTH_TOKEN) {
       const isMainnet = process.env.REACT_APP_CHAIN_TYPE === 'mainnet'
       config.plugins.push(

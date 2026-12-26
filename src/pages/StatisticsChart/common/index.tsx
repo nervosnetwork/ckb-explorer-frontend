@@ -6,14 +6,14 @@ import {
   ToolboxComponent,
   TooltipComponent,
   VisualMapComponent,
-  GeoComponent,
+  GridComponent,
   LegendComponent,
   MarkLineComponent,
   DatasetComponent,
   DataZoomComponent,
   BrushComponent,
 } from 'echarts/components'
-import { MapChart, LineChart, BarChart, PieChart, ScatterChart } from 'echarts/charts'
+import { LineChart, BarChart, PieChart, ScatterChart } from 'echarts/charts'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
 import type { CallbackDataParams } from 'echarts/types/dist/shared'
@@ -37,8 +37,7 @@ echarts.use([
   ToolboxComponent,
   TooltipComponent,
   VisualMapComponent,
-  GeoComponent,
-  MapChart,
+  GridComponent,
   CanvasRenderer,
   LegendComponent,
   MarkLineComponent,

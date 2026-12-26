@@ -15,10 +15,10 @@ import Footer from '../components/Footer'
 import { isChainTypeError } from '../utils/chain'
 import { SupportedLngs } from '../utils/i18n'
 import { useSyncEffect } from '../hooks'
-import RGBPPTransactionList from '../pages/RGBPP/TransactionList'
 import { IS_MAINNET } from '../constants/common'
 import KBar from '../components/KBar'
 
+const RGBPPTransactionList = lazy(() => import('../pages/RGBPP/TransactionList'))
 const Home = lazy(() => import('../pages/Home'))
 const Block = lazy(() => import('../pages/BlockDetail'))
 const BlockList = lazy(() => import('../pages/BlockList'))
