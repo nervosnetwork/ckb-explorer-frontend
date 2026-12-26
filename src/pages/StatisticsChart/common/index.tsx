@@ -1,4 +1,4 @@
-import { ComponentProps, CSSProperties, ReactElement, ReactNode, useEffect, useMemo, useRef } from 'react'
+import { ComponentProps, CSSProperties, ReactElement, ReactNode, useCallback, useEffect, useMemo, useRef } from 'react'
 import classNames from 'classnames'
 import * as echarts from 'echarts/core'
 import {
@@ -6,14 +6,14 @@ import {
   ToolboxComponent,
   TooltipComponent,
   VisualMapComponent,
-  GeoComponent,
+  GridComponent,
   LegendComponent,
   MarkLineComponent,
   DatasetComponent,
   DataZoomComponent,
   BrushComponent,
 } from 'echarts/components'
-import { MapChart, LineChart, BarChart, PieChart, ScatterChart } from 'echarts/charts'
+import { LineChart, BarChart, PieChart, ScatterChart } from 'echarts/charts'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
 import type { CallbackDataParams } from 'echarts/types/dist/shared'
@@ -26,7 +26,7 @@ import ChartNoDataAggronImage from './chart_no_data_aggron.png'
 import { isMainnet } from '../../../utils/chain'
 import SmallLoading from '../../../components/Loading/SmallLoading'
 import Content from '../../../components/Content'
-import { useIsMobile, usePrevious, useWindowResize } from '../../../hooks'
+import { useIsMobile, useWindowResize } from '../../../hooks'
 import { isDeepEqual } from '../../../utils/util'
 import { HelpTip } from '../../../components/HelpTip'
 import { ChartColor, ChartColorConfig } from '../../../constants/common'
@@ -37,8 +37,7 @@ echarts.use([
   ToolboxComponent,
   TooltipComponent,
   VisualMapComponent,
-  GeoComponent,
-  MapChart,
+  GridComponent,
   CanvasRenderer,
   LegendComponent,
   MarkLineComponent,
@@ -92,41 +91,43 @@ const ReactChartCore = ({
 }) => {
   const chartRef = useRef<HTMLDivElement>(null)
   const chartInstanceRef = useRef<echarts.ECharts | null>(null)
-  const prevOption = usePrevious(option)
-  const prevClickEvent = usePrevious(onClick)
+  const appliedOption = useRef<EChartsOption>()
 
   useEffect(() => {
-    let chartInstance: echarts.ECharts | null = null
-    if (chartRef.current) {
-      if (!chartInstanceRef.current) {
-        const renderedInstance = echarts.getInstanceByDom(chartRef.current)
-        if (renderedInstance) {
-          renderedInstance.dispose()
-        }
-        chartInstanceRef.current = echarts.init(chartRef.current)
-      }
-      chartInstance = chartInstanceRef.current
-      try {
-        if (!isDeepEqual(prevOption, option, ['formatter'])) {
-          chartInstance.setOption(option, { notMerge, lazyUpdate })
-        }
-        if (onClick && typeof onClick === 'function' && onClick !== prevClickEvent) {
-          chartInstance.on('click', onClick)
-        }
-      } catch (error) {
-        console.error('error', error)
-        if (chartInstance) {
-          chartInstance.dispose()
-        }
-      }
-    }
-  }, [onClick, lazyUpdate, notMerge, option, prevClickEvent, prevOption])
+    if (!chartRef.current) return undefined
 
-  useWindowResize(() => {
-    if (chartInstanceRef.current) {
-      chartInstanceRef.current?.resize()
+    const chart = chartInstanceRef.current ?? echarts.init(chartRef.current)
+    try {
+      if (!chartInstanceRef.current || !isDeepEqual(appliedOption.current, option, ['formatter'])) {
+        chart.setOption(option, { notMerge, lazyUpdate })
+        appliedOption.current = option
+      }
+      chartInstanceRef.current = chart
+      if (onClick) {
+        chart.on('click', onClick)
+        return () => {
+          chart.off('click', onClick)
+        }
+      }
+    } catch (error) {
+      console.error('error', error)
+      chart.dispose()
+      chartInstanceRef.current = null
+      appliedOption.current = undefined
     }
-  })
+    return undefined
+  }, [onClick, lazyUpdate, notMerge, option])
+
+  useEffect(
+    () => () => {
+      chartInstanceRef.current?.dispose()
+      chartInstanceRef.current = null
+    },
+    [],
+  )
+
+  const resize = useCallback(() => chartInstanceRef.current?.resize(), [])
+  useWindowResize(resize)
 
   return <div style={{ height: isThumbnail ? '200px' : '70vh', ...style }} className={className} ref={chartRef} />
 }

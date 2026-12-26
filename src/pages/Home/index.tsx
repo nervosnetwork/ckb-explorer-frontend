@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes, memo, useMemo, useRef } from 'react'
+import { FC, HTMLAttributes, lazy, memo, Suspense, useMemo, useRef } from 'react'
 import { useHistory } from 'react-router'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +7,7 @@ import { useResizeDetector } from 'react-resize-detector'
 import Content from '../../components/Content'
 import { QueryResult } from '../../components/QueryResult'
 import { parseTime, parseTimeNoSecond } from '../../utils/date'
-import { BLOCK_POLLING_TIME, ListPageParams, DELAY_BLOCK_NUMBER, EPOCHS_PER_HALVING } from '../../constants/common'
+import { BLOCK_POLLING_TIME, DELAY_BLOCK_NUMBER, EPOCHS_PER_HALVING } from '../../constants/common'
 import { localeNumberString, handleHashRate, handleDifficulty } from '../../utils/number'
 import { handleBigNumber } from '../../utils/string'
 import { isMainnet } from '../../utils/chain'
@@ -15,18 +15,19 @@ import LatestBlocksIcon from './latest_blocks.png'
 import LatestTransactionsIcon from './latest_transactions.png'
 import { BlockCardItem, TransactionCardItem } from './TableCard'
 import Loading from '../../components/Loading/SmallLoading'
-import { useElementIntersecting, useIsExtraLarge, useIsMobile, useSingleHalving } from '../../hooks'
-import { useNodeLatestBlocks, useNodeLatestTransactions } from '../../hooks/block'
+import { useElementIntersecting, useIsExtraLarge, useIsMobile } from '../../hooks'
+import { useNodeLatestData } from '../../hooks/block'
 import Banner from './Banner'
 import { HalvingBanner } from './Banner/HalvingBanner'
 import Search from '../../components/Search'
-import AverageBlockTimeChart from './AverageBlockTimeChart'
-import HashRateChart from './HashRateChart'
 import styles from './index.module.scss'
-import { RouteState } from '../../routes/state'
 import { explorerService, useLatestBlockNumberState, useStatisticsState } from '../../services/ExplorerService'
 import { useShowSearchBarInHeader } from '../../components/Header'
 import { useCKBNode } from '../../hooks/useCKBNode'
+
+const HOME_ROW_COUNT = 15
+const AverageBlockTimeChart = lazy(() => import('./AverageBlockTimeChart'))
+const HashRateChart = lazy(() => import('./HashRateChart'))
 
 interface BlockchainData {
   name: string
@@ -223,50 +224,38 @@ export default () => {
     i18n: { language },
   } = useTranslation()
   const isXL = useIsExtraLarge()
-  const history = useHistory<RouteState>()
+  const history = useHistory()
   const { data: tipBlockNumber, isError: tipError } = useLatestBlockNumberState()
   const { data: statistics, isError: statisticsError } = useStatisticsState()
 
+  const { isActivated: nodeConnectModeActivated } = useCKBNode()
+  const { blocks: nodeLatestBlocks, transactions: nodeLatestTransactions } = useNodeLatestData(HOME_ROW_COUNT)
+  const listOptions = {
+    enabled: !nodeConnectModeActivated,
+    refetchInterval: BLOCK_POLLING_TIME,
+    staleTime: BLOCK_POLLING_TIME,
+  }
   const blocksQuery = useQuery(
-    ['latest_blocks'],
+    ['latest_blocks', HOME_ROW_COUNT],
     async () => {
-      // Using the size of list pages to request will be more friendly to the data reuse of the list pages.
-      const { data, meta } = await explorerService.api.fetchLatestBlocks(ListPageParams.PageSize)
-      const blocks = data.map(wrapper => wrapper.attributes)
-      return {
-        blocks,
-        total: meta?.total ?? blocks.length,
-      }
+      const { data } = await explorerService.api.fetchLatestBlocks(HOME_ROW_COUNT)
+      return data.slice(0, HOME_ROW_COUNT).map(wrapper => wrapper.attributes)
     },
-    {
-      refetchInterval: BLOCK_POLLING_TIME,
-    },
+    listOptions,
   )
 
   const transactionsQuery = useQuery(
-    ['latest_transactions'],
+    ['latest_transactions', HOME_ROW_COUNT],
     async () => {
-      const { transactions, total } = await explorerService.api.fetchLatestTransactions(ListPageParams.PageSize)
-      return {
-        transactions,
-        total,
-      }
+      const { transactions } = await explorerService.api.fetchLatestTransactions(HOME_ROW_COUNT)
+      return transactions.slice(0, HOME_ROW_COUNT)
     },
-    {
-      refetchInterval: BLOCK_POLLING_TIME,
-    },
+    listOptions,
   )
 
-  const maxDisplaysCount = 15
-  const blocks = useMemo(() => blocksQuery.data?.blocks.slice(0, maxDisplaysCount) ?? [], [blocksQuery.data?.blocks])
-  const transactions = useMemo(
-    () => transactionsQuery.data?.transactions.slice(0, maxDisplaysCount) ?? [],
-    [transactionsQuery.data?.transactions],
-  )
-  const { isActivated: nodeConnectModeActivated } = useCKBNode()
-  const nodeLatestBlocks = useNodeLatestBlocks()
-  const nodeLatestTransactions = useNodeLatestTransactions()
-  const { currentEpoch, targetEpoch } = useSingleHalving()
+  // Only the visible HalvingBanner needs to load the epoch's first block for its countdown.
+  const currentEpoch = Number(statistics?.epochInfo.epochNumber)
+  const targetEpoch = EPOCHS_PER_HALVING
   const isHalvingHidden =
     !currentEpoch ||
     (currentEpoch > targetEpoch + 6 && // 6 epochs(1 day) after halving
@@ -289,7 +278,11 @@ export default () => {
                   <StatisticItem blockchain={blockchainDataList[1]} />
                 </div>
                 <div className={styles.homeStatisticLeftChart}>
-                  <AverageBlockTimeChart />
+                  {!isMobile && (
+                    <Suspense fallback={<Loading isWhite />}>
+                      <AverageBlockTimeChart />
+                    </Suspense>
+                  )}
                 </div>
               </div>
               <div className={styles.homeStatisticRightPanel}>
@@ -298,7 +291,11 @@ export default () => {
                   <StatisticItem blockchain={blockchainDataList[3]} />
                 </div>
                 <div className={styles.homeStatisticRightChart}>
-                  <HashRateChart />
+                  {!isMobile && (
+                    <Suspense fallback={<Loading isWhite />}>
+                      <HashRateChart />
+                    </Suspense>
+                  )}
                 </div>
               </div>
             </div>
@@ -336,23 +333,10 @@ export default () => {
             <BlockList blocks={nodeLatestBlocks} />
           ) : (
             <QueryResult query={blocksQuery} loadingRender={() => <Loading />}>
-              {() => (blocks.length ? <BlockList blocks={blocks} /> : <div>{t('common.no_data')}</div>)}
+              {blocks => (blocks.length ? <BlockList blocks={blocks} /> : <div>{t('common.no_data')}</div>)}
             </QueryResult>
           )}
-          <TableMorePanel
-            onClick={() => {
-              history.push(
-                `/${language}/block/list`,
-                blocksQuery.data
-                  ? {
-                      type: 'BlockListPage',
-                      createTime: Date.now(),
-                      blocksDataWithFirstPage: blocksQuery.data,
-                    }
-                  : undefined,
-              )
-            }}
-          >
+          <TableMorePanel onClick={() => history.push(`/${language}/block/list`)}>
             <span>{t('home.more')}</span>
           </TableMorePanel>
         </div>
@@ -366,7 +350,7 @@ export default () => {
             <TransactionList transactions={nodeLatestTransactions} tipBlockNumber={tipBlockNumber} />
           ) : (
             <QueryResult query={transactionsQuery} loadingRender={() => <Loading />}>
-              {() =>
+              {transactions =>
                 transactions.length ? (
                   <TransactionList transactions={transactions} tipBlockNumber={tipBlockNumber} />
                 ) : (
@@ -375,20 +359,7 @@ export default () => {
               }
             </QueryResult>
           )}
-          <TableMorePanel
-            onClick={() => {
-              history.push(
-                `/${language}/transaction/list`,
-                transactionsQuery.data
-                  ? {
-                      type: 'TransactionListPage',
-                      createTime: Date.now(),
-                      transactionsDataWithFirstPage: transactionsQuery.data,
-                    }
-                  : undefined,
-              )
-            }}
-          >
+          <TableMorePanel onClick={() => history.push(`/${language}/transaction/list`)}>
             <span>{t('home.more')}</span>
           </TableMorePanel>
         </div>

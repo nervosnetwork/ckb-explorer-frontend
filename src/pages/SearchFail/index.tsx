@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { useParams } from 'react-router'
+import { addI18nPrefix } from '../../utils/i18n'
 import Content from '../../components/Content'
 import Search from '../../components/Search'
 import { SearchFailType, MAINNET_URL, TESTNET_URL } from '../../constants/common'
@@ -10,9 +12,11 @@ const targetUrl = isMainnet() ? TESTNET_URL : MAINNET_URL
 
 export default ({ address }: { address?: string }) => {
   const { t } = useTranslation()
+  const { locale } = useParams<{ locale?: string }>()
   const params = useSearchParams('q', 'type')
   const { q, type } = params
-  const query = address || q
+  const query = address || q || ''
+  const addressPath = addI18nPrefix(`/address/${encodeURIComponent(query)}`, locale)
 
   const chainErrorMessage = () =>
     isMainnet() ? t('search.address_type_testnet_error') : t('search.address_type_mainnet_error')
@@ -24,13 +28,13 @@ export default ({ address }: { address?: string }) => {
     <Content>
       <div className={`${styles.searchPanel} container`}>
         <div className="searchFailBar">
-          <Search content={query as string} hasButton />
+          <Search key={query} content={query} hasButton />
         </div>
         <div className={styles.searchContent}>
           {type === SearchFailType.CHAIN_ERROR || address ? (
             <div>
               <span>{chainErrorMessage()}</span>
-              <a href={`${targetUrl}address/${q}`} rel="noopener noreferrer">
+              <a href={new URL(addressPath, targetUrl).href} rel="noopener noreferrer">
                 {chainUrlMessage()}
               </a>
             </div>

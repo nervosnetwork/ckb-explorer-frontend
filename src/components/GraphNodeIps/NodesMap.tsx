@@ -1,54 +1,20 @@
 import { useEffect, useRef } from 'react'
-import 'echarts-gl'
 import * as echarts from 'echarts/core'
-import {
-  TitleComponent,
-  ToolboxComponent,
-  TooltipComponent,
-  VisualMapComponent,
-  GeoComponent,
-} from 'echarts/components'
-import { MapChart, EffectScatterChart, LinesChart } from 'echarts/charts'
+import { GeoComponent, TooltipComponent } from 'echarts/components'
+import { EffectScatterChart, LinesChart } from 'echarts/charts'
 import { CanvasRenderer } from 'echarts/renderers'
+import type { IpPoint } from './point'
 import worldMap from './worldMap.json'
 import styles from './index.module.scss'
 import { getPrimaryColor } from '../../constants/common'
 
+echarts.use([GeoComponent, TooltipComponent, CanvasRenderer, LinesChart, EffectScatterChart])
 echarts.registerMap('world', { geoJSON: worldMap as any, specialAreas: {} })
-echarts.use([
-  TitleComponent,
-  ToolboxComponent,
-  TooltipComponent,
-  VisualMapComponent,
-  GeoComponent,
-  MapChart,
-  CanvasRenderer,
-  LinesChart,
-  EffectScatterChart,
-])
 
 const primaryColor = getPrimaryColor()
 
-export type IpPoint = {
-  id: string
-  ip: string
-  lon: number
-  lat: number
-  city: string
-  connections: string[] // other node id
-}
-
 type EchartPoint = [long: number, lat: number, city: string]
 type EchartLine = [EchartPoint, EchartPoint]
-
-export const isValidIpPoint = (ip: unknown): ip is IpPoint => {
-  if (typeof ip !== 'object' || ip === null) return false
-  if (typeof (ip as IpPoint).ip !== 'string') return false
-  if (typeof (ip as IpPoint).lon !== 'number') return false
-  if (typeof (ip as IpPoint).lat !== 'number') return false
-  if (typeof (ip as IpPoint).city !== 'string') return false
-  return true
-}
 
 const option = {
   backgroundColor: '#000',
@@ -73,21 +39,35 @@ const option = {
 
 export const NodesMap = ({ ips }: { ips: IpPoint[] }) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const chartRef = useRef<echarts.ECharts | null>(null)
 
   useEffect(() => {
     if (!containerRef.current) return
-    const points: EchartPoint[] = ips.map(i => [i.lon, i.lat, i.city])
-    if (!points.length) return
-    let ins = echarts.getInstanceByDom(containerRef.current)
-    if (!ins) {
-      ins = echarts.init(containerRef.current)
+    const chart = echarts.init(containerRef.current)
+    chartRef.current = chart
+    const resize = () => chart.resize()
+    window.addEventListener('resize', resize)
+    return () => {
+      window.removeEventListener('resize', resize)
+      chartRef.current = null
+      chart.dispose()
     }
+  }, [])
+
+  useEffect(() => {
+    const ins = chartRef.current
+    if (!ins) return
+    const points: EchartPoint[] = ips.map(i => [i.lon, i.lat, i.city])
+    const byId = new Map<string, IpPoint>()
+    ips.forEach(point => {
+      if (!byId.has(point.id)) byId.set(point.id, point)
+    })
 
     const lines: EchartLine[] = []
 
     ips.forEach(ip => {
       ip.connections.forEach(connId => {
-        const conn = ips.find(i => i.id === connId)
+        const conn = byId.get(connId)
 
         if (!conn) {
           return
@@ -170,24 +150,6 @@ export const NodesMap = ({ ips }: { ips: IpPoint[] }) => {
       series,
     } as any)
   }, [ips])
-
-  useEffect(() => {
-    if (!containerRef.current) return
-    const ins = echarts.getInstanceByDom(containerRef.current)
-    const handleResize = () => {
-      if (ins) {
-        ins.resize()
-      }
-    }
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  })
-
-  if (!ips) {
-    return <div>Data not found</div>
-  }
 
   return <div className={styles.container} ref={containerRef} />
 }

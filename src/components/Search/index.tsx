@@ -18,7 +18,7 @@ const Search: FC<{
   onEditEnd?: () => void
   onClear?: () => void
 }> = memo(({ content, hasButton, onEditEnd, onClear }) => {
-  const { keyword, searchValue, setKeyword, handleSearch, isFetching, aggregateSearchResults } = useSearch({
+  const { keyword, searchValue, clear, handleSearch, isFetching, aggregateSearchResults, inputProps } = useSearch({
     content,
     onEditEnd,
     onClear,
@@ -40,17 +40,10 @@ const Search: FC<{
         <SearchIcon className={styles.preIcon} />
       )}
 
-      <SearchInput
-        autoFocus={!isMobile}
-        loading={isFetching}
-        value={keyword}
-        onChange={event => setKeyword(event.target.value)}
-        onEnter={handleSearch}
-        placeholder={t('navbar.search_placeholder')}
-      />
+      <SearchInput {...inputProps} autoFocus={!isMobile} value={keyword} placeholder={t('navbar.search_placeholder')} />
 
       {searchValue && (
-        <SimpleButton className={styles.clear} title="clear" onClick={() => setKeyword('')}>
+        <SimpleButton className={styles.clear} title="clear" onClick={clear}>
           <ClearIcon />
         </SimpleButton>
       )}
@@ -58,9 +51,9 @@ const Search: FC<{
         {isMac() ? '⌘+K' : 'Ctrl+K'}
       </div>
       {hasButton && (
-        <div className={styles.searchButton} onClick={handleSearch}>
+        <button type="button" className={styles.searchButton} onClick={handleSearch}>
           {t('search.search')}
-        </div>
+        </button>
       )}
 
       {(isFetching || aggregateSearchResults) && (
