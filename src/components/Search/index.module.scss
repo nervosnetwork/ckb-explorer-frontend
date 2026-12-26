@@ -2,6 +2,13 @@
 
 .searchPanel {
   position: relative;
+  height: 32px;
+  padding-right: 8px;
+
+  input {
+    min-width: 0;
+  }
+
   margin: 0 auto;
   width: 100%;
   display: flex;
@@ -21,8 +28,9 @@
     }
   }
 
-  @media (max-width: variables.$mobileBreakPoint) {
-    padding-right: 8px;
+  &.withButton {
+    height: 40px;
+    padding-right: 0;
   }
 }
 
@@ -80,5 +88,82 @@
 @keyframes rotate {
   100% {
     transform: rotate(360deg);
+  }
+}
+
+.shortcut {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 20px;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  margin-left: 4px;
+
+  @media (max-width: variables.$mobileBreakPoint) {
+    display: none;
+  }
+}
+
+.searchPanel.hero {
+  height: 56px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 16%);
+
+  &:focus-within {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+  }
+
+  input {
+    background: transparent;
+    color: var(--ink);
+    padding-left: 12px;
+    font-size: 16px;
+
+    &::placeholder {
+      color: var(--ink-muted);
+    }
+  }
+
+  .searchButton {
+    display: block;
+    height: 100%;
+    margin: 0 0 0 16px;
+    border-radius: 8px;
+    background: var(--brand-light);
+    color: #091419;
+    width: 96px;
+    font-weight: 600;
+    font-size: 15px;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+
+  [data-role='search-result-list'] {
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgb(0 0 0 / 18%);
+  }
+
+  @media (max-width: variables.$mobileBreakPoint) {
+    height: 50px;
+
+    .searchButton {
+      margin-left: 2px;
+      width: 68px;
+      font-size: 14px;
+    }
+
+    input {
+      padding: 0 4px 0 8px;
+    }
   }
 }

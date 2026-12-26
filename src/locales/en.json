@@ -431,6 +431,9 @@
       }
     },
     "home": {
+      "search_hint": "Search by address, transaction hash, block, or token",
+      "search_short": "Address, tx hash, block…",
+      "tx_count": "TXs",
       "height": "Height",
       "transactions": "Transactions",
       "block_reward": "Reward (CKB)",

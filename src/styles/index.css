@@ -1,6 +1,19 @@
 @import url('../assets/fonts/fonts.css');
 
 body {
+  --canvas: #f4f7f9;
+  --surface: #fff;
+  --surface-muted: #f0f4f6;
+  --ink: #10212b;
+  --ink-soft: #50616e;
+  --ink-muted: #647581;
+  --line: #e1e8ec;
+  --brand-ink: #00765e;
+  --brand-soft: #def8f0;
+  --brand-light: #49edba;
+  --chart-line: #008a71;
+  --chart-secondary: #7063d6;
+  --panel-shadow: 0 2px 6px rgb(16 33 43 / 3%);
   --primary-color: #00cc9b;
   --primary-color-hover: #02ac84;
   --primary-dimmed-color: #99e6ca;
@@ -28,6 +41,11 @@ body {
 }
 
 body[data-chain-type='testnet'] {
+  --brand-ink: #7736b4;
+  --brand-soft: #f1e8ff;
+  --brand-light: #c99bff;
+  --chart-line: #9252d1;
+  --chart-secondary: #317ed6;
   --primary-color: #9a2cec;
   --primary-color-hover: #6602b8;
   --primary-dimmed-color: #e8b0fc;
@@ -49,30 +67,9 @@ body[data-chain-type='testnet'] {
 }
 
 .container {
-  max-width: 100%;
-  width: auto;
-  margin: 0 120px;
-}
-
-@media (width <= 1440px) {
-  .container {
-    width: auto;
-    margin: 0 100px;
-  }
-}
-
-@media (width <= 1200px) {
-  .container {
-    width: auto;
-    margin: 0 45px;
-  }
-}
-
-@media (width <= 750px) {
-  .container {
-    width: auto;
-    margin: 0 18px;
-  }
+  width: calc(100% - 2 * clamp(18px, 4vw, 64px));
+  max-width: 1320px;
+  margin-inline: auto;
 }
 
 a {

@@ -79,7 +79,7 @@ it('fetches only the displayed rows and leaves full pagination to the list pages
   expect(nodeService.rpc.getTip).not.toHaveBeenCalled()
   expect(nodeService.getConsensus).not.toHaveBeenCalled()
 
-  const more = screen.getAllByText(/more/i)
+  const more = screen.getAllByText(/view all/i)
   fireEvent.click(more[0])
   expect(screen.getByRole('status').textContent).toMatch(/\/block\/list$/)
   fireEvent.click(more[1])
