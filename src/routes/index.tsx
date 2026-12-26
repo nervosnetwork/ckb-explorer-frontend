@@ -17,9 +17,9 @@ import { SupportedLngs } from '../utils/i18n'
 import { useSyncEffect } from '../hooks'
 import { IS_MAINNET } from '../constants/common'
 import KBar from '../components/KBar'
+import HomeRoute from '../pages/Home/route'
 
 const RGBPPTransactionList = lazy(() => import('../pages/RGBPP/TransactionList'))
-const Home = lazy(() => import('../pages/Home'))
 const Block = lazy(() => import('../pages/BlockDetail'))
 const BlockList = lazy(() => import('../pages/BlockList'))
 const Transaction = lazy(() => import('../pages/Transaction'))
@@ -100,7 +100,7 @@ const SystemInfoPage = lazy(() => import('../pages/SystemInfo'))
 const routes: RouteProps[] = [
   {
     path: '/',
-    component: Home,
+    component: HomeRoute,
   },
   {
     path: '/halving',

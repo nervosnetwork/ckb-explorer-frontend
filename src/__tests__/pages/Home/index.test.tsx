@@ -4,7 +4,7 @@ import { MemoryRouter, Route } from 'react-router-dom'
 import '../../../utils/i18n'
 import { useIsMobile } from '../../../hooks'
 import { useCKBNode } from '../../../hooks/useCKBNode'
-import Home from '../../../pages/Home'
+import HomeRoute from '../../../pages/Home/route'
 import { explorerService } from '../../../services/ExplorerService'
 
 jest.mock('../../../hooks', () => ({
@@ -54,7 +54,7 @@ function renderHome() {
   const page = () => (
     <QueryClientProvider client={client}>
       <MemoryRouter>
-        <Home />
+        <HomeRoute />
         <Route render={({ location }) => <output>{location.state ? 'partial page' : location.pathname}</output>} />
       </MemoryRouter>
     </QueryClientProvider>
@@ -75,10 +75,13 @@ beforeEach(() => {
 
 it('fetches only the displayed rows and leaves full pagination to the list pages', async () => {
   renderHome()
-  await screen.findByText('Block row')
-  await screen.findByText('Transaction row')
+  // Both requests start on the route's first commit, before waiting for the lazy view.
   expect(api.fetchLatestBlocks).toHaveBeenCalledWith(15)
   expect(api.fetchLatestTransactions).toHaveBeenCalledWith(15)
+  await screen.findByText('Block row')
+  await screen.findByText('Transaction row')
+  expect(api.fetchLatestBlocks).toHaveBeenCalledTimes(1)
+  expect(api.fetchLatestTransactions).toHaveBeenCalledTimes(1)
   expect(nodeService.rpc.getTip).not.toHaveBeenCalled()
   expect(nodeService.getConsensus).not.toHaveBeenCalled()
 
