@@ -5,23 +5,23 @@
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
     gap: 1rem;
     font-weight: 500;
   }
 
   .card {
     min-height: 86px;
-    background: #fff;
-    border-radius: 4px;
+    background: var(--surface);
+    border-radius: 8px;
     overflow: hidden;
 
     h5 {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--primary-color);
-      color: #fff;
+      background: var(--brand-ink);
+      color: var(--surface);
       height: 1.875rem;
       padding: 8px;
       white-space: nowrap;
@@ -31,7 +31,7 @@
       a {
         &:hover {
           font-weight: bold;
-          color: #fff;
+          color: var(--surface);
           text-decoration: underline;
         }
       }

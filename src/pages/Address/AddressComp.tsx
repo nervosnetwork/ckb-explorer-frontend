@@ -22,15 +22,13 @@ import { CsvExport } from '../../components/CsvExport'
 import PaginationWithRear from '../../components/PaginationWithRear'
 import { Transaction } from '../../models/Transaction'
 import { Address, UDTAccount } from '../../models/Address'
-import { Card, CardCellInfo, CardCellsLayout } from '../../components/Card'
-import { CardHeader } from '../../components/Card/CardHeader'
+import { Metric, MetricGrid } from '../../components/DetailOverview'
 import Cells from './Cells'
 import DefinedTokens from './DefinedTokens'
 import { AddressOmigaInscriptionComp } from './AddressAssetComp'
 import { useCKBNode } from '../../hooks/useCKBNode'
 import { useTransactions } from '../../hooks/transaction'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/Tabs'
-import SimpleButton from '../../components/SimpleButton'
 import { QueryError } from '../../components/QueryResult'
 import { useCotaItems } from './useCotaItems'
 
@@ -55,7 +53,7 @@ const AddressLockScript: FC<{ address: Address }> = ({ address }) => {
     setIsScriptDisplayed(is => !is)
   }
 
-  const overviewItems: CardCellInfo<'left' | 'right'>[] = [
+  const overviewItems: Metric[] = [
     {
       title: t('address.live_cells'),
       tooltip: t('glossary.live_cells'),
@@ -96,8 +94,14 @@ const AddressLockScript: FC<{ address: Address }> = ({ address }) => {
 
   return (
     <div className={styles.addressLockScriptPanel}>
-      <CardCellsLayout type="left-right" cells={overviewItems} borderTop />
-      <SimpleButton className={styles.addressLockScriptController} onClick={toggleScriptDisplay}>
+      <MetricGrid kind="activity" items={overviewItems} />
+      <button
+        type="button"
+        aria-expanded={isScriptDisplayed}
+        disabled={!address.lockScript}
+        className={styles.addressLockScriptController}
+        onClick={toggleScriptDisplay}
+      >
         {isScriptDisplayed ? (
           <div className={styles.scriptToggle}>
             <EyeOpenIcon />
@@ -109,7 +113,7 @@ const AddressLockScript: FC<{ address: Address }> = ({ address }) => {
             <div>{t('address.lock_script_hash')}</div>
           </div>
         )}
-      </SimpleButton>
+      </button>
       {isScriptDisplayed ? (
         <Script script={address.lockScript} />
       ) : (
@@ -174,14 +178,11 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
     },
   )
 
-  const overviewItems: CardCellInfo<'left' | 'right'>[] = [
+  const overviewItems: Metric[] = [
     {
-      slot: 'left',
-      cell: {
-        icon: <img src={CKBTokenIcon} alt="item icon" width="100%" />,
-        title: t('common.ckb_unit'),
-        content: <Capacity capacity={shannonToCkb(address.balance)} />,
-      },
+      icon: <img src={CKBTokenIcon} alt="" width={20} height={20} />,
+      title: t('address.balance'),
+      content: <Capacity capacity={shannonToCkb(address.balance)} />,
     },
     {
       title: t('address.occupied'),
@@ -220,61 +221,43 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
   }, [hasAssets, hasInscriptions, hasCells, setActiveTab])
 
   return (
-    <Card className={styles.addressOverviewCard}>
-      <div className={styles.cardTitle}>{t('address.overview')}</div>
+    <section className={styles.addressOverviewCard}>
+      <h2>{t('address.overview')}</h2>
 
-      <CardCellsLayout type="leftSingle-right" cells={overviewItems} borderTop />
+      <MetricGrid kind="balances" items={overviewItems} />
+      <AddressLockScript address={address} />
 
       {cota.isError && <QueryError onRetry={cota.retry} />}
 
       {hasAssets || hasInscriptions || hasCells ? (
         <div className={styles.addressUDTAssetsPanel}>
-          <Tabs value={activeTab.toString()} type="underline">
+          <Tabs value={activeTab.toString()} onValueChange={value => setActiveTab(Number(value))} type="underline">
             <TabsList>
               {!!hasCells && (
                 <TabsTrigger value={AssetInfo.CELLs.toString()}>
-                  <span className={styles.addressAssetsTabPaneTitle} onClick={() => setActiveTab(AssetInfo.CELLs)}>
-                    {t('address.live_cell_tab')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.live_cell_tab')}</span>
                 </TabsTrigger>
               )}
               {hasFiberCells && (
                 <TabsTrigger value={AssetInfo.FIBER_CELLs.toString()}>
-                  <span
-                    className={styles.addressAssetsTabPaneTitle}
-                    onClick={() => setActiveTab(AssetInfo.FIBER_CELLs)}
-                  >
-                    Fiber Channel(s)
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('transaction.fiber_channel')}</span>
                 </TabsTrigger>
               )}
 
               {!!hasAssets && (
                 <TabsTrigger value={AssetInfo.UDT.toString()}>
-                  <span className={styles.addressAssetsTabPaneTitle} onClick={() => setActiveTab(AssetInfo.UDT)}>
-                    {t('address.user_defined_token')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.user_defined_token')}</span>
                 </TabsTrigger>
               )}
               {!!hasInscriptions && (
                 <TabsTrigger value={AssetInfo.INSCRIPTION.toString()}>
-                  <span
-                    className={styles.addressAssetsTabPaneTitle}
-                    onClick={() => setActiveTab(AssetInfo.INSCRIPTION)}
-                  >
-                    {t('address.inscription')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.inscription')}</span>
                 </TabsTrigger>
               )}
 
               {hasDeploymentCells && (
                 <TabsTrigger value={AssetInfo.DEPLOYMENT_CELLs.toString()}>
-                  <span
-                    className={styles.addressAssetsTabPaneTitle}
-                    onClick={() => setActiveTab(AssetInfo.DEPLOYMENT_CELLs)}
-                  >
-                    Deployment(s)
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('transaction.deployment')}</span>
                 </TabsTrigger>
               )}
             </TabsList>
@@ -335,9 +318,7 @@ export const AddressOverviewCard: FC<{ address: Address }> = ({ address }) => {
           </Tabs>
         </div>
       ) : null}
-
-      <AddressLockScript address={address} />
-    </Card>
+    </section>
   )
 }
 
@@ -445,31 +426,38 @@ export const NodeAddressOverviewCard: FC<{ address: string }> = ({ address }) =>
     { staleTime: 1000 * 60 },
   )
 
-  const overviewItems: CardCellInfo<'left' | 'right'>[] = [
+  const overviewItems: Metric[] = [
     {
-      slot: 'left',
-      cell: {
-        icon: <img src={CKBTokenIcon} alt="item icon" width="100%" />,
-        title: t('common.ckb_unit'),
-        content: cellsCapacity ? <Capacity capacity={shannonToCkb(cellsCapacity.toString())} /> : 'loading...',
-      },
+      icon: <img src={CKBTokenIcon} alt="" width={20} height={20} />,
+      title: t('address.balance'),
+      content:
+        cellsCapacity != null ? (
+          <Capacity capacity={shannonToCkb(cellsCapacity.toString())} />
+        ) : (
+          t('transaction.loading')
+        ),
     },
     {
       title: t('address.occupied'),
       tooltip: t('glossary.occupied'),
-      content: occupiedCapacity ? <Capacity capacity={shannonToCkb(occupiedCapacity.toString())} /> : 'loading...',
+      content:
+        occupiedCapacity != null ? (
+          <Capacity capacity={shannonToCkb(occupiedCapacity.toString())} />
+        ) : (
+          t('transaction.loading')
+        ),
     },
   ]
 
   return (
-    <Card className={styles.addressOverviewCard}>
-      <div className={styles.cardTitle}>{t('address.overview')}</div>
+    <section className={styles.addressOverviewCard}>
+      <h2>{t('address.overview')}</h2>
 
-      <div style={{ marginBottom: 24 }}>
-        <CardCellsLayout type="left-right" cells={overviewItems} borderTop />
-      </div>
+      <MetricGrid kind="balances" items={overviewItems} />
 
-      <SimpleButton
+      <button
+        type="button"
+        aria-expanded={isScriptDisplayed}
         className={styles.addressLockScriptController}
         onClick={() => setIsScriptDisplayed(!isScriptDisplayed)}
       >
@@ -484,13 +472,13 @@ export const NodeAddressOverviewCard: FC<{ address: string }> = ({ address }) =>
             <div>{t('address.lock_script_hash')}</div>
           </div>
         )}
-      </SimpleButton>
+      </button>
       {isScriptDisplayed ? (
         <Script script={lockScript} />
       ) : (
         <div className={`monospace ${styles.scriptHash}`}>{lockScriptHash}</div>
       )}
-    </Card>
+    </section>
   )
 }
 
@@ -504,12 +492,9 @@ export const NodeAddressTransactions = ({ address }: { address: string }) => {
 
   return (
     <>
-      <Card className={styles.transactionListOptionsCard} rounded="top">
-        <CardHeader
-          className={styles.cardHeader}
-          leftContent={<div className={styles.txHeaderLabels}>{t('transaction.transactions')}</div>}
-        />
-      </Card>
+      <div className={styles.transactionListOptionsCard}>
+        <h2>{t('transaction.transactions')}</h2>
+      </div>
 
       <div className={styles.addressTransactionsPanel}>
         {data?.pages.map(page =>
@@ -530,10 +515,9 @@ export const NodeAddressTransactions = ({ address }: { address: string }) => {
       {data?.pages.length !== 0 && (
         <div className={styles.cardFooterPanel} style={{ marginTop: 4 }}>
           {hasNextPage ? (
-            // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-            <div className={styles.cardFooterButton} onClick={() => fetchNextPage()}>
+            <button type="button" className={styles.cardFooterButton} onClick={() => fetchNextPage()}>
               {t('pagination.load_more')}
-            </div>
+            </button>
           ) : (
             <div>{t('pagination.no_more_data')}</div>
           )}

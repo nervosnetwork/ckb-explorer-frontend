@@ -1,9 +1,9 @@
 // @import '../../../styles//variables.module.scss';
 
 .container {
-  min-width: 250px;
+  min-width: min(100%, 250px);
   min-height: 86px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   max-width: 287px;
   border-radius: 4px;

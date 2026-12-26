@@ -1,5 +1,10 @@
 @use '../../../styles/variables.module';
 
+.arrowContainer {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .leftArrowImage {
   width: 16px;
   height: auto;
@@ -13,7 +18,6 @@
 
 .rightArrowImage {
   width: 15px;
-  height: 15px;
   height: auto;
   margin: 1px 0 0 7px;
 

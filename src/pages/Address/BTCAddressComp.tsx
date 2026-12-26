@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import styles from './styles.module.scss'
 import { Address, UDTAccount } from '../../models/Address'
-import { Card } from '../../components/Card'
 import Cells from './Cells'
 import RgbppAssets from './RgbppAssets'
 import { explorerService } from '../../services/ExplorerService'
@@ -77,40 +76,36 @@ export const BTCAddressOverviewCard: FC<{ address: Address }> = ({ address }) =>
     }
     if (hasCells) {
       setActiveTab(AssetInfo.CELLs)
+    } else if (hasInvalid) {
+      setActiveTab(AssetInfo.Invalid)
     }
-  }, [hasAssets, hasCells, setActiveTab])
+  }, [hasAssets, hasCells, hasInvalid, setActiveTab])
 
   if (!address.bitcoinAddressHash) {
     return null
   }
 
   return (
-    <Card className={styles.addressOverviewCard}>
-      <div className={styles.cardTitle}>{t('address.overview')}</div>
+    <section className={styles.addressOverviewCard}>
+      <h2>{t('address.overview')}</h2>
 
-      {hasAssets || hasCells ? (
+      {hasAssets || hasCells || hasInvalid ? (
         <div className={styles.addressUDTAssetsPanel}>
-          <Tabs value={activeTab.toString()} type="underline">
+          <Tabs value={activeTab.toString()} onValueChange={value => setActiveTab(Number(value))} type="underline">
             <TabsList>
               {hasCells && (
                 <TabsTrigger value={AssetInfo.CELLs.toString()}>
-                  <span className={styles.addressAssetsTabPaneTitle} onClick={() => setActiveTab(AssetInfo.CELLs)}>
-                    {t('address.live_cell_tab')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.live_cell_tab')}</span>
                 </TabsTrigger>
               )}
               {hasAssets && (
                 <TabsTrigger value={AssetInfo.RGBPP.toString()}>
-                  <span className={styles.addressAssetsTabPaneTitle} onClick={() => setActiveTab(AssetInfo.RGBPP)}>
-                    {t('address.rgb_plus_plus')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.rgb_plus_plus')}</span>
                 </TabsTrigger>
               )}
               {hasInvalid && (
                 <TabsTrigger value={AssetInfo.Invalid.toString()}>
-                  <span className={styles.addressAssetsTabPaneTitle} onClick={() => setActiveTab(AssetInfo.Invalid)}>
-                    {t('address.invalid')}
-                  </span>
+                  <span className={styles.addressAssetsTabPaneTitle}>{t('address.invalid')}</span>
                 </TabsTrigger>
               )}
             </TabsList>
@@ -150,7 +145,7 @@ export const BTCAddressOverviewCard: FC<{ address: Address }> = ({ address }) =>
           </Tabs>
         </div>
       ) : null}
-    </Card>
+    </section>
   )
 }
 
