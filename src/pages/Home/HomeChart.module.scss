@@ -1,10 +1,4 @@
-@use '../../../styles/variables.module';
-
-.homeChartLink {
-  canvas {
-    cursor: pointer;
-  }
-}
+@use '../../styles/variables.module';
 
 .chartLoadingPanel {
   height: 100%;
@@ -12,12 +6,18 @@
   align-items: center;
   justify-content: center;
 
-  .chartNoData {
+  img {
     width: 105px;
     height: auto;
 
-    @media (max-width: variables.$extraLargeBreakPoint) {
+    @media (width <= variables.$extraLargeBreakPoint) {
       width: 90px;
     }
   }
+}
+
+.chart {
+  display: block;
+  fill: #fff;
+  font-size: 12px;
 }
