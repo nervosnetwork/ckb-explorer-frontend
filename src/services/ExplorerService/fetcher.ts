@@ -637,18 +637,19 @@ export const apiFetcher = {
       items.filter((item, idx) => idx < items.length - 2 || item.avgDifficulty !== '0.0'),
     ),
 
-  fetchStatisticHashRate: () =>
-    v1GetUnwrappedList<ChartItem.HashRate>(`/daily_statistics/avg_hash_rate`).then(items => {
-      return (
-        items
-          // filter latest exceptional data out
-          .filter((item, idx) => idx < items.length - 2 || item.avgHashRate !== '0.0')
-          .map(item => ({
-            ...item,
-            avgHashRate: new BigNumber(item.avgHashRate).multipliedBy(1000).toString(),
-          }))
-      )
-    }),
+  fetchStatisticHashRate: async (limit?: number) => {
+    const { data } = await requesterV1.get<Response.Response<Response.Wrapper<unknown>[]>>(
+      'daily_statistics/avg_hash_rate',
+    )
+    // Either of the last two daily samples may be incomplete. Keep two extra before filtering.
+    const rows = limit ? data.data.slice(-(limit + 2)) : data.data
+    const items = toCamelcase<ChartItem.HashRate[]>(rows.map(row => row.attributes))
+    const valid = items.filter((item, idx) => idx < items.length - 2 || item.avgHashRate !== '0.0')
+    return (limit ? valid.slice(-limit) : valid).map(item => ({
+      ...item,
+      avgHashRate: new BigNumber(item.avgHashRate).multipliedBy(1000).toString(),
+    }))
+  },
 
   fetchStatisticUncleRate: () =>
     v1GetUnwrappedList<ChartItem.UncleRate>(`/daily_statistics/uncle_rate`).then(items => {
@@ -776,10 +777,14 @@ export const apiFetcher = {
       },
     ),
 
-  fetchStatisticAverageBlockTimes: () =>
-    v1GetUnwrapped<{ averageBlockTime: ChartItem.AverageBlockTime[] }>(`/distribution_data/average_block_time`).then(
-      res => res.averageBlockTime,
-    ),
+  fetchStatisticAverageBlockTimes: async (limit?: number) => {
+    const { data } = await requesterV1.get<Response.Response<Response.Wrapper<{ average_block_time: unknown[] }>>>(
+      'distribution_data/average_block_time',
+    )
+    // The API returns the entire hourly history. Convert and cache only the requested window.
+    const rows = data.data.attributes.average_block_time
+    return toCamelcase<ChartItem.AverageBlockTime[]>(limit ? rows.slice(-limit) : rows)
+  },
 
   fetchStatisticEpochTimeDistribution: () =>
     v1GetUnwrapped<{ epochTimeDistribution: string[][] }>(`/distribution_data/epoch_time_distribution`).then(

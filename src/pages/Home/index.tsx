@@ -2,12 +2,11 @@ import { FC, HTMLAttributes, lazy, memo, Suspense, useMemo, useRef } from 'react
 import { useHistory } from 'react-router'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
-import { useQuery } from '@tanstack/react-query'
 import { useResizeDetector } from 'react-resize-detector'
 import Content from '../../components/Content'
 import { QueryResult } from '../../components/QueryResult'
 import { parseTime, parseTimeNoSecond } from '../../utils/date'
-import { BLOCK_POLLING_TIME, DELAY_BLOCK_NUMBER, EPOCHS_PER_HALVING } from '../../constants/common'
+import { DELAY_BLOCK_NUMBER, EPOCHS_PER_HALVING } from '../../constants/common'
 import { localeNumberString, handleHashRate, handleDifficulty } from '../../utils/number'
 import { handleBigNumber } from '../../utils/string'
 import { isMainnet } from '../../utils/chain'
@@ -21,13 +20,12 @@ import Banner from './Banner'
 import { HalvingBanner } from './Banner/HalvingBanner'
 import Search from '../../components/Search'
 import styles from './index.module.scss'
-import { explorerService, useLatestBlockNumberState, useStatisticsState } from '../../services/ExplorerService'
+import { useLatestBlockNumberState, useStatisticsState } from '../../services/ExplorerService'
 import { useShowSearchBarInHeader } from '../../components/Header'
-import { useCKBNode } from '../../hooks/useCKBNode'
+import type { HomeLists } from './route'
 
-const HOME_ROW_COUNT = 15
-const AverageBlockTimeChart = lazy(() => import('./AverageBlockTimeChart'))
-const HashRateChart = lazy(() => import('./HashRateChart'))
+const AverageBlockTimeChart = lazy(() => import(/* webpackChunkName: "home-charts" */ './AverageBlockTimeChart'))
+const HashRateChart = lazy(() => import(/* webpackChunkName: "home-charts" */ './HashRateChart'))
 
 interface BlockchainData {
   name: string
@@ -217,7 +215,7 @@ const TransactionList: FC<{
   )
 })
 
-export default () => {
+export default function Home({ lists }: { lists: HomeLists }) {
   const isMobile = useIsMobile()
   const {
     t,
@@ -228,30 +226,8 @@ export default () => {
   const { data: tipBlockNumber, isError: tipError } = useLatestBlockNumberState()
   const { data: statistics, isError: statisticsError } = useStatisticsState()
 
-  const { isActivated: nodeConnectModeActivated } = useCKBNode()
-  const { blocks: nodeLatestBlocks, transactions: nodeLatestTransactions } = useNodeLatestData(HOME_ROW_COUNT)
-  const listOptions = {
-    enabled: !nodeConnectModeActivated,
-    refetchInterval: BLOCK_POLLING_TIME,
-    staleTime: BLOCK_POLLING_TIME,
-  }
-  const blocksQuery = useQuery(
-    ['latest_blocks', HOME_ROW_COUNT],
-    async () => {
-      const { data } = await explorerService.api.fetchLatestBlocks(HOME_ROW_COUNT)
-      return data.slice(0, HOME_ROW_COUNT).map(wrapper => wrapper.attributes)
-    },
-    listOptions,
-  )
-
-  const transactionsQuery = useQuery(
-    ['latest_transactions', HOME_ROW_COUNT],
-    async () => {
-      const { transactions } = await explorerService.api.fetchLatestTransactions(HOME_ROW_COUNT)
-      return transactions.slice(0, HOME_ROW_COUNT)
-    },
-    listOptions,
-  )
+  const { nodeConnectModeActivated, blocksQuery, transactionsQuery, rowCount } = lists
+  const { blocks: nodeLatestBlocks, transactions: nodeLatestTransactions } = useNodeLatestData(rowCount)
 
   // Only the visible HalvingBanner needs to load the epoch's first block for its countdown.
   const currentEpoch = Number(statistics?.epochInfo.epochNumber)
