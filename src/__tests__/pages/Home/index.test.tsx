@@ -36,12 +36,6 @@ jest.mock('../../../pages/Home/TableCard', () => ({
 }))
 jest.mock('../../../utils/address', () => ({ encodeNewAddress: () => 'miner' }))
 jest.mock('react-resize-detector', () => ({ useResizeDetector: () => ({}) }))
-jest.mock('../../../pages/StatisticsChart/common', () => ({ ReactChartCore: () => null }))
-jest.mock('echarts/core', () => ({ use: jest.fn() }))
-jest.mock('echarts/components', () => ({}))
-jest.mock('echarts/charts', () => ({}))
-jest.mock('echarts/features', () => ({}))
-jest.mock('echarts/renderers', () => ({}))
 
 const api = explorerService.api as jest.Mocked<typeof explorerService.api>
 const nodeService = {

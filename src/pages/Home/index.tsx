@@ -24,8 +24,8 @@ import { useLatestBlockNumberState, useStatisticsState } from '../../services/Ex
 import { useShowSearchBarInHeader } from '../../components/Header'
 import type { HomeLists } from './route'
 
-const AverageBlockTimeChart = lazy(() => import('./AverageBlockTimeChart'))
-const HashRateChart = lazy(() => import('./HashRateChart'))
+const AverageBlockTimeChart = lazy(() => import(/* webpackChunkName: "home-charts" */ './AverageBlockTimeChart'))
+const HashRateChart = lazy(() => import(/* webpackChunkName: "home-charts" */ './HashRateChart'))
 
 interface BlockchainData {
   name: string
