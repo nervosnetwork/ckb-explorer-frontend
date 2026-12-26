@@ -13,6 +13,7 @@ export const LanguageModal = ({ onClose }: { onClose: () => void }) => {
   const { changeLanguage } = useChangeLanguage()
 
   const handleLanguageChange = (lng: string) => {
+    onClose()
     changeLanguage(lng)
   }
 

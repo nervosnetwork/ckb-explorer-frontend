@@ -1,6 +1,7 @@
-import { FC, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useHistory, useLocation } from 'react-router'
-import classNames from 'classnames'
+import { useTranslation } from 'react-i18next'
+import { Menu, X } from 'lucide-react'
 import LogoIcon from './ckb_logo.png'
 import MenusComp, { MoreMenu } from './MenusComp'
 import { SearchComp } from './SearchComp'
@@ -9,36 +10,12 @@ import { useMediaQuery } from '../../hooks'
 import styles from './index.module.scss'
 import MaintainAlert from './MaintainAlert'
 import NodeAlert from './CKBNodeComp/NodeAlert'
-
 import Sheet from './Sheet'
 import { createGlobalState, useGlobalState } from '../../utils/state'
 import MobileMenu from './MobileMenu'
 import { useCKBNode } from '../../hooks/useCKBNode'
 import { Link } from '../Link'
 import { removeI18nPrefix } from '../../utils/i18n'
-import SimpleButton from '../SimpleButton'
-// import Notification from '../Notification'
-
-const LogoComp = () => (
-  <Link className={styles.headerLogoPanel} to="/">
-    <img src={LogoIcon} alt="logo" />
-  </Link>
-)
-
-const MobileMenuComp: FC<{ mobileMenuVisible: boolean; setMobileMenuVisible: (value: boolean) => void }> = ({
-  mobileMenuVisible,
-  setMobileMenuVisible,
-}) => {
-  return (
-    <SimpleButton className={styles.headerMobileMenuPanel} onClick={() => setMobileMenuVisible(!mobileMenuVisible)}>
-      <div className={mobileMenuVisible ? 'close' : ''}>
-        <div className="menuIconFirst" />
-        <div className="menuIconSecond" />
-        <div className="menuIconThird" />
-      </div>
-    </SimpleButton>
-  )
-}
 
 const globalShowHeaderSearchBarCounter = createGlobalState<number>(0)
 
@@ -58,58 +35,61 @@ export function useIsShowSearchBarInHeader() {
   return counter > 0
 }
 
-export default () => {
-  const isMobile = useMediaQuery(`(max-width: 1023px)`)
+export default function Header() {
+  const { t } = useTranslation()
+  const isMobile = useMediaQuery('(max-width: 1023px)')
   const { isActivated } = useCKBNode()
   const { pathname } = useLocation()
   const history = useHistory()
-  // TODO: This hard-coded implementation is not ideal, but currently the header is loaded before the page component,
-  // so we can only handle it this way temporarily, otherwise there will be flickering during loading.
   const pagePath = removeI18nPrefix(pathname) || '/'
   const defaultSearchBarVisible = pagePath !== '/' && pagePath !== '/search/fail'
   const isShowSearchBar = useIsShowSearchBarInHeader()
-  const [mobileMenuVisible, setMobileMenuVisible] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
+  useEffect(() => history.listen(() => setMenuOpen(false)), [history])
   useEffect(() => {
-    const unregister = history.listen(() => {
-      setMobileMenuVisible(false)
-    })
-
-    return () => unregister()
-  }, [history])
+    if (!isMobile) setMenuOpen(false)
+  }, [isMobile])
 
   return (
-    <div
-      className={classNames(styles.stickyContainer, {
-        [styles.expanded]: isMobile && mobileMenuVisible,
-      })}
-    >
-      {/* <Notification /> */}
+    <header className={styles.stickyContainer} data-expanded={menuOpen}>
       <div className={styles.headerPanel}>
-        <LogoComp />
-        {!isMobile && (
-          <>
-            <div className={styles.autoExpand}>
-              <div className={styles.content}>
-                <MenusComp isMobile={isMobile} />
-              </div>
-              <div className={styles.expandable}>{(defaultSearchBarVisible || isShowSearchBar) && <SearchComp />}</div>
-            </div>
-            <BlockchainComp />
+        <Link className={styles.headerLogoPanel} to="/" aria-label={t('common.ckb_explorer')}>
+          <img src={LogoIcon} alt="" width="114" height="30" />
+        </Link>
+        {!isMobile && <MenusComp isMobile={false} />}
+        <div className={styles.actions}>
+          {(defaultSearchBarVisible || isShowSearchBar) && !menuOpen && <SearchComp />}
+          <BlockchainComp />
+          {isMobile ? (
+            <button
+              className={styles.menuButton}
+              type="button"
+              ref={menuButton}
+              aria-label={t('navbar.more')}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? 'mobile-navigation' : undefined}
+              onClick={() => setMenuOpen(open => !open)}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          ) : (
             <MoreMenu />
-          </>
-        )}
-        {isMobile && (
-          <>
-            <div className={styles.headerEmptyPanel} />
-            <MobileMenuComp mobileMenuVisible={mobileMenuVisible} setMobileMenuVisible={setMobileMenuVisible} />
-          </>
-        )}
+          )}
+        </div>
       </div>
       <MaintainAlert />
-      {isActivated ? <NodeAlert /> : null}
+      {isActivated && <NodeAlert />}
       <Sheet />
-      {mobileMenuVisible && isMobile && <MobileMenu hideMobileMenu={() => setMobileMenuVisible(false)} />}
-    </div>
+      {menuOpen && isMobile && (
+        <MobileMenu
+          hideMobileMenu={() => {
+            setMenuOpen(false)
+            menuButton.current?.focus()
+          }}
+        />
+      )}
+    </header>
   )
 }

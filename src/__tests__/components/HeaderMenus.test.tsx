@@ -89,3 +89,28 @@ it('also follows navigation in the mobile menu', async () => {
   expect(screen.getByText('代币').getAttribute('aria-current')).toBe('location')
   expect(container.querySelector('a[aria-current]')?.getAttribute('href')).toBe('/zh/xudts')
 })
+
+it.each(['/charts', '/zh/charts'])('keeps localized names on icon-only desktop controls at %s', async path => {
+  await renderMenus(path)
+  const charts = i18n.t('navbar.charts')
+  const tokens = i18n.t('navbar.tokens')
+  expect(screen.getByRole('link', { name: charts }).querySelector('svg')).not.toBeNull()
+  expect(screen.getByRole('button', { name: tokens }).querySelector('svg')).not.toBeNull()
+  expect(screen.queryByText(charts)).toBeNull()
+  expect(screen.queryByText(tokens)).toBeNull()
+})
+
+it('offers native buttons for the desktop menus and settings', async () => {
+  await renderMenus('/')
+  for (const name of ['Tokens', 'More', 'Language', 'Node']) {
+    expect(screen.getByRole('button', { name }).getAttribute('type')).toBe('button')
+  }
+})
+
+it('exposes settings directly and preserves the locale in the mobile tools link', async () => {
+  await renderMenus('/zh/', true)
+  expect(screen.getByRole('button', { name: i18n.t('navbar.language') })).toBeTruthy()
+  expect(screen.getByRole('link', { name: i18n.t('footer.tools') }).getAttribute('href')).toBe(
+    '/zh/tools/address-conversion',
+  )
+})
