@@ -402,8 +402,9 @@ export const apiFetcher = {
     // TODO: When will it return an empty result?
     v1GetNullableWrapped<{ data: string }>(`/cell_output_data/${id}`).then(res => res?.attributes.data ?? null),
 
-  fetchAggregateSearchResult: (param: string) =>
+  fetchAggregateSearchResult: (param: string, signal?: AbortSignal) =>
     v1Get<AggregateSearchResult[]>('suggest_queries', {
+      signal,
       params: {
         q: param,
         filter_by: SearchQueryType.Aggregate,

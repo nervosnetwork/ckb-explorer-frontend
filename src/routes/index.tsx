@@ -498,9 +498,9 @@ export default () => {
       <Switch>
         <Route path={`/:locale(${SupportedLngs.join('|')})?`}>
           <ComponentInContextProvided />
+          <KBar />
         </Route>
       </Switch>
-      <KBar />
     </Router>
   )
 }

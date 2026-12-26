@@ -1,4 +1,3 @@
-import { useHistory } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Loader2 } from 'lucide-react'
 import { Dispatch, FC, SetStateAction } from 'react'
@@ -9,13 +8,10 @@ import ResultItem from './ResultItem'
 import { getDisplayNameByAggregateSearchResult, getURLByAggregateSearchResult } from '../Search/utils'
 
 const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ setOpenCount }) => {
-  const history = useHistory()
   const { t } = useTranslation()
-  const { keyword, searchValue, setKeyword, isFetching, restQueryState, aggregateSearchResults } = useSearch({
-    content: '',
-    onEditEnd: () => {},
-    onClear: () => {},
-    debounceTime: 500,
+  const close = () => setOpenCount(prev => prev + 1)
+  const { keyword, searchValue, inputProps, isFetching, navigate, aggregateSearchResults } = useSearch({
+    onEditEnd: close,
   })
 
   const categories = (aggregateSearchResults ?? []).reduce((acc, result) => {
@@ -27,7 +23,7 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
   }, {} as Record<SearchResultType, AggregateSearchResult[]>)
 
   const content = (() => {
-    if (isFetching && !restQueryState.isRefetching) {
+    if (isFetching && !aggregateSearchResults) {
       return (
         <div className="flex justify-center items-center py-4 text-lg w-full">
           <Loader2 className="animate-spin text-gray-300" />
@@ -37,6 +33,8 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
     if (aggregateSearchResults && aggregateSearchResults.length === 0 && !!searchValue) {
       return <div className="px-3 py-4 text-sm w-full text-gray-400 text-center">{t('search.no_search_result')}</div>
     }
+    // KBar captures Enter globally when mounted. Let the input submit while suggestions are pending.
+    if (!aggregateSearchResults?.length) return null
     return (
       <KBarResults
         key={keyword}
@@ -51,7 +49,7 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
                 perform: () => {
                   const url = getURLByAggregateSearchResult(item)
                   if (url) {
-                    history.push(url)
+                    navigate(url)
                   }
                 },
               },
@@ -70,13 +68,13 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
   })()
 
   return (
-    <KBarProvider options={{ enableHistory: false, callbacks: { onClose: () => setOpenCount(prev => prev + 1) } }}>
+    <KBarProvider options={{ enableHistory: false, callbacks: { onClose: close } }}>
       <KBarPortal container={document.body}>
         <KBarPositioner className="z-1">
           <KBarAnimator className="max-w-[600px] w-full bg-white text-foreground rounded-lg overflow-hidden shadow-lg">
             <KBarSearch
               className="px-3 py-4 text-lg w-full"
-              onChange={e => setKeyword(e.target.value)}
+              {...inputProps}
               defaultPlaceholder={t('navbar.search_placeholder')}
             />
             {content}

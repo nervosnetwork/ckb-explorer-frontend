@@ -19,6 +19,11 @@ const ResultItem = forwardRef(
     return (
       <div
         ref={ref}
+        onClickCapture={event => {
+          // Let KBar run its command once, or leave modified clicks to the nested link.
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) event.stopPropagation()
+          else event.preventDefault()
+        }}
         className={cn('px-3 py-2 flex justify-between items-center cursor-pointer border-l-4', {
           'border-transparent': !active,
           'border-gray-300': active,
