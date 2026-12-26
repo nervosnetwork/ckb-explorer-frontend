@@ -1,8 +1,8 @@
 .container {
-  min-width: 250px;
+  min-width: min(100%, 250px);
   min-height: 86px;
-  background: #fff;
-  border-radius: 4px;
+  background: var(--surface);
+  border-radius: 8px;
   overflow: hidden;
   max-width: 287px;
 
@@ -10,8 +10,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--primary-color);
-    color: #fff;
+    background: var(--brand-ink);
+    color: var(--surface);
     height: 1.875rem;
     padding: 8px;
     white-space: nowrap;

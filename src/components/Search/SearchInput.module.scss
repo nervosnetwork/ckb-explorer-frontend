@@ -6,18 +6,18 @@
   height: 100%;
   font-size: 14px;
   padding: 0 8px;
-  background: white;
-  color: #333;
+  background: var(--surface);
+  color: var(--ink);
   border: 0 solid white;
   border-radius: 4px;
 
   &:focus {
-    color: #333;
+    color: var(--ink);
     outline: none;
   }
 
   &::placeholder {
-    color: #888;
+    color: var(--ink-muted);
   }
 
   @media (max-width: variables.$mobileBreakPoint) {

@@ -23,7 +23,7 @@
   }
 
   dt {
-    color: #666;
+    color: var(--ink-soft);
     font-weight: 400;
 
     &::after {
@@ -39,7 +39,7 @@
 
   .channel {
     margin-bottom: 4px;
-    background: #fff;
+    background: var(--surface);
     padding: 8px 0;
 
     > dl {
@@ -56,7 +56,7 @@
     }
 
     h1 {
-      color: #333;
+      color: var(--ink);
       font-weight: bolder;
     }
   }

@@ -8,7 +8,7 @@
   font-size: 0.875rem;
 
   tr {
-    background: #fff;
+    background: var(--surface);
   }
 
   td,
@@ -31,7 +31,7 @@
   }
 
   thead {
-    color: #333;
+    color: var(--ink);
     font-size: 1rem;
 
     th {
@@ -41,7 +41,7 @@
 
   tbody {
     tr:not([data-role='pagination']):hover:not(:has([data-hover='stop-propagation']:hover)) {
-      background: #efefef;
+      background: var(--surface-muted);
     }
   }
 

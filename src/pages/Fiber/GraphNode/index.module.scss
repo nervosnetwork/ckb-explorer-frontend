@@ -47,7 +47,7 @@
     }
 
     tbody tr:hover {
-      background: #ccc;
+      background: var(--line);
     }
   }
 
@@ -82,11 +82,11 @@
       gap: 8px;
       margin-bottom: 20px;
       padding-bottom: 16px;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--line);
 
       button {
         margin-left: 16px;
-        color: #999;
+        color: var(--ink-muted);
       }
     }
 
@@ -101,7 +101,7 @@
 
         &[data-side='left'] {
           padding-right: 40px;
-          border-right: 1px solid #e5e5e5;
+          border-right: 1px solid var(--line);
 
           @media screen and (width < variables.$mobileBreakPoint) {
             border-right: none;
@@ -123,7 +123,7 @@
       }
 
       dt {
-        color: #666;
+        color: var(--ink-soft);
       }
 
       dd {
@@ -149,7 +149,7 @@
 
   // Liquidity styles
   .liquidityTitle {
-    color: #666;
+    color: var(--ink-soft);
     font-weight: 500;
     margin-bottom: 18px;
   }
@@ -171,7 +171,7 @@
     }
 
     .usd {
-      color: #666;
+      color: var(--ink-soft);
     }
   }
 
@@ -215,7 +215,7 @@
         &:not(:first-child) {
           margin-left: 8px;
           padding-left: 8px;
-          border-left: 1px solid #e5e5e5;
+          border-left: 1px solid var(--line);
         }
       }
     }
@@ -233,7 +233,7 @@
       flex-direction: column;
       overflow: hidden;
       flex-basis: 50%;
-      background: #fff;
+      background: var(--surface);
       padding: 16px 24px;
       border-radius: 4px;
       box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
@@ -248,7 +248,7 @@
         margin: 0 0 28px;
         padding: 0;
         font-weight: bolder;
-        color: #333;
+        color: var(--ink);
         font-size: 1.25rem;
 
         &::after {
@@ -259,7 +259,7 @@
           left: -16px;
           width: calc(100% + 32px);
           height: 4px;
-          background: #f5f5f5;
+          background: var(--surface-muted);
         }
       }
     }
@@ -288,7 +288,7 @@
           flex-direction: column;
           gap: 8px;
           padding: 16px 0;
-          border-bottom: 1px solid #e5e5e5;
+          border-bottom: 1px solid var(--line);
         }
       }
 
@@ -315,7 +315,7 @@
         padding: 16px 0;
 
         &:not(:last-child) {
-          border-bottom: 1px solid #ccc;
+          border-bottom: 1px solid var(--line);
         }
 
         td {
@@ -341,7 +341,7 @@
     max-width: 24vw;
     overflow: hidden;
     text-overflow: ellipsis;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--line);
     border-radius: 4px;
     padding-left: 8px;
 
@@ -355,7 +355,7 @@
   }
 
   svg {
-    color: #999;
+    color: var(--ink-muted);
   }
 }
 
@@ -381,7 +381,7 @@
 
   time {
     margin-right: auto;
-    color: #666;
+    color: var(--ink-soft);
   }
 
   & > dl {
@@ -448,13 +448,13 @@
     gap: 8px;
 
     &:first-child {
-      border-right: 1px solid #e5e5e5;
+      border-right: 1px solid var(--line);
       padding-right: 4px;
       margin-right: 4px;
     }
 
     &[data-is-offline='true'] {
-      color: #999;
+      color: var(--ink-muted);
     }
   }
 }
@@ -477,8 +477,8 @@
   gap: 8px;
   padding: 8px 0;
   font-weight: bold;
-  color: #333;
-  border-bottom: 1px solid #e5e5e5;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 
   .tabTitle {
     font-size: 1.25rem !important;

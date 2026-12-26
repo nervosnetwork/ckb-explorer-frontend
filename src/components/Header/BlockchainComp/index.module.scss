@@ -1,0 +1,81 @@
+.networkButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 11px;
+  height: 34px;
+  border: 1px solid #35444a;
+  border-radius: 8px;
+  background: #102026;
+  color: #e1ecef;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--nav-accent);
+  }
+
+  > svg {
+    color: #b0bdc3;
+    transition: transform 150ms ease;
+  }
+
+  &[aria-expanded='true'] > svg {
+    transform: rotate(180deg);
+  }
+
+  @media (width <= 460px) {
+    height: 38px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+}
+
+.indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nav-accent);
+}
+
+.networkMenu.networkMenu {
+  background: #102026;
+  color: #dce6e9;
+  border: 1px solid #2c3c43;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgb(1 12 20 / 24%);
+  width: 196px;
+  margin-top: 8px;
+  padding: 6px;
+
+  a,
+  span {
+    display: flex;
+    min-height: 42px;
+    padding-inline: 12px;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 7px;
+    text-transform: capitalize;
+  }
+
+  span {
+    color: #a9b9c1;
+    text-transform: none;
+    font-size: 12px;
+    border-top: 1px solid #27393f;
+    border-radius: 0;
+    min-height: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover,
+  a:focus-visible {
+    background-color: rgb(255 255 255 / 7%);
+    color: #fff;
+  }
+}

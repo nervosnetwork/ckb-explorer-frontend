@@ -1,6 +1,13 @@
 {
   "translation": {
+    "appearance": {
+      "title": "外观",
+      "system": "跟随系统",
+      "light": "浅色",
+      "dark": "深色"
+    },
     "common": {
+      "close": "关闭",
       "copied": "已复制",
       "copy": "复制",
       "detail": "详情",
@@ -412,6 +419,9 @@
       "holder_count": "持有人数量"
     },
     "home": {
+      "search_hint": "搜索地址、交易哈希、区块或代币",
+      "search_short": "地址、交易哈希、区块…",
+      "tx_count": "笔交易",
       "height": "高度",
       "transactions": "交易",
       "pending_transactions": "待处理交易",
@@ -532,7 +542,7 @@
       "view-as-merged-assets": "查看资产合计(不含 CKB)",
       "block-height": "区块高度",
       "out-point": "OutPoint",
-      "capacity": "Capacity",
+      "capacity": "容量",
       "type": "类型",
       "amount": "数量",
       "detail": "详情",
@@ -606,8 +616,8 @@
       "secondary": "二级",
       "commit": "提交",
       "proposal": "提案",
-      "capacity": "Capacity",
-      "capacity_amount": "Capacity/Amount",
+      "capacity": "容量",
+      "capacity_amount": "容量 / 数量",
       "reward_info": "区块奖励",
       "detail": "详情",
       "empty_output": "No cell output target",
@@ -618,7 +628,7 @@
       "capacity_change": "Capacity 变化",
       "transaction_parameters": "交易参数",
       "raw_transaction": "原始数据",
-      "ckb_capacity": "CKB Capacity",
+      "ckb_capacity": "CKB 容量",
       "nervos_dao_deposit": "Nervos DAO 锁定",
       "nervos_dao_withdraw": "Nervos DAO 解锁",
       "m_nft_issuer": "m-NFT Issuer",

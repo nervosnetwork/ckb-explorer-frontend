@@ -33,7 +33,7 @@ export const LeftArrow = () => (
 
 export const CellInputIcon = ({ cell }: { cell: Partial<Pick<Cell, 'generatedTxHash' | 'cellIndex'>> }) =>
   cell.generatedTxHash ? (
-    <Link to={`/transaction/${cell.generatedTxHash}#${cell.cellIndex}`}>
+    <Link className={styles.arrowContainer} to={`/transaction/${cell.generatedTxHash}#${cell.cellIndex}`}>
       <LeftArrow />
     </Link>
   ) : null
@@ -43,7 +43,7 @@ export const CellOutputIcon = ({ cell }: { cell: Partial<Pick<Cell, 'status' | '
 
   if (cell.status === 'dead' && cell.consumedTxHash) {
     return (
-      <Link to={`/transaction/${cell.consumedTxHash}`}>
+      <Link className={styles.arrowContainer} to={`/transaction/${cell.consumedTxHash}`}>
         <RightArrow status="dead" />
       </Link>
     )
@@ -56,7 +56,7 @@ export const CellOutputIcon = ({ cell }: { cell: Partial<Pick<Cell, 'status' | '
   return (
     <Tooltip
       trigger={
-        <span>
+        <span className={styles.arrowContainer}>
           <RightArrow status="live" />
         </span>
       }

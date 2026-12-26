@@ -18,7 +18,7 @@
 
 .noRecords {
   display: flex;
-  background: #fff;
+  background: var(--surface);
   justify-content: center;
   align-items: center;
   height: 3rem;
@@ -115,7 +115,7 @@
 }
 
 .blockConfirm {
-  color: #666;
+  color: var(--ink-soft);
 
   @media screen and (max-width: variables.$mobileBreakPoint) {
     font-size: 14px;
@@ -125,7 +125,7 @@
 .leap {
   border: 1px solid #b0fcd3;
   border-radius: 4px;
-  background-color: #e8fff1;
+  background-color: var(--primary-hover-bg-color);
   color: #23bc98;
   padding: 5px 8px;
   font-size: 12px;
@@ -142,7 +142,7 @@
   align-items: center;
   width: 24px;
   height: 24px;
-  color: #999;
+  color: var(--ink-muted);
   flex-shrink: 0;
 
   &:hover {

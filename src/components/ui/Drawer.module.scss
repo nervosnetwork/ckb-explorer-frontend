@@ -1,8 +1,8 @@
-$background: #fff;
-$textForeground: #1f2937;
-$textMutedForeground: #6b7280;
-$borderColor: #e2e8f0;
-$muted: #f3f4f6;
+$background: var(--surface);
+$textForeground: var(--ink);
+$textMutedForeground: var(--ink-muted);
+$borderColor: var(--line);
+$muted: var(--surface-muted);
 
 .overlay {
   position: fixed;
@@ -25,12 +25,16 @@ $muted: #f3f4f6;
   display: flex;
   flex-direction: column;
   height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
   background-color: $background;
 
   &[data-vaul-drawer-direction='top'] {
     inset: 0 0 auto;
     margin-bottom: 6rem;
     max-height: 80vh;
+    max-height: 80dvh;
     border-bottom: 1px solid $borderColor;
     border-bottom-left-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
@@ -40,6 +44,7 @@ $muted: #f3f4f6;
     inset: auto 0 0;
     margin-top: 6rem;
     max-height: 80vh;
+    max-height: 80dvh;
     border-top: 1px solid $borderColor;
     border-top-left-radius: 0.5rem;
     border-top-right-radius: 0.5rem;

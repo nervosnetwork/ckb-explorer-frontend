@@ -1,7 +1,7 @@
 @use '../../../styles/variables.module';
 
 .list {
-  background: #fff;
+  background: var(--surface);
 
   table {
     position: relative;

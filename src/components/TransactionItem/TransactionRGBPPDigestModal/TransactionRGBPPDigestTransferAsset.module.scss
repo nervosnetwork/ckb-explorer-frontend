@@ -13,7 +13,7 @@
 }
 
 .token {
-  color: #999;
+  color: var(--ink-muted);
   margin-right: 0.25rem;
 
   &[data-diff-status='positive'] {

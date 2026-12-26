@@ -1,101 +1,88 @@
-.autoExpand {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-
-  .content {
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  .expandable {
-    display: flex;
-    justify-content: right;
-    flex: 1;
-    min-width: 0;
-  }
-}
-
 .stickyContainer {
+  --nav-accent: #44e1b1;
+
+  padding-top: env(safe-area-inset-top);
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   flex-direction: column;
+  background: #091419;
+  color: #c2d0d4;
+  box-shadow: inset 0 -1px rgb(194 225 230 / 12%);
 
-  &.expanded {
+  :global([data-net='testnet']) & {
+    --nav-accent: #c19aff;
+  }
+
+  &[data-expanded='true'] {
     height: 100vh;
+    height: 100dvh;
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--nav-accent);
+    outline-offset: -3px;
+    border-radius: 6px;
   }
 }
 
 .headerPanel {
-  width: 100%;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: 1320px;
   min-height: var(--navbar-height);
-  background-color: #040607;
-  overflow: visible;
+  margin-inline: auto;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  padding: 0 120px;
-
-  @media (max-width: 1440px) {
-    padding: 0 100px;
-  }
-
-  @media (max-width: 1200px) {
-    padding: 0 45px;
-  }
-
-  @media (max-width: 780px) {
-    padding: 0 18px;
-  }
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .headerLogoPanel {
+  flex: none;
   display: flex;
   align-items: center;
-  margin-top: 2px;
-  margin-right: 56px;
-
-  @media (max-width: 1044px) and (min-width: 1024px) {
-    margin-right: calc(56px - ((1440px - 100vw) * 0.12));
-  }
+  height: 44px;
 
   > img {
     width: 114px;
     height: 30px;
   }
+
+  @media (width < 460px) {
+    > img {
+      width: 95px;
+      height: 25px;
+    }
+  }
+
+  @media (width < 390px) {
+    > img {
+      width: 26px;
+      object-fit: cover;
+      object-position: left;
+    }
+  }
 }
 
-.headerEmptyPanel {
-  flex: 1;
+.actions {
+  margin-left: auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.headerMobileMenuPanel {
-  > img {
-    width: 18px;
-    height: 18px;
-  }
+.menuButton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  cursor: pointer;
+  color: #eef5f6;
 
-  :global(.menuIconFirst),
-  :global(.menuIconSecond),
-  :global(.menuIconThird) {
-    width: 18px;
-    height: 2px;
-    background-color: white;
-    margin: 5px 0;
-    transition: 0.4s;
-  }
-
-  :global(.close .menuIconFirst) {
-    transform: rotate(-45deg) translate(-4px, 5px);
-  }
-
-  :global(.close .menuIconSecond) {
-    opacity: 0;
-  }
-
-  :global(.close .menuIconThird) {
-    transform: rotate(45deg) translate(-4px, -6px);
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--nav-accent);
   }
 }

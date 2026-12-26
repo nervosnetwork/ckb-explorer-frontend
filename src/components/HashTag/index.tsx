@@ -30,7 +30,7 @@ export default ({ script }: { script: Script & { category?: 'lock' | 'type' } })
         to={`/script/${script.codeHash}/${script.hashType}`}
         rel="noopener noreferrer"
         target="_blank"
-        className="text-[#000]! flex items-center gap-1"
+        className="text-ink! flex items-center gap-1"
       >
         {hashTag.tag}
       </Link>

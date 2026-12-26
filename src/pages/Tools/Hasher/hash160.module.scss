@@ -5,12 +5,12 @@
   line-height: 100%;
   padding: 12px;
   border-radius: 4px;
-  border: 1px solid #e5e5e5;
-  background: white;
+  border: 1px solid var(--line);
+  background: var(--surface);
   outline-color: var(--primary-color);
 
   &[disabled='true'] {
-    background: #f5f5f5;
+    background: var(--surface-muted);
   }
 }
 
@@ -18,7 +18,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  background-color: #f5f5f5;
+  background-color: var(--surface-muted);
   border-radius: 5px;
   padding: 16px;
 }

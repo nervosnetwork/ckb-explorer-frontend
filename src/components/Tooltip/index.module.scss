@@ -20,11 +20,11 @@
 }
 
 .popover {
-  background-color: #fff;
-  color: #333;
-  box-shadow: 0 2px 10px 0 #eee;
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 10px 0 var(--shadow-edge);
 }
 
 .popoverArrow {
-  fill: #fff;
+  fill: var(--surface);
 }

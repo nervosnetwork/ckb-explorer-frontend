@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: repeat(20, 1fr);
   justify-items: center;
-  background: #fff;
+  background: var(--surface);
   border-top-right-radius: 6px;
   padding: 20px 20px 0;
 
@@ -13,7 +13,7 @@
     flex-direction: column;
     width: 216px;
     height: 276px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--line);
     border-radius: 16px;
     align-items: center;
     padding: 12px;

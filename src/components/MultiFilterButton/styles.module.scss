@@ -11,7 +11,7 @@
 }
 
 .filter {
-  color: #999;
+  color: var(--ink-muted);
 
   &[data-changed='true'] {
     color: var(--primary-color);
@@ -54,7 +54,7 @@
     color: var(--primary-color);
 
     h2 {
-      color: #333;
+      color: var(--ink);
       font-size: 14px;
       font-style: normal;
       font-weight: 500;

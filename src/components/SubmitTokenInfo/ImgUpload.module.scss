@@ -5,7 +5,7 @@
 .label {
   display: flex;
   align-items: center;
-  color: #666;
+  color: var(--ink-soft);
   font-size: 14px;
   margin-bottom: 12px;
 }
@@ -29,8 +29,8 @@
   width: 112px;
   height: 112px;
   border-radius: 4px;
-  border: 1px solid #e5e5e5;
-  background: white;
+  border: 1px solid var(--line);
+  background: var(--surface);
   user-select: none;
 }
 
@@ -64,6 +64,6 @@
 }
 
 .placeholder {
-  color: #999;
+  color: var(--ink-muted);
   font-size: 12px;
 }

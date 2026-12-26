@@ -1,62 +1,103 @@
-@use '../../../styles/variables.module';
+.transactionOverviewCard {
+  padding: clamp(6px, 1vw, 14px);
+  box-shadow: var(--panel-shadow);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
 
-.transactionOverviewCard:not(
-    [_='This `:not` selector is used to increase the specificity of the selector and serves no other purpose.']
-  ) {
-  padding-bottom: 40px;
+.block {
+  color: var(--brand-ink);
 
-  .exportTxAction {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (width <= variables.$mobileBreakPoint) {
-    padding-bottom: 16px;
+  &:hover {
+    text-decoration: underline;
   }
 }
 
-.witnessInTransactionInfo {
-  word-break: break-all;
+.fee {
+  display: grid;
+  gap: 4px;
+
+  small {
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+}
+
+.status,
+.rgbPlus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &[data-status='pending'],
+  &[data-status='untracked'] {
+    color: var(--ink-soft);
+    background: var(--surface-muted);
+  }
+
+  &[data-status='rejected'] {
+    color: var(--accent-color);
+    background: rgb(230 70 80 / 10%);
+  }
 }
 
 .toggles {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 0 4px;
+  margin: 6px 16px 0;
+  border-top: 1px solid var(--line);
 
-  .expandArrow {
-    margin-left: 4px;
-    transform: translateY(-2px) rotate(45deg);
-    width: 8px;
-    height: 8px;
-    box-shadow: 1px 1px 1px 0 var(--primary-color);
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: none;
+    background: var(--surface-muted);
+    color: var(--ink-soft);
+    border-radius: 9px;
+    font-weight: 550;
+    font-size: 14px;
+    cursor: pointer;
 
-    &[data-expanded='true'] {
-      transform: translateY(5px) rotate(225deg);
+    &:hover,
+    &[aria-expanded='true'] {
+      color: var(--brand-ink);
+      background: var(--brand-soft);
+    }
+
+    &[aria-expanded='true'] svg:last-child {
+      transform: rotate(180deg);
     }
   }
 
-  .paramsToggle {
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-  }
-}
+  @media (width <= 560px) {
+    margin-inline: 10px;
+    gap: 6px;
+    padding-bottom: 10px;
 
-.rgbPlus {
-  color: #333;
-  display: flex;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  align-items: center;
-  justify-content: center;
-  width: 65px;
-  height: 35px;
-  background: linear-gradient(90.24deg, #ffd176 0.23%, #ffdb81 6.7%, #84ffcb 99.82%);
-  vertical-align: middle;
+    button {
+      width: 100%;
+      min-height: 44px;
+
+      svg:last-child {
+        margin-left: auto;
+      }
+    }
+  }
 }

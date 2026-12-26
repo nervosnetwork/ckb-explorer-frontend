@@ -13,7 +13,7 @@
   h5 {
     font-size: 24px;
     font-weight: bold;
-    color: #000;
+    color: var(--ink);
     margin: 0;
   }
 }
@@ -25,7 +25,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 40px;
-  background: #fff;
+  background: var(--surface);
   margin-bottom: 4px;
   border-top-left-radius: 4px;
   border-top-right-radius: 4px;
@@ -50,7 +50,7 @@
     a {
       display: flex;
       align-items: center;
-      color: #333;
+      color: var(--ink);
       font-weight: 400;
       border-bottom: 4px solid transparent;
 
@@ -120,7 +120,7 @@
       }
 
       &[data-is-active='false'] {
-        color: #000;
+        color: var(--ink);
 
         svg {
           display: none;
@@ -135,7 +135,7 @@
 }
 
 .list {
-  background: #fff;
+  background: var(--surface);
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
   padding: 0 15px;
@@ -166,7 +166,7 @@
       height: 4px;
       content: '';
       display: block;
-      background-color: #ededed;
+      background-color: var(--line);
     }
   }
 
@@ -178,7 +178,7 @@
     }
 
     tr:not(:last-child) {
-      border-bottom: 1px solid #d8d8d8;
+      border-bottom: 1px solid var(--line);
     }
   }
 
@@ -246,7 +246,7 @@
   padding-left: 0.8rem;
 
   svg {
-    color: #999;
+    color: var(--ink-muted);
   }
 
   &[data-is-active='true'] {
@@ -276,7 +276,7 @@
     }
 
     &[data-is-active='false'] {
-      color: #000;
+      color: var(--ink);
 
       svg {
         display: none;

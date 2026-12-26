@@ -23,7 +23,7 @@
 
 .filter {
   margin-left: 8px;
-  color: #999;
+  color: var(--ink-muted);
 }
 
 .filterItems {
@@ -50,7 +50,7 @@
     }
 
     &[data-is-active='false'] {
-      color: #000;
+      color: var(--ink);
 
       svg {
         display: none;

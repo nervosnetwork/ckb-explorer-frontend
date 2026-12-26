@@ -1,20 +1,46 @@
-import { FC, memo, useCallback } from 'react'
+import { memo, useEffect, useState } from 'react'
+import { useHistory } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { Search as SearchIcon } from 'lucide-react'
+import { useMediaQuery } from '../../../hooks'
+import Popover from '../../Popover'
 import Search from '../../Search'
 import styles from './index.module.scss'
 
-export const SearchComp: FC<{
-  setExpanded?: (expanded: boolean) => void
-  hideMobileMenu?: () => void
-}> = memo(({ hideMobileMenu }) => {
-  const onEditEnd = useCallback(() => {
-    if (hideMobileMenu) {
-      setTimeout(() => hideMobileMenu(), 100)
-    }
-  }, [hideMobileMenu])
+export const SearchComp = memo(({ inline = false }: { inline?: boolean }) => {
+  const { t } = useTranslation()
+  const compact = useMediaQuery('(max-width: 1399px)')
+  const [open, setOpen] = useState(false)
+  const history = useHistory()
+
+  useEffect(() => {
+    if (open) return history.listen(() => setOpen(false))
+  }, [history, open])
+
+  if (inline || !compact) {
+    return (
+      <div className={styles.headerSearchPanel}>
+        <Search />
+      </div>
+    )
+  }
 
   return (
-    <div className={styles.headerSearchPanel}>
-      <Search onEditEnd={onEditEnd} />
-    </div>
+    <Popover
+      forceClick
+      open={open}
+      onOpenChange={setOpen}
+      showArrow={false}
+      contentClassName={styles.searchPopover}
+      trigger={
+        <button type="button" className={styles.searchButton} aria-label={t('search.search')}>
+          <SearchIcon size={18} />
+        </button>
+      }
+    >
+      <div className={styles.headerSearchPanel}>
+        <Search />
+      </div>
+    </Popover>
   )
 })

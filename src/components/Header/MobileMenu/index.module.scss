@@ -1,13 +1,9 @@
-@use '../../../styles/variables.module';
-
 .mobileMenusPanel {
   flex: 1;
-  width: 100%;
-  background: #1c1c1c;
   display: flex;
   flex-direction: column;
-  z-index: 2;
-  color: white;
   overflow: auto;
   overscroll-behavior: contain;
+  padding: 12px var(--page-gutter) max(24px, env(safe-area-inset-bottom));
+  gap: 14px;
 }

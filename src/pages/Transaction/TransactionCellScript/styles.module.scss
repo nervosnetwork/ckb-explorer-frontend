@@ -35,11 +35,11 @@
   }
 
   &[data-role='script-info'] {
-    background: var(--primary-color);
-    color: #fff;
+    background: var(--brand-ink);
+    color: var(--surface);
 
     &:hover {
-      color: #fff;
+      color: var(--surface);
     }
   }
 
@@ -107,7 +107,7 @@
   :global(.transactionDetailSeparate) {
     width: auto;
     height: 1px;
-    background: #eaeaea;
+    background: var(--line);
     margin-top: -3px;
   }
 }
@@ -175,9 +175,9 @@
     padding: 20px 6px;
     margin-top: 5px;
     font-size: 16px;
-    color: #888;
+    color: var(--ink-muted);
     font-weight: bold;
-    background-color: #f9f9f9;
+    background-color: var(--surface-muted);
     border-radius: 6px;
 
     @media (max-width: variables.$mobileBreakPoint) {

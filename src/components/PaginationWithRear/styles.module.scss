@@ -3,55 +3,39 @@
 .paginationWithRear {
   display: flex;
   flex-flow: row wrap;
+  align-items: center;
   justify-content: flex-end;
   width: 100%;
   margin-top: 4px;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 0 0 6px 6px;
   box-shadow: 0 2px 6px 0 rgb(0 0 0 / 12%);
-  padding: 0 40px;
+  padding: 0 clamp(8px, 2vw, 32px);
 
   .pagination {
-    width: fit-content;
     box-shadow: none;
-    flex: 1 0.8 auto;
-    min-width: 650px;
-
-    @media (width <= variables.$mobileBreakPoint) {
-      min-width: auto;
-      border-radius: 0;
-    }
-
-    :global(.paginationInputPage) {
-      flex: 1;
-      width: 60px;
-      max-width: 120px;
-    }
-  }
-
-  :global(.paginationGotoPage) {
-    min-width: 42px;
+    flex: 1 1 540px;
+    padding-inline: 0;
+    border-radius: 0;
   }
 
   .rear {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    max-width: 100%;
 
     @media (width <= variables.$mobileBreakPoint) {
-      height: 50px;
-      border-radius: 0 0 6px 6px;
-      border-top: 1px solid #f0f0f0;
+      min-height: 48px;
+      justify-content: center;
       width: 100%;
     }
   }
 
-  @media (width <= variables.$mobileBreakPoint) {
-    justify-content: flex-end;
-    margin-top: 5px;
-    padding: 0 20px;
-
-    > .pagination {
-      margin-bottom: 0;
+  &.withPagination .rear {
+    @media (width <= variables.$mobileBreakPoint) {
+      border-top: 1px solid var(--line);
     }
   }
 }

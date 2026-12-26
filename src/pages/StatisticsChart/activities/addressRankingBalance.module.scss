@@ -6,7 +6,7 @@
   cursor: default;
 
   table {
-    background: #fff;
+    background: var(--surface);
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
     margin-bottom: 30px;
     width: 100%;
@@ -60,7 +60,7 @@
 }
 
 .roundSign {
-  color: #999;
+  color: var(--ink-muted);
   padding-right: 4px;
 
   @media (width <= 480px) {

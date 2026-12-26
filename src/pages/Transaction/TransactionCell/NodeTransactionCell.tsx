@@ -277,7 +277,7 @@ export default ({
         </div>
 
         <div className="transactionDetailCellInfo">
-          <TransactionCellInfo cell={cell}>Cell Info</TransactionCellInfo>
+          <TransactionCellInfo cell={cell}>{t('cell.cell_info')}</TransactionCellInfo>
         </div>
       </TransactionCellContentPanel>
     </TransactionCellPanel>

@@ -2,8 +2,6 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomeChart from './HomeChart'
 
-jest.mock('../../hooks', () => ({ useIsExtraLarge: () => false }))
-jest.mock('react-resize-detector', () => ({ useResizeDetector: () => ({ width: 339 }) }))
 jest.mock('../../components/Link', () => ({ Link: jest.requireActual('react-router-dom').Link }))
 
 function renderChart(values: number[]) {
@@ -29,12 +27,11 @@ it('keeps the detail link and draws a flat series without invalid coordinates', 
   expect(path).toMatch(/^M[\d.]+ ([\d.]+)L[\d.]+ \1L[\d.]+ \1$/)
 })
 
-it('keeps distinct ticks for nearly equal hash rates', () => {
+it('retains a precise range for nearly equal hash rates', () => {
   renderChart([1e17, 1e17 + 960])
   const chart = screen.getByRole('img')
   expect(chart.querySelector('path')!.getAttribute('d')).not.toMatch(/NaN|Infinity/)
-  const ticks = Array.from(chart.querySelectorAll('g text'), el => el.textContent)
-  expect(new Set(ticks).size).toBeGreaterThan(1)
+  expect(chart.querySelector('title')!.textContent).toContain('100000000000000000 – 100000000000000960')
 })
 
 it('leaves gaps for missing samples and marks isolated points', () => {

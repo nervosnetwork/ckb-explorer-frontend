@@ -2,24 +2,41 @@
 
 .cellListTitle {
   display: flex;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 600;
   align-items: center;
 }
 
+.direction {
+  color: var(--brand-ink);
+}
+
+.count {
+  padding: 3px 7px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: var(--surface-muted);
+  border-radius: 8px;
+}
+
 .newAddrToggle {
+  min-height: 40px;
   display: flex;
   align-items: center;
   padding: 0 6px;
-  opacity: 0.5;
+  color: var(--ink-muted);
   cursor: pointer;
 
   svg {
+    fill: currentcolor;
     pointer-events: none;
     width: 24px;
     height: 22.5px;
   }
 
   &:hover {
-    opacity: 1;
+    color: var(--brand-ink);
   }
 }
 
@@ -35,9 +52,9 @@
   flex-direction: column;
 
   @media (max-width: variables.$mobileBreakPoint) {
-    color: #000;
+    color: var(--ink-soft);
     font-weight: 600;
-    font-size: 20px;
+    font-size: 14px;
     margin-left: 10px;
   }
 
@@ -45,9 +62,9 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 600;
-    color: #000;
+    color: var(--ink-soft);
 
     @media (min-width: variables.$mobileBreakPoint) {
       > div:nth-child(1) {
@@ -75,10 +92,9 @@
 
   &::after {
     content: '';
-    background: #e2e2e2;
+    background: var(--line);
     height: 1px;
     margin-top: 12px;
-    transform: scaleY(0.5);
 
     @media (max-width: variables.$mobileBreakPoint) {
       display: none;
@@ -88,10 +104,11 @@
 
 .transactionCellListPanel {
   width: 100%;
-  border-radius: 6px 6px 0 0;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
-  background-color: #fff;
-  padding: 12px 20px 12px 40px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--panel-shadow);
+  background-color: var(--surface);
+  padding: 12px clamp(14px, 2vw, 28px);
 
   @media (max-width: variables.$mobileBreakPoint) {
     padding: 12px 10px 3px;

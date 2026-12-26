@@ -1,6 +1,13 @@
 {
   "translation": {
+    "appearance": {
+      "title": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "common": {
+      "close": "Close",
       "copied": "Copied",
       "copy": "Copy",
       "detail": "Detail",
@@ -431,6 +438,9 @@
       }
     },
     "home": {
+      "search_hint": "Search by address, transaction hash, block, or token",
+      "search_short": "Address, tx hash, block…",
+      "tx_count": "TXs",
       "height": "Height",
       "transactions": "Transactions",
       "block_reward": "Reward (CKB)",
