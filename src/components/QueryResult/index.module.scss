@@ -1,0 +1,19 @@
+.queryError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+
+  button {
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: 4px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+}

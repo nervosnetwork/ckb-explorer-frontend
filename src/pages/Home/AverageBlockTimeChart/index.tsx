@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import { localeNumberString } from '../../../utils/number'
+import { QueryError } from '../../../components/QueryResult'
 import SmallLoading from '../../../components/Loading/SmallLoading'
 import styles from './index.module.scss'
 import ChartNoDataImage from '../../../assets/chart_no_data_white.png'
@@ -127,6 +128,14 @@ export default memo(() => {
     const last14Days = -336
     return fullStatisticAverageBlockTimes.slice(last14Days)
   }, [fullStatisticAverageBlockTimes])
+
+  if (query.isError && !query.data?.length) {
+    return (
+      <div className={styles.chartLoadingPanel}>
+        <QueryError onRetry={() => query.refetch()} />
+      </div>
+    )
+  }
 
   if (query.isLoading || statisticAverageBlockTimes.length === 0) {
     return (
