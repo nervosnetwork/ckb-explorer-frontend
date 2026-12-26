@@ -10,6 +10,7 @@ $ring: #3b82f6;
 $shadowSm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
 
 .tabs {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -60,7 +61,10 @@ $shadowSm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
 .tabsList {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  max-width: 100%;
   min-width: 100%;
   width: fit-content;
   height: 2.25rem;
@@ -69,6 +73,10 @@ $shadowSm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
   background-color: $muted;
   color: $textMutedForeground;
   border-radius: 0.5rem;
+
+  @media (width <= variables.$mobileBreakPoint) {
+    height: 50px;
+  }
 }
 
 .tabsTrigger {
@@ -126,6 +134,7 @@ $shadowSm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);
 }
 
 .tabsContent {
+  min-width: 0;
   flex: 1;
   outline: none;
 }

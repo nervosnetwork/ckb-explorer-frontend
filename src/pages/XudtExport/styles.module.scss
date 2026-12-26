@@ -70,7 +70,7 @@
   margin-top: 24px;
   margin-bottom: 80px;
   width: 70%;
-  min-width: 342px;
+  min-width: 0;
   border-radius: 4px;
   background: white;
 
@@ -138,8 +138,7 @@
 
       @media (width <= variables.$mobileBreakPoint) {
         width: 100%;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-inline: 0;
       }
 
       > div:first-child {

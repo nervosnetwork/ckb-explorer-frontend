@@ -9,12 +9,6 @@ import config from './config'
 
 const { BACKUP_NODES: backupNodes } = config
 
-const appStyle = {
-  width: '100vw',
-  height: '100vh',
-  maxWidth: '100%',
-}
-
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -30,7 +24,7 @@ const queryClient = new QueryClient({
 const App = () => {
   return (
     <>
-      <div style={appStyle} data-net={isMainnet() ? 'mainnet' : 'testnet'}>
+      <div data-net={isMainnet() ? 'mainnet' : 'testnet'}>
         <QueryClientProvider client={queryClient}>
           <CKBNodeProvider defaultEndpoint={backupNodes[0]}>
             <DASQueryContextProvider>

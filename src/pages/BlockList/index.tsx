@@ -211,7 +211,6 @@ export default () => {
   return (
     <Content>
       <div className={`${styles.blockListPanel} container`}>
-        <div className="blockGreenBackground" />
         {isMobile ? (
           <div className={styles.contentTable}>
             <TableTitleRow>

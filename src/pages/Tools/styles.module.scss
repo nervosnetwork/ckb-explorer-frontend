@@ -20,6 +20,27 @@
 .toolsMain {
   display: block;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (width <= variables.$mobileBreakPoint) {
+    input,
+    textarea,
+    select {
+      min-width: 0;
+      max-width: 100%;
+      font-size: 16px;
+    }
+
+    [role='radiogroup'] {
+      flex-wrap: wrap;
+    }
+  }
 
   @media (width > variables.$mobileBreakPoint) {
     flex: 0 0 75%;
@@ -62,8 +83,9 @@
   .link {
     display: block;
     padding: 12px 0;
+    min-height: 44px;
     border-top: 1px solid #e5e5e5;
-    line-height: 1;
+    line-height: 1.4;
 
     &:first-child {
       border-top: 0;

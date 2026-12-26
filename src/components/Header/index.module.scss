@@ -1,7 +1,7 @@
 .stickyContainer {
   --nav-accent: #44e1b1;
-  --nav-gutter: clamp(18px, 4vw, 64px);
 
+  padding-top: env(safe-area-inset-top);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -28,7 +28,7 @@
 }
 
 .headerPanel {
-  width: calc(100% - 2 * var(--nav-gutter));
+  width: calc(100% - 2 * var(--page-gutter));
   max-width: 1320px;
   min-height: var(--navbar-height);
   margin-inline: auto;

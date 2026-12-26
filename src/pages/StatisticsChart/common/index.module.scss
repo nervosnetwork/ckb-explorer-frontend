@@ -15,6 +15,9 @@
 
   @media (max-width: variables.$mobileBreakPoint) {
     margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
   }
 
   :global(.chartDetailTitlePanel) {
@@ -22,6 +25,12 @@
     justify-content: center;
     align-items: center;
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    @media (width <= variables.$mobileBreakPoint) {
+      flex-basis: 100%;
+    }
 
     > span {
       color: #000;
@@ -53,7 +62,14 @@
     margin-right: 3.6%;
 
     @media (max-width: variables.$mobileBreakPoint) {
-      display: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-height: 40px;
+      padding-inline: 12px;
+      margin-right: 0;
+      font-size: 14px;
     }
   }
 }

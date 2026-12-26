@@ -1,5 +1,5 @@
 @use '../../styles/variables.module';
-@value cardCell from "./CardCell.module.scss";
+@value cardCell, right as cellValue from "./CardCell.module.scss";
 
 .cardCellsLayout {
   display: flex;
@@ -89,6 +89,21 @@
 
     .list {
       gap: 0;
+
+      .cardCell {
+        display: grid;
+        grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 0;
+
+        .cellValue {
+          justify-content: flex-end;
+          text-align: right;
+          font-variant-numeric: tabular-nums;
+        }
+      }
     }
 
     .cardCell {

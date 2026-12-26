@@ -11,7 +11,12 @@
   @media (max-width: variables.$mobileBreakPoint) {
     flex-flow: row wrap;
     min-height: auto;
-    padding: 5px 20px;
+    gap: 4px 16px;
+    padding: 4px 16px;
+
+    &:empty {
+      display: none;
+    }
   }
 }
 
@@ -38,8 +43,12 @@
   }
 
   @media (max-width: variables.$mobileBreakPoint) {
-    margin: 10px 40px 10px 0;
-    min-height: auto;
+    min-height: 44px;
+
+    > div,
+    > button {
+      font-size: 14px;
+    }
   }
 }
 
