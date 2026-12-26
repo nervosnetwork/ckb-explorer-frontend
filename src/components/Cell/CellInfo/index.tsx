@@ -440,7 +440,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                     'w-2 h-2 rounded-full',
                   )}
                 />
-                <span className="text-[#666]">{t(`cell.${status}_cell`)}</span>
+                <span className="text-ink-soft">{t(`cell.${status}_cell`)}</span>
               </div>
               {suffix}
             </div>
@@ -450,7 +450,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                   useTextWidthForPlaceholderWidth
                 >{`Outpoint: ${cell.generatedTxHash}:${cell.cellIndex}`}</EllipsisMiddle>
                 <button data-role="copy-outpoint" type="button" onClick={onCopy}>
-                  <CopyIcon size={16} className="text-[#999] hover:text-primary transition-colors cursor-pointer" />
+                  <CopyIcon size={16} className="text-ink-muted hover:text-primary transition-colors cursor-pointer" />
                 </button>
 
                 <a
@@ -459,7 +459,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                   target="_blank"
                   rel="opener noreferrer"
                 >
-                  <ExternalLinkIcon size={16} className="text-[#999] hover:text-primary transition-colors" />
+                  <ExternalLinkIcon size={16} className="text-ink-muted hover:text-primary transition-colors" />
                 </a>
               </div>
               {cell.status !== 'dead' && cell.rgbInfo?.status && (
@@ -475,7 +475,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                 {`Outpoint: ${cell.generatedTxHash}:${cell.cellIndex}`}
               </EllipsisMiddle>
               <button data-role="copy-outpoint" type="button" onClick={onCopy}>
-                <CopyIcon size={16} className="text-[#999] hover:text-primary transition-colors cursor-pointer" />
+                <CopyIcon size={16} className="text-ink-muted hover:text-primary transition-colors cursor-pointer" />
               </button>
               <a
                 href={`/transaction/${cell.generatedTxHash}#${cell.cellIndex}`}
@@ -483,7 +483,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                 target="_blank"
                 rel="opener noreferrer"
               >
-                <ExternalLinkIcon size={16} className="text-[#999] hover:text-primary transition-colors" />
+                <ExternalLinkIcon size={16} className="text-ink-muted hover:text-primary transition-colors" />
               </a>
             </div>
             {cell.status !== 'dead' && cell.rgbInfo?.status && (
@@ -499,7 +499,7 @@ export default ({ cell: entryCell, suffix }: CellInfoProps) => {
                   'w-2 h-2 rounded-full',
                 )}
               />
-              <span className="text-[#666]">{t(`cell.${status}_cell`)}</span>
+              <span className="text-ink-soft">{t(`cell.${status}_cell`)}</span>
             </div>
 
             {suffix}

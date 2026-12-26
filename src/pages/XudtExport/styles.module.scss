@@ -33,11 +33,11 @@
   }
 
   > span:first-child {
-    color: #333;
+    color: var(--ink);
   }
 
   > span:last-child {
-    color: #999;
+    color: var(--ink-muted);
   }
 }
 
@@ -52,7 +52,7 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    color: #333;
+    color: var(--ink);
   }
 
   @media (width <= variables.$mobileBreakPoint) {
@@ -72,7 +72,7 @@
   width: 70%;
   min-width: 0;
   border-radius: 4px;
-  background: white;
+  background: var(--surface);
 
   @media (width <= variables.$mobileBreakPoint) {
     margin-top: 16px;
@@ -95,7 +95,7 @@
       text-align: center;
       font-weight: bold;
       font-size: 1.5rem;
-      color: #333;
+      color: var(--ink);
 
       @media (width <= variables.$mobileBreakPoint) {
         padding: 16px 0;
@@ -119,11 +119,11 @@
     align-items: center;
     gap: 16px;
     margin-top: 16px;
-    color: #666;
+    color: var(--ink-soft);
 
     @media (width <= variables.$mobileBreakPoint) {
       flex-direction: column;
-      border-top: 1px solid #e5e5e5;
+      border-top: 1px solid var(--line);
       margin-top: 24px;
       padding: 24px 12px 0;
     }
@@ -162,11 +162,11 @@
   .note {
     display: flex;
     justify-content: center;
-    color: #999;
+    color: var(--ink-muted);
     line-height: 24px;
 
     > div {
-      background: white;
+      background: var(--surface);
       text-align: center;
       padding-top: 56px;
       padding-bottom: 40px;
@@ -228,8 +228,8 @@
 
       &.errorHint {
         border: 1px solid #ffa6a6;
-        background: #fff2f2;
-        color: #fa504f;
+        background: var(--danger-soft);
+        color: var(--accent-color);
       }
     }
   }
@@ -242,7 +242,7 @@
       width: 152px;
       height: 48px;
       background: var(--primary-color);
-      color: white;
+      color: var(--on-primary);
       border: none;
       border-radius: 4px;
       padding: 14px 40px;
@@ -294,7 +294,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      border: 1px solid #e5e5e5;
+      border: 1px solid var(--line);
       border-radius: 4px;
       padding: 8px;
     }
@@ -307,7 +307,7 @@
       background: transparent;
       font-size: 16px;
       line-height: 19px;
-      color: #333;
+      color: var(--ink);
       padding: 0;
       margin: 0;
     }

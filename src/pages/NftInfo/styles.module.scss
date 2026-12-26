@@ -22,7 +22,7 @@
   gap: 32px;
   padding: 24px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 
   & > div {
     overflow: hidden;
@@ -51,7 +51,7 @@
       & > div:first-child {
         font-size: 14px;
         font-weight: 400;
-        color: #999;
+        color: var(--ink-muted);
       }
 
       & > div:last-child {
@@ -72,7 +72,7 @@
     flex-direction: column;
     gap: 16px;
     padding: 16px;
-    border: 1px solid #f5f5f5;
+    border: 1px solid var(--line);
 
     .cover {
       width: 100%;
@@ -82,7 +82,7 @@
     .name {
       width: 100%;
       padding-bottom: 16px;
-      border-bottom: 1px solid #f5f5f5;
+      border-bottom: 1px solid var(--line);
     }
 
     .items {
@@ -103,8 +103,8 @@
   width: 104px;
   height: 40px;
   margin-top: 24px;
-  background: #fff;
-  color: #333;
+  background: var(--surface);
+  color: var(--ink);
   border-top-left-radius: 6px;
   border-top-right-radius: 6px;
   margin-right: 6px;
@@ -125,7 +125,7 @@
   flex-shrink: 0;
   border-radius: 8px;
   object-fit: scale-down;
-  background: #fafafa;
+  background: var(--surface-muted);
 
   @media (width <= variables.$largeBreakPoint) {
     width: 360px;

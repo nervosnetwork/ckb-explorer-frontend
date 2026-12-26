@@ -2,11 +2,11 @@
 
 .chartDetailPanel {
   margin-bottom: 30px;
-  background: white;
+  background: var(--surface);
 }
 
 .chartDetailTitle {
-  background: white;
+  background: var(--surface);
   margin-top: 30px;
   padding: 10px 0;
   display: flex;
@@ -33,7 +33,7 @@
     }
 
     > span {
-      color: #000;
+      color: var(--ink);
       text-align: center;
       font-size: 24px;
       margin-left: 100px;
@@ -55,10 +55,10 @@
     width: 100px;
     padding: 5px 0;
     border-radius: 2px;
-    border: solid 1px #666;
+    border: solid 1px var(--ink-soft);
     font-size: 12px;
     text-align: center;
-    color: #666;
+    color: var(--ink-soft);
     margin-right: 3.6%;
 
     @media (max-width: variables.$mobileBreakPoint) {
@@ -96,7 +96,7 @@
   border-radius: 6px;
   box-shadow: 0 2px 4px 0 rgb(0 0 0 / 12%);
   border: solid 0.5px var(--primary-color);
-  background-color: #fff;
+  background-color: var(--surface);
 
   &.isThumbnail {
     width: 92px;
@@ -124,7 +124,7 @@
 .chartNotePanel {
   font-size: 12px;
   width: 100%;
-  color: rgb(0 0 0 / 60%);
+  color: var(--ink-soft);
   padding: 6px 3%;
   text-align: left;
 }

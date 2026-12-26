@@ -1,10 +1,10 @@
 @use '../../styles/variables.module';
 
-$background: #fff;
-$muted: #f3f4f6;
-$textForeground: #1f2937;
-$textMutedForeground: #6b7280;
-$input: #e2e8f0;
+$background: var(--surface);
+$muted: var(--surface-muted);
+$textForeground: var(--ink);
+$textMutedForeground: var(--ink-muted);
+$input: var(--line);
 $inputDark: rgb(255 255 255 / 10%);
 $ring: #3b82f6;
 $shadowSm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%);

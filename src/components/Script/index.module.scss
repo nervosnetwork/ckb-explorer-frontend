@@ -3,7 +3,7 @@
 .scriptPanel {
   width: 100%;
   margin-top: 8px;
-  background-color: #f7f7f7;
+  background-color: var(--surface-muted);
   padding: 12px 24px;
   overflow: auto;
 
@@ -43,7 +43,7 @@
 
     > span {
       font-weight: 500;
-      color: rgb(0 0 0 / 60%);
+      color: var(--ink-soft);
 
       &:first-child {
         margin-left: 10px;
@@ -63,7 +63,7 @@
     transform: translateY(2px);
     word-wrap: break-word;
     word-break: break-all;
-    color: #000;
+    color: var(--ink);
 
     @media (max-width: variables.$mobileBreakPoint) {
       margin-left: 5px;

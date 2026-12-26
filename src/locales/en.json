@@ -1,6 +1,13 @@
 {
   "translation": {
+    "appearance": {
+      "title": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "common": {
+      "close": "Close",
       "copied": "Copied",
       "copy": "Copy",
       "detail": "Detail",

@@ -1,7 +1,7 @@
 @use '../../../styles/variables.module';
 
 .list {
-  background: #fff;
+  background: var(--surface);
   border-top-right-radius: 6px;
   padding: 0 15px;
 
@@ -32,7 +32,7 @@
       height: 4px;
       content: '';
       display: block;
-      background-color: #ededed;
+      background-color: var(--line);
     }
   }
 
@@ -44,7 +44,7 @@
     }
 
     tr:not(:last-child) {
-      border-bottom: 1px solid #d8d8d8;
+      border-bottom: 1px solid var(--line);
     }
   }
 
@@ -79,7 +79,7 @@
   }
 
   .defaultIcon {
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
     justify-content: center;
     align-items: center;
     text-transform: capitalize;
@@ -108,7 +108,7 @@
     padding: 16px;
 
     &:not(:last-child) {
-      border-bottom: 1px solid #d8d8d8;
+      border-bottom: 1px solid var(--line);
     }
   }
 

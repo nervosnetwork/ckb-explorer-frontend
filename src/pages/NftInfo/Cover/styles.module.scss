@@ -6,7 +6,7 @@
   flex-shrink: 0;
   border-radius: 8px;
   object-fit: scale-down;
-  background: #fafafa;
+  background: var(--surface-muted);
 
   @media (width <= variables.$largeBreakPoint) {
     width: 360px;

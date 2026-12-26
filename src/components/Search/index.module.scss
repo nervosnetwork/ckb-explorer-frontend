@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
+  background: var(--surface);
   border: 0 solid white;
   border-radius: 4px;
 
@@ -80,8 +80,8 @@
   height: 24px;
   margin-left: 16px;
   padding: 0 8px;
-  color: #666;
-  background: #f0f0f0;
+  color: var(--ink-soft);
+  background: var(--surface-muted);
   border-radius: 2px;
 }
 

@@ -1,8 +1,8 @@
-$background: #fff;
-$textForeground: #1f2937;
-$textMutedForeground: #6b7280;
-$borderColor: #e2e8f0;
-$muted: #f3f4f6;
+$background: var(--surface);
+$textForeground: var(--ink);
+$textMutedForeground: var(--ink-muted);
+$borderColor: var(--line);
+$muted: var(--surface-muted);
 
 .overlay {
   position: fixed;

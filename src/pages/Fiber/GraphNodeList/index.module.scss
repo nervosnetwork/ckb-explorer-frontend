@@ -41,7 +41,7 @@
           left: 40px;
           right: 16px;
           height: 1px;
-          background-color: #f5f5f5;
+          background-color: var(--surface-muted);
 
           @media screen and (width < variables.$extraLargeBreakPoint) {
             left: 16px;
@@ -51,7 +51,7 @@
     }
 
     tr[data-role='pagination']:hover {
-      background: #fff;
+      background: var(--surface);
     }
   }
 
@@ -79,7 +79,7 @@
 
   .cellLabel {
     display: none;
-    color: #666;
+    color: var(--ink-soft);
     font-size: 1rem;
   }
 
@@ -147,7 +147,7 @@
     font-size: 1.25rem;
     margin: 0;
     padding: 12px 0;
-    background: #fff;
+    background: var(--surface);
     width: 100%;
   }
 
@@ -226,7 +226,7 @@
 
       tbody {
         tr:hover {
-          background: #fff;
+          background: var(--surface);
         }
 
         tr:not([data-role='pagination']) {
@@ -243,7 +243,7 @@
             }
 
             &:not(:last-child) {
-              border-bottom: 1px solid #e5e5e5;
+              border-bottom: 1px solid var(--line);
             }
           }
         }
@@ -254,7 +254,7 @@
             display: block;
             width: 100%;
             height: 4px;
-            background: #e5e5e5;
+            background: var(--line);
             left: 0;
           }
         }
@@ -272,7 +272,7 @@
 .geo {
   width: 100%;
   padding: 24px 40px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 6px;
   box-shadow: rgb(0 0 0 / 12%) 0 2px 6px 0;
 
@@ -287,7 +287,7 @@
 }
 
 .nameFallback {
-  color: #999;
+  color: var(--ink-muted);
   text-underline-offset: 2px;
   text-decoration: underline;
   font-weight: 400;
@@ -307,7 +307,7 @@
   color: var(--primary-color);
   font-size: 0.75rem;
   font-weight: 600;
-  background: #f0f0f0;
+  background: var(--surface-muted);
   line-height: 1;
   border-radius: 50%;
 
@@ -330,8 +330,8 @@
     left: 0;
     min-width: 200px;
     border-radius: 4px;
-    background-color: #fff;
-    box-shadow: 0 2px 10px 0 #eee;
+    background-color: var(--surface);
+    box-shadow: 0 2px 10px 0 var(--shadow-edge);
     font-size: 1rem;
     font-weight: 400;
     overflow: hidden;
@@ -340,7 +340,7 @@
       padding: 4px 8px;
 
       &:hover {
-        background: #f0f0f0;
+        background: var(--surface-muted);
       }
 
       &:first-child {
@@ -369,6 +369,6 @@
   }
 
   time[data-is-offline='true'] {
-    color: #999;
+    color: var(--ink-muted);
   }
 }

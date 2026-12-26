@@ -72,7 +72,7 @@
     }
 
     &[data-cell-status='dead'] {
-      color: #999;
+      color: var(--ink-muted);
     }
   }
 
@@ -85,14 +85,14 @@
     align-items: center;
     gap: 4px;
     border-radius: 16px;
-    border: 1px solid var(--primary-color, #e5e5e5);
-    background: #fafafa;
+    border: 1px solid var(--primary-color, var(--line));
+    background: var(--surface-muted);
   }
 
   h2 {
     white-space: nowrap;
     margin: 0;
-    color: #333;
+    color: var(--ink);
     font-size: 16px;
     font-style: normal;
     font-weight: 1000;
@@ -103,7 +103,7 @@
 
 .transactionDetailPanel {
   width: 100%;
-  background-color: #fafafa;
+  background-color: var(--surface-muted);
   padding: 8px 16px;
 
   &:last-child {
@@ -124,7 +124,7 @@
     white-space: pre-wrap;
     word-break: break-all;
     font-size: 16px;
-    color: #888;
+    color: var(--ink-muted);
     font-weight: bold;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px;
@@ -140,8 +140,8 @@
 
     .transactionCellInfoValuePanel {
       border-radius: 4px;
-      border: 1px solid #e5e5e5;
-      background: var(--Color, #fff);
+      border: 1px solid var(--line);
+      background: var(--Color, var(--surface));
       padding: 16px;
 
       &[data-state='lock'],
@@ -182,7 +182,7 @@
 
           .title {
             white-space: nowrap;
-            color: var(--666666, #666);
+            color: var(--666666, var(--ink-soft));
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -191,7 +191,7 @@
 
           .value {
             overflow: hidden;
-            color: #333;
+            color: var(--ink);
             font-size: 14px;
             font-style: normal;
             font-weight: 500;
@@ -200,7 +200,7 @@
             gap: 4px;
 
             a {
-              color: #999;
+              color: var(--ink-muted);
             }
           }
         }
@@ -260,7 +260,7 @@
 
       &[data-role='script-info'] {
         background: var(--primary-color);
-        color: #fff;
+        color: var(--on-primary);
 
         &:hover {
           color: #fff;

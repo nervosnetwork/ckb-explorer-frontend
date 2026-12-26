@@ -14,25 +14,25 @@
 
   &[data-type='supply-limited'] {
     border-color: #fcdeb0;
-    background: #fdf5d7;
+    background: var(--warning-soft);
     color: #caac0f;
   }
 
   &[data-type='out-of-length-range'] {
     border-color: #b0cbfc;
-    background: #d7e5fd;
+    background: var(--info-soft);
     color: #346dff;
   }
 
   &[data-type='invalid'] {
-    border-color: #ccc;
-    background: #f0f0f0;
-    color: #666;
+    border-color: var(--line);
+    background: var(--surface-muted);
+    color: var(--ink-soft);
   }
 
   &[data-type='duplicate'] {
     border-color: #ffdba6;
-    background: #fffcf2;
+    background: var(--warning-soft);
     color: #ffa800;
   }
 
@@ -50,19 +50,19 @@
 
   &[data-type='verified-on-platform'] {
     border-color: #99e6ca;
-    background: #d7fdf2;
+    background: var(--secondary-color);
     color: #00bb8e;
   }
 
   &[data-type='unnamed'] {
-    border: 1px solid #e5e5e5;
-    background: #fafafa;
-    color: #999;
+    border: 1px solid var(--line);
+    background: var(--surface-muted);
+    color: var(--ink-muted);
   }
 
   &[data-type='supply-unlimited'] {
     border-color: #b0e1fc;
-    background: #d2f7ff;
+    background: var(--info-soft);
     color: #00a7cc;
   }
 
@@ -74,13 +74,13 @@
   }
 
   &[data-type='suspicious'] {
-    background: #ffe8e8;
+    background: var(--danger-soft);
     border-color: #ff9c9c;
-    color: #fa504f;
+    color: var(--accent-color);
   }
 
   &[data-type='utility'] {
-    background: #d9f4ff;
+    background: var(--info-soft);
     border-color: #61c7fa;
     color: #2b98e0;
   }

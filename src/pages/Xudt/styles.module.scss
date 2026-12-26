@@ -20,9 +20,9 @@
   height: 60px;
   padding: 0 40px;
   margin-bottom: 4px;
-  background: white;
+  background: var(--surface);
   border-radius: 6px 6px 0 0;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
   overflow: hidden;
 
   @media (max-width: variables.$mobileBreakPoint) {
@@ -96,7 +96,7 @@
   @media (width <= variables.$mobileBreakPoint) {
     gap: 4px;
     padding-top: 16px;
-    color: #333;
+    color: var(--ink);
     font-size: 20px;
     font-weight: 600;
 
@@ -116,7 +116,7 @@
 }
 
 .noneName {
-  color: #999;
+  color: var(--ink-muted);
 }
 
 .openInNew {
@@ -127,7 +127,7 @@
     pointer-events: none;
 
     path {
-      fill: #999;
+      fill: var(--ink-muted);
     }
   }
 
@@ -178,7 +178,7 @@
   height: 2.5rem;
   margin-left: 8px;
   border-radius: 4px;
-  color: #333;
+  color: var(--ink);
   border: none;
   cursor: pointer;
 
@@ -198,7 +198,7 @@
 }
 
 .loading {
-  background: #fff;
+  background: var(--surface);
   width: 100%;
   margin-bottom: 20px;
   border-radius: 4px;
@@ -213,7 +213,7 @@
 .scriptHash {
   margin-top: 12px;
   padding: 12px 24px;
-  background: #f7f7f7;
+  background: var(--surface-muted);
   word-break: break-all;
 }
 
@@ -222,7 +222,7 @@
   height: 94px;
   border-radius: 0 0 6px 6px;
   box-shadow: 0 2px 6px 0 rgb(0 0 0 / 12%);
-  background-color: #fff;
+  background-color: var(--surface);
   margin-top: 4px;
   display: flex;
   justify-content: center;
@@ -232,7 +232,7 @@
     white-space: pre-wrap;
     font-size: 14px;
     letter-spacing: 0.2px;
-    color: #666;
+    color: var(--ink-soft);
     text-align: center;
   }
 }
@@ -276,7 +276,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #333;
+  color: var(--ink);
   border: 1px solid #8a8a8a;
   border-radius: 4px;
 

@@ -31,7 +31,7 @@
   }
 
   .pagination {
-    background: #fff;
+    background: var(--surface);
     padding: 8px clamp(8px, 3vw, 40px);
     margin-top: 4px;
   }

@@ -1,12 +1,12 @@
 $primary: #3b82f6;
 $primaryForeground: #fff;
-$secondary: #e5e7eb;
-$secondaryForeground: #1f2937;
+$secondary: var(--surface-muted);
+$secondaryForeground: var(--ink);
 $destructive: #ef4444;
-$accent: #f3f4f6;
-$accentForeground: #111827;
-$background: #fff;
-$input: #e2e8f0;
+$accent: var(--surface-muted);
+$accentForeground: var(--ink);
+$background: var(--surface);
+$input: var(--line);
 $inputDark: rgb(255 255 255 / 10%);
 $inputDarkHover: rgb(255 255 255 / 20%);
 $ring: #3b82f6;
@@ -113,7 +113,7 @@ $shadowXs: 0 1px 2px 0 rgb(0 0 0 / 5%);
 
   html[data-theme='dark'] & {
     &:hover {
-      background-color: rgba($accent, 0.5);
+      background-color: $inputDarkHover;
     }
   }
 }

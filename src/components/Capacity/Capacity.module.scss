@@ -21,7 +21,7 @@
   }
 
   &[data-type='diff'] {
-    color: #999;
+    color: var(--ink-muted);
 
     &[data-diff-status='positive'] {
       color: var(--primary-color);

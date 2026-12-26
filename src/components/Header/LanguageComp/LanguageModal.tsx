@@ -1,9 +1,9 @@
 import { useRef } from 'react'
+import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useCurrentLanguage, SupportedLngs, useChangeLanguage } from '../../../utils/i18n'
 import CommonModal from '../../CommonModal'
 import CommonSelect from '../../CommonSelect'
-import CloseIcon from '../../../assets/modal_close.png'
 import styles from './style.module.scss'
 
 export const LanguageModal = ({ onClose }: { onClose: () => void }) => {
@@ -23,8 +23,8 @@ export const LanguageModal = ({ onClose }: { onClose: () => void }) => {
         <div className={styles.contentWrapper}>
           <div className={styles.modalTitle}>
             <p>{t('navbar.language')}</p>
-            <button type="button" onClick={onClose} className={styles.closeBtn}>
-              <img src={CloseIcon} alt="close icon" />
+            <button type="button" onClick={onClose} className={styles.closeBtn} aria-label={t('common.close')}>
+              <X size={18} />
             </button>
           </div>
 

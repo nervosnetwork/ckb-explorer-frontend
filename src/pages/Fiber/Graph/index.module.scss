@@ -9,12 +9,12 @@
   --border-radius-sm: 6px;
   --border-radius-md: 8px;
   --shadow-default: rgb(0 0 0 / 12%) 0 2px 6px 0;
-  --color-text-primary: #333;
-  --color-text-secondary: #666;
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-soft);
   --color-text-light: #f3f3f3;
   --color-success: #00cc9b;
   --color-error: #fa2554;
-  --color-border: #f5f5f5;
+  --color-border: var(--line);
   --color-bg-dark: #121213;
   --gradient-rainbow: linear-gradient(90deg, #ff6d1b, #fe5, #5bff89, #4d8aff, #6b5fff, #ff64f9, #ff6565);
 }
@@ -45,7 +45,7 @@
 }
 
 %card-base {
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--border-radius-sm);
   box-shadow: var(--shadow-default);
   padding: var(--spacing-md) var(--spacing-lg);

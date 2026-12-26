@@ -26,8 +26,8 @@ const ResultItem = forwardRef(
         }}
         className={cn('px-3 py-2 flex justify-between items-center cursor-pointer border-l-4', {
           'border-transparent': !active,
-          'border-gray-300': active,
-          'bg-gray-100': active,
+          'border-line': active,
+          'bg-muted': active,
           '[&_*]:bg-inherit!': true,
         })}
       >

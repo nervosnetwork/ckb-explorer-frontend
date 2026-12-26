@@ -1,7 +1,7 @@
 @use '../../styles/variables.module';
 
 .holderAllocationContainer {
-  background-color: #fff;
+  background-color: var(--surface);
   margin: 15% auto;
   padding: 20px 24px 20px 40px;
   width: 497px;
@@ -23,7 +23,7 @@
   }
 
   .holderAllocationContent {
-    background-color: #fff;
+    background-color: var(--surface);
     border-radius: 4px;
     display: flex;
     flex-direction: column;
@@ -41,7 +41,7 @@
     }
 
     h2 {
-      color: #333;
+      color: var(--ink);
       font-size: 16px;
       font-style: normal;
       font-weight: 700;
@@ -50,7 +50,7 @@
 
     p {
       margin: 0;
-      color: #333;
+      color: var(--ink);
       font-size: 14px;
       font-style: normal;
       font-weight: 400;
@@ -60,16 +60,16 @@
 
     .table {
       border-radius: 4px;
-      border: 1px solid #e5e5e5;
+      border: 1px solid var(--line);
       padding: 1px;
 
       table {
         thead {
-          background: #fafafa;
+          background: var(--surface-muted);
 
           tr {
             div {
-              color: #666;
+              color: var(--ink-soft);
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -82,7 +82,7 @@
         tbody {
           tr {
             div {
-              color: #333;
+              color: var(--ink);
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -110,7 +110,7 @@
         }
 
         width: 312px;
-        background: #fff;
+        background: var(--surface);
       }
     }
   }

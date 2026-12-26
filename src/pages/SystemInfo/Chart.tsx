@@ -8,7 +8,7 @@ const Chart = () => {
   const [selectedChart, setselectedChart] = useState<'CPU' | 'Memory'>('CPU')
 
   return (
-    <div className="flex flex-col gap-4 bg-white rounded-sm shadow-sm p-6 w-full overflow-hidden">
+    <div className="flex flex-col gap-4 bg-surface rounded-sm shadow-sm p-6 w-full overflow-hidden">
       <div className="flex flex-col md:flex-row items-center justify-center relative gap-2">
         <span className="text-xl">{t('system_info.chartTitle')}</span>
         <Select value={selectedChart} onValueChange={value => setselectedChart(value as 'CPU' | 'Memory')}>

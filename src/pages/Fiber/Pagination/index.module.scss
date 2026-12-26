@@ -2,7 +2,7 @@
 
 .container {
   display: flex;
-  background: #fff;
+  background: var(--surface);
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
@@ -27,7 +27,7 @@
       min-width: 50px;
       min-height: 40px;
       align-items: center;
-      background: #f5f5f5;
+      background: var(--surface-muted);
       border-radius: 6px;
     }
 
@@ -36,9 +36,9 @@
       min-height: 40px;
       font-size: 16px;
       padding: 0 10px;
-      color: #969696;
+      color: var(--ink-muted);
       border-radius: 6px;
-      background: #f5f5f5;
+      background: var(--surface-muted);
       border: none;
     }
   }
@@ -58,7 +58,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #969696;
+    color: var(--ink-muted);
 
     &:hover {
       color: var(--primary-color-hover);
@@ -74,7 +74,7 @@
       min-width: 50px;
       min-height: 40px;
       align-items: center;
-      background: #f5f5f5;
+      background: var(--surface-muted);
       border-radius: 6px;
     }
 
@@ -82,7 +82,7 @@
     &[data-role='next-page'] {
       width: 40px;
       height: 40px;
-      background: #f5f5f5;
+      background: var(--surface-muted);
       border-radius: 6px;
     }
   }

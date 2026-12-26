@@ -9,7 +9,7 @@
   width: 100%;
   min-width: 0;
   padding: 8px;
-  background: var(--surface, #fff);
+  background: var(--surface, var(--surface));
   color: var(--ink, #182323);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -21,8 +21,8 @@
   select {
     height: 40px;
     border-radius: 8px;
-    border: 1px solid var(--line, #e1e6e6);
-    background: var(--surface, #fff);
+    border: 1px solid var(--line, var(--line));
+    background: var(--surface, var(--surface));
     color: inherit;
     font: inherit;
     padding: 0 8px;

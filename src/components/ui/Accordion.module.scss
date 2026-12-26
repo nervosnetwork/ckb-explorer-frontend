@@ -1,5 +1,5 @@
 .item {
-  border: 1px solid #333;
+  border: 1px solid var(--ink-soft);
   border-bottom-width: 0;
 
   &:last-child {
@@ -48,7 +48,7 @@
   overflow: hidden;
   font-size: 14px;
   transition: all;
-  color: #ccc;
+  color: var(--ink-muted);
   font-weight: 400;
 
   &[data-state='closed'] {

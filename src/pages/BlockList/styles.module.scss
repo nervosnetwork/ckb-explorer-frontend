@@ -28,7 +28,7 @@
   justify-content: center;
   align-items: center;
   margin-bottom: 4px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .blockListPanel {
@@ -76,7 +76,7 @@
   ::after {
     display: inline;
     content: '+';
-    color: #7f7d7d;
+    color: var(--ink-muted);
     font-size: 13px;
   }
 }

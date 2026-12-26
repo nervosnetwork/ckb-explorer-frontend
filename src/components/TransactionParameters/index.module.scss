@@ -54,7 +54,7 @@
     max-height: 250px;
     font-size: 16px;
     overflow-y: auto;
-    background: #eee;
+    background: var(--line);
     border-radius: 4px;
 
     @media (width <= variables.$mobileBreakPoint) {

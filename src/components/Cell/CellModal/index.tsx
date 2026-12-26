@@ -14,7 +14,7 @@ const CellModal = ({ cell, children }: PropsWithChildren<CellInfoProps>) => {
           suffix={
             <DialogClose
               data-slot="dialog-close"
-              className="cursor-pointer text-[#888] ml-auto"
+              className="cursor-pointer text-ink-muted ml-auto"
               aria-label="Close"
               title="Close"
             >

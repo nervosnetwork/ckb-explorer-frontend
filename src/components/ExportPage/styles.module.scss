@@ -37,11 +37,11 @@
   }
 
   > span:first-child {
-    color: #333;
+    color: var(--ink);
   }
 
   > span:last-child {
-    color: #999;
+    color: var(--ink-muted);
   }
 }
 
@@ -56,7 +56,7 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    color: #333;
+    color: var(--ink);
   }
 
   @media (width <= variables.$mobileBreakPoint) {
@@ -73,7 +73,7 @@
   width: 70%;
   min-width: 0;
   border-radius: 4px;
-  background: white;
+  background: var(--surface);
 
   @media (width <= variables.$mobileBreakPoint) {
     margin-top: 12px;
@@ -101,7 +101,7 @@
       text-align: center;
       font-weight: 500;
       font-size: 16px;
-      color: #333;
+      color: var(--ink);
     }
 
     @media (width <= variables.$mobileBreakPoint) {
@@ -114,7 +114,7 @@
     justify-content: center;
     align-items: center;
     margin-top: 16px;
-    color: #666;
+    color: var(--ink-soft);
 
     @media (width <= variables.$mobileBreakPoint) {
       margin-top: 8px;
@@ -165,11 +165,11 @@
   .note {
     display: flex;
     justify-content: center;
-    color: #999;
+    color: var(--ink-muted);
     line-height: 24px;
 
     > div {
-      background: white;
+      background: var(--surface);
       text-align: center;
       padding: 56px 24px 40px;
 
@@ -231,8 +231,8 @@
 
       &.errorHint {
         border: 1px solid #ffa6a6;
-        background: #fff2f2;
-        color: #fa504f;
+        background: var(--danger-soft);
+        color: var(--accent-color);
       }
     }
   }
@@ -256,7 +256,7 @@
       }
 
       background: var(--primary-color);
-      color: white;
+      color: var(--on-primary);
       border: none;
       border-radius: 4px;
       padding: 14px 40px;
@@ -272,7 +272,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--line);
   border-radius: 4px;
   padding: 8px;
 }
@@ -285,7 +285,7 @@
   background: transparent;
   font-size: 16px;
   line-height: 19px;
-  color: #333;
+  color: var(--ink);
   padding: 0;
   margin: 0;
 }
@@ -297,8 +297,8 @@
   cursor: pointer;
   font-feature-settings: 'tnum', 'tnum';
   align-items: center;
-  background: #fff;
-  border: 1px solid #d9d9d9;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 4px;
   box-sizing: border-box;
   color: #000000d9;

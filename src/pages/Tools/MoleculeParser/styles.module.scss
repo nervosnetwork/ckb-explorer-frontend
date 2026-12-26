@@ -17,7 +17,7 @@
 }
 
 .content {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--line);
   border-radius: 0.5rem;
   padding: 8px;
   position: relative;
@@ -30,7 +30,7 @@
   button {
     padding: 8px 16px;
     font-weight: 500;
-    color: #fff;
+    color: var(--on-primary);
     background-color: var(--primary-color);
     border: none;
     cursor: pointer;

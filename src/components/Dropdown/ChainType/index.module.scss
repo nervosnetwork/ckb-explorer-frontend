@@ -1,7 +1,7 @@
 .chainTypePanel {
   width: 130px;
   height: 74px;
-  background: white;
+  background: var(--surface);
   border-radius: 5px;
   box-shadow: 0 2px 4px 0 rgb(0 0 0 / 50%);
   display: flex;
@@ -10,16 +10,16 @@
   position: fixed;
   position: -webkit-fixed;
   z-index: 1000;
-  color: #000;
+  color: var(--ink);
 
   a {
-    color: #000;
+    color: var(--ink);
     width: 100%;
     text-transform: capitalize;
   }
 
   a:hover {
-    color: #000;
+    color: var(--ink);
   }
 
   :global(.chainTypeSelected) {
@@ -40,7 +40,7 @@
     align-items: center;
 
     &:hover {
-      background: #f1f1f1;
+      background: var(--surface-muted);
     }
   }
 
@@ -61,7 +61,7 @@
     align-items: center;
 
     &:hover {
-      background: #f1f1f1;
+      background: var(--surface-muted);
     }
   }
 

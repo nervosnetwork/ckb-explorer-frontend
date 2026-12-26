@@ -6,7 +6,7 @@
   white-space: nowrap;
   border-radius: 4px;
   border: solid 0.5px #caacef;
-  background-color: #f0e0fb;
+  background-color: var(--tag-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,7 +16,7 @@
 
   &.isLock {
     border: solid 0.5px #b1caff;
-    background-color: #d8e4ff;
+    background-color: var(--info-soft);
   }
 
   svg {
