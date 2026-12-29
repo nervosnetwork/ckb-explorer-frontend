@@ -33,6 +33,11 @@
     gap: 5px;
     padding-inline: 8px;
   }
+
+  @media (width < 430px) {
+    padding-inline: 5px;
+    gap: 3px;
+  }
 }
 
 .indicator {

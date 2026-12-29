@@ -2,11 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import i18n from 'i18next'
 import { MemoryRouter, Route } from 'react-router-dom'
 import HeaderMenus, { MoreMenu } from '../../components/Header/MenusComp'
+import LanguageSwitch from '../../components/Header/LanguageComp'
 import { SupportedLngs } from '../../utils/i18n'
 
 jest.mock('../../hooks/useCKBNode', () => ({ useCKBNode: () => ({ isActivated: false }) }))
 jest.mock('../../components/Header/CKBNodeComp/CKBNodeModal', () => ({ CKBNodeModal: () => null }))
-jest.mock('../../components/Header/LanguageComp/LanguageModal', () => ({ LanguageModal: () => null }))
 // Keep the submenu visible so the trigger and its links can be checked together.
 jest.mock(
   '../../components/Popover',
@@ -26,6 +26,7 @@ async function renderMenus(path: string, isMobile = false) {
     <MemoryRouter initialEntries={[path]}>
       <Route path={`/:locale(${SupportedLngs.join('|')})?`}>
         <HeaderMenus isMobile={isMobile} />
+        <LanguageSwitch />
         <MoreMenu isMobile={isMobile} />
       </Route>
     </MemoryRouter>,
@@ -112,15 +113,29 @@ it.each(['/charts', '/zh/charts'])('shows localized desktop labels alongside the
 
 it('offers native buttons for the desktop menus and settings', async () => {
   await renderMenus('/')
-  for (const name of ['Tokens', 'More', 'Language', 'Node']) {
+  for (const name of ['Tokens', 'More', 'Node']) {
     expect(screen.getByRole('button', { name }).getAttribute('type')).toBe('button')
   }
 })
 
 it('exposes settings directly and preserves the locale in the mobile tools link', async () => {
   await renderMenus('/zh/', true)
-  expect(screen.getByRole('button', { name: i18n.t('navbar.language') })).toBeTruthy()
+  expect(screen.getByRole('link', { name: /EN/ }).getAttribute('href')).toBe('/en/')
   expect(screen.getByRole('link', { name: i18n.t('footer.tools') }).getAttribute('href')).toBe(
     '/zh/tools/address-conversion',
   )
+})
+
+it.each([
+  ['/', '中文', '/zh/'],
+  ['/zh', 'EN', '/en/'],
+  ['/en?tab=blocks#latest', '中文', '/zh/?tab=blocks#latest'],
+  ['/zh/transaction/0xabc?view=lite#inputs', 'EN', '/en/transaction/0xabc?view=lite#inputs'],
+  ['/charts?type=foo%2Fbar&page=2#activities', '中文', '/zh/charts?type=foo%2Fbar&page=2#activities'],
+])('links directly to the other language on %s without losing the query or anchor', async (path, label, href) => {
+  await renderMenus(path)
+  const link = screen.getByRole('link', { name: new RegExp(label) })
+  expect(link.textContent).toBe(label)
+  expect(link.getAttribute('href')).toBe(href)
+  expect(link.getAttribute('hreflang')).toBe(href.slice(1, 3))
 })

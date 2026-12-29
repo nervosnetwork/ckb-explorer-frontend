@@ -1,39 +1,26 @@
-import { useState, FC } from 'react'
+import { Languages } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import styles from './style.module.scss'
-import SimpleButton from '../../SimpleButton'
-import WhiteDropdownIcon from '../../../assets/white_dropdown.png'
-import WhiteDropUpIcon from './white_drop_up.png'
-import { SupportedLngs, useLanguageText } from '../../../utils/i18n'
+import { useLocation } from 'react-router-dom'
 import { Link } from '../../Link'
+import { removeI18nPrefix, useCurrentLanguage } from '../../../utils/i18n'
+import styles from '../index.module.scss'
 
-export const LanguageMenu: FC<{ hideMobileMenu: () => void }> = ({ hideMobileMenu }) => {
+export default function LanguageSwitch() {
   const { t } = useTranslation()
-  const [showSubMenu, setShowSubMenu] = useState(false)
-  const currentLanguageText = useLanguageText()
+  const { pathname, search, hash } = useLocation()
+  const target = useCurrentLanguage() === 'zh' ? 'en' : 'zh'
+  const label = t(`navbar.language_${target}`)
 
   return (
-    <div className={styles.mobileSubMenuPanel}>
-      <SimpleButton
-        className="mobileMenusMainItem"
-        onClick={() => {
-          setShowSubMenu(!showSubMenu)
-        }}
-      >
-        <div className="mobileMenusMainItemContent">{currentLanguageText}</div>
-        <img
-          className="mobileMenusMainItemIcon"
-          alt="mobile language icon"
-          src={showSubMenu ? WhiteDropUpIcon : WhiteDropdownIcon}
-        />
-      </SimpleButton>
-      {showSubMenu &&
-        SupportedLngs.map(lng => (
-          // eslint-disable-next-line jsx-a11y/anchor-is-valid
-          <Link key={lng} className="mobileMenusSubItem" lng={lng} onClick={hideMobileMenu}>
-            {t(`navbar.language_${lng}`)}
-          </Link>
-        ))}
-    </div>
+    <Link
+      className={styles.iconButton}
+      to={`${removeI18nPrefix(pathname) || '/'}${search}${hash}`}
+      lng={target}
+      hrefLang={target}
+      aria-label={t('navbar.switch_language', { language: label })}
+    >
+      <Languages className={styles.languageIcon} size={20} aria-hidden="true" />
+      {label}
+    </Link>
   )
 }

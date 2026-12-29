@@ -1,12 +1,11 @@
 import { memo, ReactElement, useState } from 'react'
 import { matchPath, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Ellipsis, Languages, Server, Wrench } from 'lucide-react'
+import { Ellipsis, Server, Wrench } from 'lucide-react'
 import { Link } from '../../Link'
 import { MobileMenuItem } from './MobileMenuItem'
 import headerStyles from '../index.module.scss'
 import styles from './index.module.scss'
-import { LanguageModal } from '../LanguageComp/LanguageModal'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
 import { IS_MAINNET } from '../../../constants/common'
@@ -193,7 +192,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
   const toolsCurrent = current(tools)
   const { isActivated } = useCKBNode()
   const [open, setOpen] = useState(false)
-  const [dialog, setDialog] = useState<'language' | 'node' | null>(null)
+  const [nodeOpen, setNodeOpen] = useState(false)
 
   const items = (
     <>
@@ -206,18 +205,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
         className={styles.link}
         onClick={() => {
           setOpen(false)
-          setDialog('language')
-        }}
-      >
-        <Languages size={17} />
-        {t('navbar.language')}
-      </button>
-      <button
-        type="button"
-        className={styles.link}
-        onClick={() => {
-          setOpen(false)
-          setDialog('node')
+          setNodeOpen(true)
         }}
       >
         <Server size={17} />
@@ -253,8 +241,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
           {items}
         </Popover>
       )}
-      {dialog === 'language' && <LanguageModal onClose={() => setDialog(null)} />}
-      {dialog === 'node' && <CKBNodeModal onClose={() => setDialog(null)} />}
+      {nodeOpen && <CKBNodeModal onClose={() => setNodeOpen(false)} />}
     </>
   )
 }
