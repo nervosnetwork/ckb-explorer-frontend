@@ -141,7 +141,7 @@ $backgroundColor: #232323;
   line-height: 1.25;
   border-radius: 6px;
 
-  span {
+  > span {
     display: flex;
     align-items: center;
     gap: 5px;

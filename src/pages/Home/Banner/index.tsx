@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { ArrowUpRight, Network } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '../../../components/Link'
+import { NumberTicker } from '../../../components/ui/NumberTicker'
 import config from '../../../config'
 import { ONE_HOUR_MILLISECOND } from '../../../constants/common'
 import { explorerService } from '../../../services/ExplorerService'
@@ -57,7 +58,7 @@ export default function Banner() {
         <ArrowUpRight size={15} aria-hidden="true" />
       </span>
       <strong>
-        {size == null ? '—' : Math.floor(size).toLocaleString('en-US')} <small>CKBytes</small>
+        <NumberTicker value={size == null ? null : Math.floor(size)} /> <small>CKBytes</small>
       </strong>
     </Link>
   )

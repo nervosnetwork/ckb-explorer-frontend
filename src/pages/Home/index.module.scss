@@ -39,6 +39,22 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: breathe 5s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.34;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
 .search {
   margin-bottom: 16px;
 }

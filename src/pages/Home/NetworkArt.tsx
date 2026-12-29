@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import styles from './index.module.scss'
 
 // Reuse a single isometric cell at different scales. The artwork inherits the network accent.
 export default memo(function NetworkArt() {
@@ -38,7 +39,7 @@ export default memo(function NetworkArt() {
         </g>
       </defs>
       <path d="M0 0H640V300H0Z" fill="url(#ckb-grid)" />
-      <ellipse cx="360" cy="151" rx="242" ry="149" fill="url(#ckb-glow)" opacity=".55" />
+      <ellipse className={styles.glow} cx="360" cy="151" rx="242" ry="149" fill="url(#ckb-glow)" opacity=".55" />
       <g stroke="currentColor">
         <path
           d="M0 132 132 66 352 176 616 44M88 264 264 176 440 264 640 164M64 274 240 186M132 22 572 242"
@@ -51,7 +52,12 @@ export default memo(function NetworkArt() {
       <use href="#ckb-cell" transform="translate(558 140) scale(.24)" />
       <use href="#ckb-cell" transform="translate(132 134) scale(.24)" />
       <use href="#ckb-cell" transform="translate(352 120)" />
-      <path d="M272 132 352 172 432 132V149L352 189 272 149Z" fill="currentColor" opacity=".5" />
+      <path
+        className={styles.glow}
+        d="M272 132 352 172 432 132V149L352 189 272 149Z"
+        fill="currentColor"
+        opacity=".5"
+      />
       <use href="#ckb-cell" transform="translate(352 72) scale(1 .67)" />
       <path d="M272 72 352 112 432 72M352 112V155" stroke="#e6fff6" strokeWidth="1.6" />
       <use href="#ckb-cell" transform="translate(212 161) scale(.55)" />

@@ -13,6 +13,7 @@ jest.mock('../../../services/ExplorerService', () => ({
   explorerService: { api: { fetchStatisticKnowledgeSize: jest.fn() } },
 }))
 
+const initialMatchMedia = window.matchMedia
 const daily = explorerService.api.fetchStatisticKnowledgeSize as jest.Mock
 const tip = getKnowledgeSize as jest.Mock
 
@@ -31,11 +32,16 @@ function renderBanner() {
 
 beforeEach(async () => {
   jest.clearAllMocks()
+  window.matchMedia = jest.fn().mockReturnValue({ matches: false, addListener: jest.fn(), removeListener: jest.fn() })
   await i18n.changeLanguage('zh')
 })
 
+afterEach(() => {
+  window.matchMedia = initialMatchMedia
+})
+
 it('shows testnet knowledge size and links to its localized chart without loading history', async () => {
-  tip.mockResolvedValue(1861910805)
+  tip.mockResolvedValue(1861910805.9)
   renderBanner()
   const link = await screen.findByRole('link', { name: /知识总量.*1,861,910,805 CKBytes/ })
   expect(link.getAttribute('href')).toBe('/zh/charts/knowledge-size')
