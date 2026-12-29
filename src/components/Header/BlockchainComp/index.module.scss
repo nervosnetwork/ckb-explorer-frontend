@@ -1,81 +1,70 @@
 .networkButton {
-  display: inline-flex;
+  display: flex;
   flex: none;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  gap: 7px;
-  padding-inline: 11px;
-  height: 34px;
-  border: 1px solid #35444a;
-  border-radius: 8px;
-  background: #102026;
-  color: #e1ecef;
-  font-size: 13px;
-  font-weight: 500;
+  align-items: flex-start;
+  min-height: 44px;
+  color: var(--nav-accent);
   cursor: pointer;
 
-  &:hover,
-  &[aria-expanded='true'] {
-    border-color: var(--nav-accent);
+  @media (width >= 1024px) {
+    margin-right: 24px;
   }
+}
 
-  > svg {
-    color: #b0bdc3;
-    transition: transform 150ms ease;
-  }
+.name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  white-space: nowrap;
 
-  &[aria-expanded='true'] > svg {
+  svg {
     transform: rotate(180deg);
   }
 
-  @media (width <= 460px) {
-    height: 38px;
-    gap: 5px;
-    padding-inline: 8px;
+  @media (width < 460px) {
+    font-size: 12px;
   }
 }
 
-.indicator {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--nav-accent);
+.version {
+  min-height: 12px;
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 400;
 }
 
 .networkMenu.networkMenu {
-  background: #102026;
-  color: #dce6e9;
-  border: 1px solid #2c3c43;
-  border-radius: 12px;
-  box-shadow: 0 12px 28px rgb(1 12 20 / 24%);
-  width: 196px;
-  margin-top: 8px;
-  padding: 6px;
+  width: max-content;
+  min-width: var(--radix-popper-anchor-width);
+  padding: 4px;
+  border-radius: 8px;
+  background: #1a1c1e;
+  color: #d8d8d8;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
 
-  a,
-  span {
-    display: flex;
-    min-height: 42px;
-    padding-inline: 12px;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 7px;
+  a {
+    display: block;
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
     text-transform: capitalize;
-  }
+    border-radius: 4px;
 
-  span {
-    color: #a9b9c1;
-    text-transform: none;
-    font-size: 12px;
-    border-top: 1px solid #27393f;
-    border-radius: 0;
-    min-height: 32px;
-    overflow-wrap: anywhere;
-  }
+    & + a {
+      margin-top: 4px;
+    }
 
-  a:hover,
-  a:focus-visible {
-    background-color: rgb(255 255 255 / 7%);
-    color: #fff;
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 7%);
+      color: var(--brand-light);
+    }
   }
 }
