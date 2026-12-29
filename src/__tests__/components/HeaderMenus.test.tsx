@@ -4,6 +4,7 @@ import { MemoryRouter, Route } from 'react-router-dom'
 import HeaderMenus, { MoreMenu } from '../../components/Header/MenusComp'
 import { SupportedLngs } from '../../utils/i18n'
 
+jest.mock('../../config', () => ({ CHAIN_TYPE: 'mainnet' }))
 jest.mock('../../hooks/useCKBNode', () => ({ useCKBNode: () => ({ isActivated: false }) }))
 jest.mock('../../components/Header/CKBNodeComp/CKBNodeModal', () => ({ CKBNodeModal: () => null }))
 jest.mock('../../components/Header/LanguageComp/LanguageModal', () => ({ LanguageModal: () => null }))
@@ -79,6 +80,13 @@ it.each([
   const links = container.querySelectorAll('a[href][aria-current]')
   expect(links).toHaveLength(1)
   expect(links[0].getAttribute('href')).toBe(href)
+})
+
+it.each([false, true])('hides the quantum link on mainnet (mobile %s)', async isMobile => {
+  const { container } = await renderMenus('/zh/quantum', isMobile)
+  expect(container.querySelector('a[href="/zh/nodes-map"]')).toBeTruthy()
+  expect(container.querySelector('a[href$="/quantum"]')).toBeNull()
+  expect(container.querySelector('[aria-current]')).toBeNull()
 })
 
 it('also follows navigation in the mobile menu', async () => {

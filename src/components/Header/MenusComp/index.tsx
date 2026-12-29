@@ -170,6 +170,7 @@ const useMenuDataList = () => {
       name: t('navbar.quantum'),
       url: '/quantum',
       icon: <Quantum />,
+      attrs: IS_MAINNET ? ['hidden'] : [],
     },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
