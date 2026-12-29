@@ -7,8 +7,9 @@ import BigNumber from 'bignumber.js'
 const EXCLUDE = BigNumber('504000000000000000')
 const CKB_DECIMAL = BigNumber(10).pow(8)
 
-export const getKnowledgeSize = async (nodeUrl: string) => {
-  const header = await fetch(nodeUrl, {
+const fetchKnowledgeSize = async (nodeUrl: string, signal: AbortSignal) => {
+  const response = await fetch(nodeUrl, {
+    signal,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -18,14 +19,33 @@ export const getKnowledgeSize = async (nodeUrl: string) => {
       params: [],
     }),
   })
-    .then(res => res.json())
-    .then(res => res.result)
-  const { dao } = header
+  if (!response.ok) throw new Error(`Failed to fetch tip header (${response.status})`)
+  const {
+    result: { dao },
+  } = await response.json()
 
   const [, , , u] = dao
     .slice(2)
     .match(/\w{16}/g)
     .map((i: string) => i.match(/\w{2}/g)?.reverse().join('') ?? '')
   const total = BigNumber(`0x${u}`).minus(EXCLUDE).div(CKB_DECIMAL).toNumber()
+  if (!Number.isFinite(total)) throw new Error('Invalid tip header')
   return total
+}
+
+// Avoid racing every configured node on each refresh. A slow or failed node can still fall back.
+export const getKnowledgeSize = async ([nodeUrl, ...backups]: string[], signal?: AbortSignal): Promise<number> => {
+  const controller = new AbortController()
+  const abort = () => controller.abort()
+  signal?.addEventListener('abort', abort)
+  const timer = setTimeout(abort, 3000)
+  try {
+    return await fetchKnowledgeSize(nodeUrl, controller.signal)
+  } catch (error) {
+    if (signal?.aborted || !backups.length) throw error
+    return getKnowledgeSize(backups, signal)
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', abort)
+  }
 }

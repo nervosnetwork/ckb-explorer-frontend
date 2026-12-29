@@ -75,13 +75,13 @@ const _TransactionCardItem: FC<{
     capacityInvolved: string
     liveCellChanges: string
   }
-  tipBlockNumber: number
+  tipBlockNumber: number | undefined
 }> = ({ transaction, tipBlockNumber }) => {
   const { t } = useTranslation()
   const liveCellChanges = Number(transaction.liveCellChanges)
-  let confirmation = tipBlockNumber - Number(transaction.blockNumber)
-  confirmation = confirmation < 0 ? 0 : confirmation
-  const confirmationUnit = confirmation > 1 ? t('address.confirmations') : t('address.confirmation')
+  const confirmation = tipBlockNumber == null ? undefined : tipBlockNumber - Number(transaction.blockNumber)
+  const confirmationUnit =
+    confirmation != null && confirmation > 1 ? t('address.confirmations') : t('address.confirmation')
 
   const parsedBlockCreateAt = useParsedDate(transaction.blockTimestamp)
 
@@ -97,7 +97,9 @@ const _TransactionCardItem: FC<{
         >
           {transaction.transactionHash}
         </AddressText>
-        <span className="transactionCardConfirmation">{`${confirmation} ${confirmationUnit}`}</span>
+        <span className="transactionCardConfirmation">
+          {confirmation == null || confirmation < 0 ? '—' : `${confirmation} ${confirmationUnit}`}
+        </span>
       </div>
 
       <div className="transactionCardBlock">

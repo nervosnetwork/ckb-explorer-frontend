@@ -1,0 +1,91 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import i18n from 'i18next'
+import { MemoryRouter, Route } from 'react-router-dom'
+import HeaderMenus, { MoreMenu } from '../../components/Header/MenusComp'
+import { SupportedLngs } from '../../utils/i18n'
+
+jest.mock('../../hooks/useCKBNode', () => ({ useCKBNode: () => ({ isActivated: false }) }))
+jest.mock('../../components/Header/CKBNodeComp/CKBNodeModal', () => ({ CKBNodeModal: () => null }))
+jest.mock('../../components/Header/LanguageComp/LanguageModal', () => ({ LanguageModal: () => null }))
+// Keep the submenu visible so the trigger and its links can be checked together.
+jest.mock(
+  '../../components/Popover',
+  () =>
+    ({ trigger, children }: React.PropsWithChildren<{ trigger: React.ReactNode }>) =>
+      (
+        <>
+          {trigger}
+          {children}
+        </>
+      ),
+)
+
+async function renderMenus(path: string, isMobile = false) {
+  await i18n.changeLanguage(path.startsWith('/zh') ? 'zh' : 'en')
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Route path={`/:locale(${SupportedLngs.join('|')})?`}>
+        <HeaderMenus isMobile={isMobile} />
+        <MoreMenu isMobile={isMobile} />
+      </Route>
+    </MemoryRouter>,
+  )
+}
+
+it('moves the current page from Home to DAO to Nodes Map on navigation', async () => {
+  const { container } = await renderMenus('/')
+  const expectCurrent = (name: string) => {
+    expect(Array.from(container.querySelectorAll('[aria-current]'))).toEqual([screen.getByRole('link', { name })])
+  }
+  expectCurrent('Home')
+  fireEvent.click(screen.getByRole('link', { name: 'Nervos DAO' }))
+  expectCurrent('Nervos DAO')
+  fireEvent.click(screen.getByRole('link', { name: 'Nodes Map' }))
+  expectCurrent('Nodes Map')
+})
+
+it.each([
+  ['/zh', '/zh/', 'page'],
+  ['/en/', '/en/', 'page'],
+  ['/nervosdao/?tab=depositors#top', '/nervosdao', 'page'],
+  ['/en/nervosdao/transaction/export', '/en/nervosdao', 'location'],
+  ['/zh/charts/node-geo-distribution', '/zh/charts', 'location'],
+  ['/nodes-map/find-node', '/nodes-map', 'location'],
+  ['/fee-rate-tracker', '/fee-rate-tracker', 'page'],
+  ['/rgbpp/transaction/list', '/rgbpp/transaction/list', 'page'],
+])('identifies the current section on direct entry to %s', async (path, href, expected) => {
+  const { container } = await renderMenus(path)
+  const current = container.querySelectorAll('[aria-current]')
+  expect(current).toHaveLength(1)
+  expect(current[0].getAttribute('href')).toBe(href)
+  expect(current[0].getAttribute('aria-current')).toBe(expected)
+})
+
+it.each(['/block/list', '/nodes-map-other', '/charts-old'])('leaves unrelated routes unselected on %s', async path => {
+  const { container } = await renderMenus(path)
+  expect(container.querySelector('[aria-current]')).toBeNull()
+})
+
+it.each([
+  ['/udts', 'Tokens', '/udts'],
+  ['/zh/xudt/0xabc', '代币', '/zh/xudts'],
+  ['/en/sudt/0xabc', 'Tokens', '/en/tokens'],
+  ['/inscription/0xabc', 'Tokens', '/inscriptions'],
+  ['/dob-info/collection/42', 'Tokens', '/nft-collections'],
+  ['/tools/hasher', 'More', '/tools/address-conversion'],
+])('marks the parent and the matching submenu link on %s', async (path, parent, href) => {
+  const { container } = await renderMenus(path)
+  expect(screen.getByLabelText(parent).getAttribute('aria-current')).toBe('location')
+  const links = container.querySelectorAll('a[href][aria-current]')
+  expect(links).toHaveLength(1)
+  expect(links[0].getAttribute('href')).toBe(href)
+})
+
+it('also follows navigation in the mobile menu', async () => {
+  const { container } = await renderMenus('/zh/nodes-map', true)
+  expect(screen.getByText('节点地图').getAttribute('aria-current')).toBe('page')
+  fireEvent.click(screen.getByText('xUDT'))
+  expect(screen.getByText('节点地图').hasAttribute('aria-current')).toBe(false)
+  expect(screen.getByText('代币').getAttribute('aria-current')).toBe('location')
+  expect(container.querySelector('a[aria-current]')?.getAttribute('href')).toBe('/zh/xudts')
+})

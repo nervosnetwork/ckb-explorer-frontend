@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import { FC, memo, PropsWithChildren, useRef, useState } from 'react'
+import { matchPath, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router-dom'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
 import { Link } from '../../Link'
@@ -10,11 +10,11 @@ import styles from './index.module.scss'
 import { LanguageModal } from '../LanguageComp/LanguageModal'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
-import { removeI18nPrefix } from '../../../utils/i18n'
 import { IS_MAINNET } from '../../../constants/common'
 import { ReactComponent as MenuIcon } from './menu.svg'
 import { ReactComponent as NewIcon } from './new.svg'
 import { useCKBNode } from '../../../hooks/useCKBNode'
+import { removeI18nPrefix } from '../../../utils/i18n'
 import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap, Quantum } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
@@ -39,9 +39,27 @@ interface MenuData {
   type: LinkType
   name: string
   url?: string
+  aliases?: string[]
   children?: (MenuItemLabel | MenuSeparator | MenuData)[]
   icon?: React.ReactElement
   attrs?: Attr[]
+}
+
+function useMenuAriaCurrent() {
+  const { pathname } = useLocation()
+  const path = removeI18nPrefix(pathname) || '/'
+
+  function current(item: MenuData): 'page' | 'location' | undefined {
+    if (item.type !== LinkType.Inner) return undefined
+    if (item.children?.some(child => child.type === LinkType.Inner && current(child))) return 'location'
+    if (!item.url) return undefined
+
+    const match = matchPath(path, { path: [item.url, ...(item.aliases ?? [])], exact: item.url === '/' })
+    if (!match) return undefined
+    return match.isExact && match.path === item.url ? 'page' : 'location'
+  }
+
+  return current
 }
 
 const useMenuDataList = () => {
@@ -102,12 +120,14 @@ const useMenuDataList = () => {
           type: LinkType.Inner,
           name: t('navbar.xUDT'),
           url: '/xudts',
+          aliases: ['/xudt', '/export-xudt-holders'],
           attrs: ['inset'],
         },
         {
           type: LinkType.Inner,
           name: t('navbar.sUDT'),
           url: '/tokens',
+          aliases: ['/sudt'],
           attrs: ['inset'],
         },
         { type: 'separator' },
@@ -115,12 +135,14 @@ const useMenuDataList = () => {
           type: LinkType.Inner,
           name: t('navbar.inscriptions'),
           url: '/inscriptions',
+          aliases: ['/inscription'],
         },
         { type: 'separator' },
         {
           type: LinkType.Inner,
           name: t('navbar.nft_collections'),
           url: '/nft-collections',
+          aliases: ['/dob-collections', '/nft-info', '/dob-info'],
           attrs: [],
         },
       ],
@@ -141,13 +163,13 @@ const useMenuDataList = () => {
       type: LinkType.Inner,
       name: t('navbar.nodes_map'),
       url: '/nodes-map',
-      icon: <NodesMap className={styles.navIcon} />,
+      icon: <NodesMap />,
     },
     {
       type: LinkType.Inner,
       name: t('navbar.quantum'),
       url: '/quantum',
-      icon: <Quantum className={styles.navIcon} />,
+      icon: <Quantum />,
     },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
@@ -158,6 +180,7 @@ const SubmenuDropdown: FC<
   PropsWithChildren<{ menu: (MenuData | MenuItemLabel | MenuSeparator)[]; isMobile?: boolean }>
 > = ({ children, menu, isMobile, ...props }) => {
   const portalContainer = useRef<HTMLDivElement>(null)
+  const current = useMenuAriaCurrent()
 
   return (
     <Popover
@@ -186,7 +209,13 @@ const SubmenuDropdown: FC<
               const isHot = menuItem.attrs?.includes('hot')
               const isInset = menuItem.attrs?.includes('inset')
               return (
-                <Link key={menuItem.name} className={styles.link} to={menuItem.url ?? '/'} data-is-inset={isInset}>
+                <Link
+                  key={menuItem.name}
+                  className={styles.link}
+                  to={menuItem.url ?? '/'}
+                  aria-current={current(menuItem)}
+                  data-is-inset={isInset}
+                >
                   {menuItem.name}
                   {/* {isHot ? <Hot className={styles.hot} title="HOT" /> : null} */}
                   {isHot ? <img alt="hot" className={styles.hot} title="HOT" src="/images/Hot.gif" /> : null}
@@ -215,6 +244,9 @@ const SubmenuDropdown: FC<
 
 export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
   const { t } = useTranslation()
+  const current = useMenuAriaCurrent()
+  const tools = { type: LinkType.Inner, name: t('footer.tools'), url: '/tools/address-conversion', aliases: ['/tools'] }
+  const toolsCurrent = current(tools)
   const { isActivated } = useCKBNode()
   const [open, setOpen] = useState(false)
   const [languageModalVisible, setLanguageModalVisible] = useState(false)
@@ -234,13 +266,18 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
         }}
         trigger={
           isMobile ? (
-            <span className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}>
+            <span
+              className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}
+              aria-current={toolsCurrent && 'location'}
+            >
               {t('navbar.more')}
               <ArrowIcon className={styles.icon} />
             </span>
           ) : (
             <span
-              className={classNames(styles.clickable, styles.headerMenusItem, styles.submenuTrigger, styles.moreMenus)}
+              className={classNames(styles.headerMenusItem, styles.submenuTrigger, styles.moreMenus)}
+              aria-label={t('navbar.more')}
+              aria-current={toolsCurrent && 'location'}
             >
               <MenuIcon className={styles.moreIcon} />
               {/* TODO: remove this after 2024-08-01 */}
@@ -250,8 +287,8 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
         }
       >
         <div className={styles.submenu}>
-          <Link className={styles.link} to="/tools/address-conversion">
-            {t('footer.tools')}
+          <Link className={styles.link} to={tools.url} aria-current={toolsCurrent}>
+            {tools.name}
           </Link>
           <span
             className={classNames(styles.link, styles.clickable)}
@@ -282,7 +319,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
 
 export default memo(({ isMobile }: { isMobile: boolean }) => {
   const menuList = useMenuDataList()
-  const page = removeI18nPrefix(useLocation().pathname).replace(/\/$/, '') || '/'
+  const current = useMenuAriaCurrent()
 
   return isMobile ? (
     <MobileMenuItem>
@@ -295,7 +332,10 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
           if (menu.children) {
             return (
               <SubmenuDropdown key={menu.name} menu={menu.children} isMobile={isMobile}>
-                <span className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}>
+                <span
+                  className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}
+                  aria-current={current(menu)}
+                >
                   {menu.icon}
                   {menu.name}
                   {isNew ? <NewBadge /> : null}
@@ -311,7 +351,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
                 className={styles.mobileMenuInnerLink}
                 key={menu.name}
                 to={menu.url ?? '/'}
-                aria-current={page === menu.url ? 'page' : undefined}
+                aria-current={current(menu)}
               >
                 {menu.icon}
                 {menu.name}
@@ -347,7 +387,12 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
           return (
             <SubmenuDropdown key={menu.name} menu={menu.children}>
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a className={classNames(styles.headerMenusItem, styles.submenuTrigger)} title={menu.name}>
+              <a
+                className={classNames(styles.headerMenusItem, styles.submenuTrigger)}
+                title={menu.name}
+                aria-label={menu.name}
+                aria-current={current(menu)}
+              >
                 {menu.icon}
                 <ArrowIcon className={styles.icon} />
                 {isNew ? <NewBadge /> : null}
@@ -363,7 +408,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
               to={menu.url ?? '/'}
               key={menu.name}
               aria-label={menu.name}
-              aria-current={page === menu.url ? 'page' : undefined}
+              aria-current={current(menu)}
               data-popup={menu.name}
             >
               {menu.icon}

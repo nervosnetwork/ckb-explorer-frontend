@@ -10,7 +10,7 @@ import { LayoutLiteProfessional } from '../../../constants/common'
 import { parseSimpleDate } from '../../../utils/date'
 import { localeNumberString } from '../../../utils/number'
 import { shannonToCkb, useFormatConfirmation } from '../../../utils/util'
-import { explorerService, useLatestBlockNumber } from '../../../services/ExplorerService'
+import { explorerService, useLatestBlockNumberState } from '../../../services/ExplorerService'
 import { Transaction } from '../../../models/Transaction'
 import { Card, CardCellInfo, CardCellsLayout, HashCardHeader } from '../../../components/Card'
 import RawTransactionView from '../../../components/RawTransactionView'
@@ -40,7 +40,7 @@ export const TransactionOverviewCard: FC<{
   isRGB?: boolean
 }> = ({ txHash, transaction, layout, isRGB }) => {
   const [detailTab, setDetailTab] = useState<'params' | 'raw' | null>(null)
-  const tipBlockNumber = useLatestBlockNumber()
+  const { data: tipBlockNumber } = useLatestBlockNumberState()
   const {
     blockNumber,
     blockTimestamp,
@@ -58,13 +58,8 @@ export const TransactionOverviewCard: FC<{
   const { t } = useTranslation()
   const isMobile = useIsMobile()
   const formatConfirmation = useFormatConfirmation()
-  let confirmation = 0
+  const confirmation = tipBlockNumber != null && blockNumber != null ? tipBlockNumber - Number(blockNumber) : undefined
   const isProfessional = layout === LayoutLiteProfessional.Professional
-
-  if (tipBlockNumber && blockNumber) {
-    // FIXME: the type conversion should be removed once the type declaration is fixed to number
-    confirmation = Number(tipBlockNumber) - Number(blockNumber)
-  }
 
   const blockHeightData: CardCellInfo = {
     title: t('block.block_height'),
@@ -101,7 +96,7 @@ export const TransactionOverviewCard: FC<{
   const txStatusData: CardCellInfo = {
     title: t('transaction.status'),
     tooltip: t('glossary.transaction_status'),
-    content: formatConfirmation(confirmation),
+    content: confirmation != null && confirmation >= 0 ? formatConfirmation(confirmation) : '—',
   }
 
   const liteTxSizeDataContent = bytes ? (
@@ -159,13 +154,10 @@ export const TransactionOverviewCard: FC<{
   switch (txStatus) {
     case 'committed': {
       overviewItems.push(blockHeightData, timestampData)
-      if (confirmation >= 0) {
-        if (isProfessional) {
-          overviewItems.push(bytes ? feeWithFeeRateData : txFeeData, txStatusData)
-        } else {
-          overviewItems.push(txStatusData)
-        }
+      if (isProfessional) {
+        overviewItems.push(bytes ? feeWithFeeRateData : txFeeData)
       }
+      overviewItems.push(txStatusData)
       break
     }
     case 'rejected': {

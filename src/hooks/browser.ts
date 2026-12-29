@@ -16,10 +16,10 @@ export function useElementIntersecting(
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || typeof IntersectionObserver === 'undefined') return
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setIntersecting(entry.isIntersecting)
+    const observer = new IntersectionObserver(entries => {
+      setIntersecting(entries[entries.length - 1].isIntersecting)
     }, opts)
     observer.observe(el)
 

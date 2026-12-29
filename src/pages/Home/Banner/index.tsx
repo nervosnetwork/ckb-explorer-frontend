@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { BarChartIcon } from '@radix-ui/react-icons'
 import { useTranslation } from 'react-i18next'
-import React, { useState, useCallback, useRef, useEffect } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import { Link } from '../../../components/Link'
 import config from '../../../config'
 import styles from './index.module.scss'
@@ -12,7 +12,7 @@ import HardforkBanner from './Hardfork'
 import ForceBridge from './ForceBridge'
 import Tooltip from '../../../components/Tooltip'
 
-const { BACKUP_NODES: backupNodes } = config
+const backupNodes = config.BACKUP_NODES.filter(Boolean)
 
 // 定义轮播图内容类型
 type BannerItem = {
@@ -23,21 +23,11 @@ type BannerItem = {
 
 export default () => {
   const [t] = useTranslation()
-  const { data: size } = useQuery(
-    ['backnode_tip_header'],
-    async () => {
-      try {
-        if (backupNodes.length === 0) return null
-
-        const size = await Promise.race(backupNodes.map(getKnowledgeSize))
-
-        return size
-      } catch {
-        return null
-      }
-    },
-    { refetchInterval: 12 * 1000 },
-  )
+  const { data: size } = useQuery(['backnode_tip_header'], ({ signal }) => getKnowledgeSize(backupNodes, signal), {
+    enabled: IS_MAINNET && backupNodes.length > 0,
+    refetchInterval: 12 * 1000,
+    retry: false,
+  })
 
   const banners: BannerItem[] = [
     {
@@ -105,8 +95,6 @@ export default () => {
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [exitingIndex, setExitingIndex] = useState<number | null>(null)
-  const exitingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const goToBanner = useCallback(
     (index: number) => {
@@ -116,39 +104,22 @@ export default () => {
       if (index === currentIndex) return
 
       setExitingIndex(currentIndex)
-
       setCurrentIndex(index)
-
-      if (autoPlayRef.current) {
-        clearInterval(autoPlayRef.current)
-      }
-
-      if (exitingTimeoutRef.current) {
-        clearTimeout(exitingTimeoutRef.current)
-      }
-
-      exitingTimeoutRef.current = setTimeout(() => {
-        setExitingIndex(null)
-        startAutoPlay()
-      }, 800)
     },
-    /* eslint-disable-next-line react-hooks/exhaustive-deps */
     [currentIndex, banners.length, exitingIndex],
   )
 
-  const startAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) {
-      clearInterval(autoPlayRef.current)
+  useEffect(() => {
+    if (banners.length <= 1) return
+
+    if (exitingIndex !== null) {
+      const timer = setTimeout(() => setExitingIndex(null), 800)
+      return () => clearTimeout(timer)
     }
 
-    autoPlayRef.current = setInterval(() => {
-      goToBanner((currentIndex + 1) % banners.length)
-    }, 7000)
-  }, [goToBanner, currentIndex, banners.length])
-
-  useEffect(() => {
-    startAutoPlay()
-  }, [startAutoPlay])
+    const timer = setTimeout(() => goToBanner((currentIndex + 1) % banners.length), 7000)
+    return () => clearTimeout(timer)
+  }, [goToBanner, currentIndex, banners.length, exitingIndex])
 
   return (
     <div className={styles.bannerCarousel}>

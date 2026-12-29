@@ -4,6 +4,7 @@ import CONFIG from '../../config'
 export const networkErrMsgs$ = new BehaviorSubject<string[]>([])
 
 interface RequesterRequestConfig {
+  signal?: AbortSignal
   method?: string
   url?: string
   baseURL?: string
@@ -98,6 +99,7 @@ class FetchClient {
       }
 
       const requestConfig: RequestInit = {
+        signal: config.signal,
         method: method.toUpperCase(),
         headers: {
           ...this.defaultHeaders,
@@ -143,6 +145,7 @@ class FetchClient {
 
       return requesterResponse
     } catch (error) {
+      if (config.signal?.aborted) throw error
       const requestError = error as RequestError
       requestError.isRequestError = true
       if (!requestError.response) {

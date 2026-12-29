@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { HelpCircle } from 'lucide-react'
-import * as echarts from 'echarts'
+import { initPieChart } from '../pieChart'
 import Popover from '../../../components/Popover'
 import type { NodePeer } from '../types'
 import { isMobileDevice } from '../utils'
@@ -42,7 +42,7 @@ const Version = ({ data }: VersionProps) => {
   useEffect(() => {
     if (!chartRef.current) return undefined
 
-    const myChart = echarts.init(chartRef.current)
+    const myChart = initPieChart(chartRef.current)
     const resizeHandler = () => {
       myChart.resize()
     }

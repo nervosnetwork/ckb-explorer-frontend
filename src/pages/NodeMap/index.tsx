@@ -1,3 +1,5 @@
+import 'leaflet/dist/leaflet.css'
+import 'leaflet.fullscreen/Control.FullScreen.css'
 import { useEffect, useState } from 'react'
 import { Link } from '../../components/Link'
 import { fetchPeers, getNetworkType } from './api'

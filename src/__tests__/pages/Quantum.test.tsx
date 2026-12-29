@@ -61,6 +61,8 @@ test.each([false, true])('testnet includes the quantum page and faucet in the me
     </MemoryRouter>,
   )
 
+  expect(container.querySelector('a[href="/zh/nodes-map"]')).toBeTruthy()
+  expect(container.querySelectorAll('a[aria-current]')).toHaveLength(1)
   expect(container.querySelector('a[href="/zh/quantum"]')?.getAttribute('aria-current')).toBe('page')
   expect(container.querySelector('a[href="https://faucet.nervos.org/"]')).toBeTruthy()
 })

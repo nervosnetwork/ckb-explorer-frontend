@@ -15,11 +15,11 @@ import Footer from '../components/Footer'
 import { isChainTypeError } from '../utils/chain'
 import { SupportedLngs } from '../utils/i18n'
 import { useSyncEffect } from '../hooks'
-import RGBPPTransactionList from '../pages/RGBPP/TransactionList'
 import { IS_MAINNET } from '../constants/common'
 import KBar from '../components/KBar'
+import HomeRoute from '../pages/Home/route'
 
-const Home = lazy(() => import('../pages/Home'))
+const RGBPPTransactionList = lazy(() => import('../pages/RGBPP/TransactionList'))
 const Block = lazy(() => import('../pages/BlockDetail'))
 const BlockList = lazy(() => import('../pages/BlockList'))
 const Transaction = lazy(() => import('../pages/Transaction'))
@@ -101,7 +101,7 @@ const SystemInfoPage = lazy(() => import('../pages/SystemInfo'))
 const routes: RouteProps[] = [
   {
     path: '/',
-    component: Home,
+    component: HomeRoute,
   },
   {
     path: '/halving',
@@ -503,9 +503,9 @@ export default () => {
       <Switch>
         <Route path={`/:locale(${SupportedLngs.join('|')})?`}>
           <ComponentInContextProvided />
+          <KBar />
         </Route>
       </Switch>
-      <KBar />
     </Router>
   )
 }

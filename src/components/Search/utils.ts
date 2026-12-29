@@ -1,7 +1,7 @@
 import { explorerService, Response, SearchResultType, type AggregateSearchResult } from '../../services/ExplorerService'
 import { getReverseAddresses } from '../../services/DidService'
 import { ethToCKb as DidEthToCkb } from '../../utils/did'
-import { addPrefixForHash, containSpecialChar } from '../../utils/string'
+import { addPrefixForHash } from '../../utils/string'
 import { HttpErrorCode, SearchFailType, TYPE_ID_CODE_HASH } from '../../constants/common'
 import { isChainTypeError } from '../../utils/chain'
 import { isRequestError } from '../../utils/error'
@@ -114,7 +114,7 @@ export const getDisplayNameByAggregateSearchResult = (result: AggregateSearchRes
   }
 }
 
-export const ALLOW_SEARCH_TYPES = [
+const ALLOW_SEARCH_TYPES = [
   SearchResultType.Address,
   SearchResultType.Block,
   SearchResultType.BtcTx,
@@ -130,75 +130,56 @@ export const ALLOW_SEARCH_TYPES = [
   SearchResultType.FiberGraphNode,
 ]
 
-export async function fetchAggregateSearchResult(searchValue: string): Promise<AggregateSearchResult[]> {
-  let results = await explorerService.api
-    .fetchAggregateSearchResult(addPrefixForHash(searchValue))
-    .then(res => res.data)
-    .catch(() => [] as AggregateSearchResult[])
-
-  if (/\w*\.bit$/.test(searchValue)) {
-    // search .bit name
-    const list = await getReverseAddresses(searchValue)
-    const ETH_COIN_TYPE = '60'
-    const ethAddr = list?.find(item => item.key_info.coin_type === ETH_COIN_TYPE)
-    if (ethAddr) {
-      const ckbAddr = DidEthToCkb(ethAddr.key_info.key)
-      results = [
-        ...results,
-        {
-          id: Math.random(),
-          type: SearchResultType.DID,
-          attributes: {
-            did: searchValue,
-            address: ckbAddr,
-          },
-        },
-      ]
-    }
+export async function fetchAggregateSearchResult(
+  searchValue: string,
+  signal?: AbortSignal,
+): Promise<AggregateSearchResult[]> {
+  const query = /^\d{1,3}(,\d{3})+$/.test(searchValue) ? searchValue.replace(/,/g, '') : addPrefixForHash(searchValue)
+  const [response, addresses] = await Promise.allSettled([
+    explorerService.api.fetchAggregateSearchResult(query, signal),
+    searchValue.endsWith('.bit') ? getReverseAddresses(searchValue, signal) : null,
+  ])
+  const ETH_COIN_TYPE = '60'
+  const ethAddr =
+    addresses.status === 'fulfilled' && addresses.value?.find(item => item.key_info.coin_type === ETH_COIN_TYPE)
+  if (response.status === 'rejected' && !ethAddr) throw response.reason
+  const results =
+    response.status === 'fulfilled' ? response.value.data.filter(item => ALLOW_SEARCH_TYPES.includes(item.type)) : []
+  if (ethAddr) {
+    // Enter should prefer an exact .bit match over partial suggestions.
+    results.unshift({
+      id: Math.random(),
+      type: SearchResultType.DID,
+      attributes: {
+        did: searchValue,
+        address: DidEthToCkb(ethAddr.key_info.key),
+      },
+    })
   }
-
   return results
 }
 
-export const getURLBySearchValue = async (searchValue: string) => {
-  // check whether is btc address
-  if (isValidBTCAddress(searchValue)) {
-    return `/address/${searchValue}`
-  }
-  if (/\w*\.bit$/.test(searchValue)) {
-    // search .bit name
-    const list = await getReverseAddresses(searchValue)
-    const ETH_COIN_TYPE = '60'
-    const ethAddr = list?.find(item => item.key_info.coin_type === ETH_COIN_TYPE)
-    if (ethAddr) {
-      const ckbAddr = DidEthToCkb(ethAddr.key_info.key)
-      return `/address/${ckbAddr}`
-    }
-  }
-  // TODO: Is this replace needed?
-  const query = addPrefixForHash(searchValue).replace(',', '')
-  if (!query || containSpecialChar(query)) {
-    return `/search/fail?q=${query}`
-  }
-  if (isChainTypeError(query)) {
-    return `/search/fail?type=${SearchFailType.CHAIN_ERROR}&q=${query}`
+export const getURLBySearchValue = async (query: string, loadResults: () => Promise<AggregateSearchResult[]>) => {
+  if (isValidBTCAddress(query)) return `/address/${query}`
+  const encoded = encodeURIComponent(query)
+  // Token names can start with ckb or ckt too. Only addresses include the bech32 separator.
+  if (/^ck[bt]1/.test(query) && isChainTypeError(query)) {
+    return `/search/fail?type=${SearchFailType.CHAIN_ERROR}&q=${encoded}`
   }
 
   try {
-    const data = await fetchAggregateSearchResult(addPrefixForHash(query))
-    return getURLByAggregateSearchResult(data[0])
+    const [first] = await loadResults()
+    const url = first && getURLByAggregateSearchResult(first)
+    if (url) return url
   } catch (error) {
     if (
-      isRequestError(error) &&
-      error.response?.data &&
-      error.response.status === 404 &&
-      (error.response.data as Response.Error[]).find(
-        (errorData: Response.Error) => errorData.code === HttpErrorCode.NOT_FOUND_ADDRESS,
-      )
+      isRequestError<Response.Error[]>(error) &&
+      error.response?.status === 404 &&
+      Array.isArray(error.response.data) &&
+      error.response.data.some(item => item.code === HttpErrorCode.NOT_FOUND_ADDRESS)
     ) {
-      return `/address/${query}`
+      return `/address/${encoded}`
     }
-
-    return `/search/fail?q=${query}`
   }
+  return `/search/fail?q=${encoded}`
 }

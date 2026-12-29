@@ -5,6 +5,7 @@ import { fetchPeerStatus } from '../api'
 import type { NodePeer } from '../types'
 import { renderMapGraph, renderMapWithMarker } from './util'
 import Quote from '../Quote'
+import GlobeLink from './GlobeLink'
 import styles from './index.module.scss'
 
 interface MapProps {
@@ -161,6 +162,7 @@ const Map = ({ data }: MapProps) => {
   return (
     <>
       <div className={styles.mapGraphCt}>
+        <GlobeLink />
         <div id="mapGraph" className={styles.mapGraph}>
           {renderPopup()}
         </div>
