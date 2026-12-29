@@ -1,5 +1,7 @@
 .stickyContainer {
   --nav-accent: #44e1b1;
+  --header-padding: 120px;
+  --header-gutter: max(var(--header-padding), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
   padding-top: env(safe-area-inset-top);
   position: sticky;
@@ -10,6 +12,18 @@
   background: #091419;
   color: #c2d0d4;
   box-shadow: inset 0 -1px rgb(194 225 230 / 12%);
+
+  @media (width <= 1440px) {
+    --header-padding: 100px;
+  }
+
+  @media (width <= 1200px) {
+    --header-padding: 45px;
+  }
+
+  @media (width <= 780px) {
+    --header-padding: 18px;
+  }
 
   :global([data-net='testnet']) & {
     --nav-accent: #c19aff;
@@ -28,10 +42,10 @@
 }
 
 .headerPanel {
-  width: calc(100% - 2 * var(--page-gutter));
-  max-width: 1320px;
+  width: 100%;
+  box-sizing: border-box;
   min-height: var(--navbar-height);
-  margin-inline: auto;
+  padding-inline: var(--header-gutter);
   display: flex;
   align-items: center;
   gap: clamp(16px, 2vw, 28px);
