@@ -447,6 +447,7 @@
 
   &:focus-within {
     border-color: var(--mint);
+    box-shadow: inset 0 0 0 1px var(--mint);
   }
 
   input {
@@ -456,11 +457,17 @@
     color: inherit;
     background: none;
     border: 0;
-    outline: none;
+
+    // The rounded form already indicates focus for the address field.
+    &:focus-visible {
+      outline: none;
+    }
   }
 
   button {
     display: flex;
+    flex: none;
+    white-space: nowrap;
     align-items: center;
     gap: 8px;
     padding: 10px 20px;
@@ -469,6 +476,11 @@
     background: var(--mint);
     color: #03251b;
     font-weight: 600;
+
+    &:focus-visible {
+      outline: 2px solid #03251b;
+      outline-offset: -4px;
+    }
 
     &:enabled:hover {
       background: #8ffbd4;
@@ -717,5 +729,11 @@
   .method {
     margin-top: 28px;
     padding-inline: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .search button svg {
+    display: none;
   }
 }
