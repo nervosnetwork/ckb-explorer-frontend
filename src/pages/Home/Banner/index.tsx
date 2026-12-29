@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
-import { ArrowUpRight, Network } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '../../../components/Link'
 import { NumberTicker } from '../../../components/ui/NumberTicker'
@@ -11,17 +11,6 @@ import { getKnowledgeSize } from './utils'
 import styles from './index.module.scss'
 
 const backupNodes = config.BACKUP_NODES.filter(Boolean)
-
-export function FiberLink() {
-  const { t } = useTranslation()
-  return (
-    <a className={styles.summary} href="https://www.fiber.world/" target="_blank" rel="noopener noreferrer">
-      <Network size={16} />
-      {t('navbar.fiber_network')}
-      <ArrowUpRight size={15} />
-    </a>
-  )
-}
 
 export default function Banner() {
   const { t } = useTranslation()

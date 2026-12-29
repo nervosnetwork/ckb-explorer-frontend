@@ -14,7 +14,7 @@ import { BlockCardItem, TransactionCardItem } from './TableCard'
 import Loading from '../../components/Loading/SmallLoading'
 import { useElementIntersecting, useIsMobile } from '../../hooks'
 import { useNodeLatestData } from '../../hooks/block'
-import Banner, { FiberLink } from './Banner'
+import Banner from './Banner'
 import { HalvingBanner } from './Banner/HalvingBanner'
 import Search from '../../components/Search'
 import styles from './index.module.scss'
@@ -67,7 +67,6 @@ const SearchHero = memo(({ showSummary }: { showSummary: boolean }) => {
           <div ref={ref} className={styles.search}>
             <Search hasButton hero />
           </div>
-          {!isMainnet() && <FiberLink />}
         </div>
         {showSummary && <Banner />}
       </div>

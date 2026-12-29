@@ -107,27 +107,6 @@ $backgroundColor: #232323;
   }
 }
 
-.summary {
-  display: flex;
-  width: fit-content;
-  margin-top: 16px;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: #b8c9cf;
-  font-weight: 400;
-  flex-wrap: wrap;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    margin-block: 0 16px;
-  }
-
-  svg,
-  &:hover {
-    color: var(--brand-light);
-  }
-}
-
 .knowledge {
   position: relative;
   display: inline-flex;
