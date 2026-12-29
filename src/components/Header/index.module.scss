@@ -72,6 +72,47 @@
   gap: 4px;
 }
 
+.iconButton {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 46px;
+  height: 54px;
+  padding-inline: 6px;
+  border-radius: 8px;
+  color: #c2d0d4;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'],
+  &[aria-current] {
+    background: rgb(255 255 255 / 8%);
+    color: var(--nav-accent);
+  }
+
+  @media (width >= 1024px) {
+    > svg {
+      height: 24px;
+      width: 20px;
+    }
+  }
+
+  @media (width < 1024px) {
+    min-width: 40px;
+    height: 40px;
+
+    > span {
+      display: none;
+    }
+  }
+}
+
 .menuButton {
   flex: none;
   display: grid;

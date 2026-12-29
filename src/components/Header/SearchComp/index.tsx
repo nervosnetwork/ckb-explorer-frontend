@@ -5,6 +5,7 @@ import { Search as SearchIcon } from 'lucide-react'
 import { useMediaQuery } from '../../../hooks'
 import Popover from '../../Popover'
 import Search from '../../Search'
+import headerStyles from '../index.module.scss'
 import styles from './index.module.scss'
 
 export const SearchComp = memo(({ inline = false }: { inline?: boolean }) => {
@@ -33,8 +34,9 @@ export const SearchComp = memo(({ inline = false }: { inline?: boolean }) => {
       showArrow={false}
       contentClassName={styles.searchPopover}
       trigger={
-        <button type="button" className={styles.searchButton} aria-label={t('search.search')}>
+        <button type="button" className={headerStyles.iconButton} aria-label={t('search.search')}>
           <SearchIcon size={18} />
+          <span>{t('search.search')}</span>
         </button>
       }
     >

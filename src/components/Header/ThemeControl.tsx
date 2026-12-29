@@ -3,6 +3,7 @@ import { Check, Monitor, Moon, Sun } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ThemeContext } from '../../theme'
 import Popover from '../Popover'
+import headerStyles from './index.module.scss'
 import styles from './ThemeControl.module.scss'
 
 const icons = { system: Monitor, light: Sun, dark: Moon }
@@ -22,8 +23,9 @@ export default function ThemeControl() {
       onOpenChange={setOpen}
       contentClassName={styles.menu}
       trigger={
-        <button className={styles.trigger} type="button" title={title} aria-label={title}>
+        <button className={headerStyles.iconButton} type="button" aria-label={title}>
           <Icon size={18} />
+          <span>{title}</span>
         </button>
       }
     >

@@ -1,13 +1,12 @@
 .headerMenuPanel {
   display: flex;
   align-items: stretch;
-  gap: clamp(10px, 5vw - 40px, 32px);
+  gap: clamp(2px, 4vw - 39px, 16px);
   min-height: var(--navbar-height);
   flex: none;
 }
 
-.item,
-.moreButton {
+.item {
   position: relative;
   display: flex;
   align-items: center;
@@ -37,42 +36,33 @@
 }
 
 .headerMenuPanel .item {
-  width: 44px;
+  flex-direction: column;
   justify-content: center;
+  min-width: clamp(48px, 4.5vw, 64px);
+  padding-inline: 6px;
+  gap: 4px;
+  font-size: clamp(12px, 1vw, 13px);
+  line-height: 16px;
+
+  > svg:first-child {
+    width: 23px;
+    height: 24px;
+  }
 
   .arrow {
     position: absolute;
-    right: -4px;
+    top: calc(50% - 15px);
+    left: calc(50% + 14px);
   }
 
   &[aria-current]::before {
     content: '';
     position: absolute;
-    inset: auto 10px 6px;
+    bottom: 2px;
+    width: 26px;
     height: 3px;
     border-radius: 2px;
     background: currentcolor;
-  }
-}
-
-.headerMenuPanel .item,
-.moreButton {
-  &:is(:hover, :focus-visible):not([aria-expanded='true'])::after {
-    content: attr(aria-label);
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    padding: 6px 12px;
-    border: 1px solid #35444a;
-    border-radius: 7px;
-    background: #102026;
-    color: #fff;
-    font-size: 13px;
-    line-height: 18px;
-    box-shadow: 0 4px 12px rgb(1 12 20 / 18%);
-    pointer-events: none;
   }
 }
 
@@ -83,20 +73,6 @@
 
 .item[aria-expanded='true'] .arrow {
   transform: none;
-}
-
-.moreButton {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  justify-content: center;
-  border-radius: 8px;
-
-  &:hover,
-  &[aria-expanded='true'],
-  &[aria-current] {
-    background: rgb(255 255 255 / 8%);
-  }
 }
 
 .submenu.submenu {

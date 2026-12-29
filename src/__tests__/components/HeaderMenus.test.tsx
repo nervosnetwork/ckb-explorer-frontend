@@ -90,14 +90,24 @@ it('also follows navigation in the mobile menu', async () => {
   expect(container.querySelector('a[aria-current]')?.getAttribute('href')).toBe('/zh/xudts')
 })
 
-it.each(['/charts', '/zh/charts'])('keeps localized names on icon-only desktop controls at %s', async path => {
+it.each(['/charts', '/zh/charts'])('shows localized desktop labels alongside their icons at %s', async path => {
   await renderMenus(path)
-  const charts = i18n.t('navbar.charts')
-  const tokens = i18n.t('navbar.tokens')
-  expect(screen.getByRole('link', { name: charts }).querySelector('svg')).not.toBeNull()
-  expect(screen.getByRole('button', { name: tokens }).querySelector('svg')).not.toBeNull()
-  expect(screen.queryByText(charts)).toBeNull()
-  expect(screen.queryByText(tokens)).toBeNull()
+  const labels = [
+    ['link', 'navbar.home'],
+    ['link', 'navbar.nervos_dao'],
+    ['link', 'navbar.charts'],
+    ['button', 'navbar.tokens'],
+    ['link', 'navbar.rgbpp'],
+    ['link', 'navbar.fee_rate'],
+    ['link', 'navbar.nodes_map'],
+    ['button', 'navbar.more'],
+  ]
+  for (const [role, key] of labels) {
+    const name = i18n.t(key)
+    const control = screen.getByRole(role, { name })
+    expect(control.querySelector('svg')).not.toBeNull()
+    expect(control.textContent).toContain(name)
+  }
 })
 
 it('offers native buttons for the desktop menus and settings', async () => {

@@ -36,23 +36,6 @@
   }
 }
 
-.searchButton {
-  color: #c2d0d4;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  cursor: pointer;
-
-  &:hover,
-  &[aria-expanded='true'] {
-    background: rgb(255 255 255 / 8%);
-    color: #fff;
-  }
-}
-
 .searchPopover.searchPopover {
   margin-top: 10px;
   width: min(520px, 100vw - 36px);

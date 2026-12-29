@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Ellipsis, Languages, Server, Wrench } from 'lucide-react'
 import { Link } from '../../Link'
 import { MobileMenuItem } from './MobileMenuItem'
+import headerStyles from '../index.module.scss'
 import styles from './index.module.scss'
 import { LanguageModal } from '../LanguageComp/LanguageModal'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
@@ -240,11 +241,12 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
           trigger={
             <button
               type="button"
-              className={styles.moreButton}
+              className={headerStyles.iconButton}
               aria-label={t('navbar.more')}
               aria-current={toolsCurrent && 'location'}
             >
               <Ellipsis size={21} />
+              <span>{t('navbar.more')}</span>
             </button>
           }
         >
@@ -268,7 +270,7 @@ export default memo(({ isMobile }: { isMobile: boolean }) => {
         const content = (
           <>
             {menu.icon}
-            {isMobile && menu.name}
+            {menu.name}
             {menu.attrs?.includes('new') && <NewBadge />}
           </>
         )
