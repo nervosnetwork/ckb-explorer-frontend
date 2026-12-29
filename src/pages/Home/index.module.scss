@@ -13,7 +13,7 @@
 .intro {
   position: relative;
   z-index: 3;
-  width: min(62%, 740px);
+  width: 100%;
 
   h1 {
     color: #f6fafa;
@@ -29,7 +29,7 @@
   pointer-events: none;
   overflow: hidden;
   position: absolute;
-  inset: 0 calc(-1 * clamp(18px, 4vw, 64px)) 0 48%;
+  inset: 0 0 0 calc(-1 * clamp(18px, 4vw, 64px));
   color: var(--brand-light);
   mask-image: linear-gradient(90deg, transparent, #000 32%, #000 80%, transparent);
 
@@ -44,17 +44,24 @@
 }
 
 @media (width > variables.$mobileBreakPoint) {
+  .hero > div {
+    display: grid;
+    grid-template-columns: 1fr min(62%, 740px);
+    align-items: center;
+  }
+
+  .intro {
+    grid-area: 1 / 2;
+  }
+
+  .art {
+    grid-column: 1 / 2;
+  }
+
   .hero[data-knowledge='true'] {
     > div {
-      display: grid;
-      grid-template-columns: min(62%, 740px) 1fr;
-      align-items: center;
       min-height: 280px;
       padding-block: 30px 64px;
-    }
-
-    .intro {
-      width: 100%;
     }
 
     .search {
@@ -62,8 +69,6 @@
     }
 
     .art {
-      grid-column: 2;
-
       // The center cell sits 32 units right of the midpoint of the 640 × 300 SVG.
       inset: -6px 0 auto -36px;
       height: 174px;
@@ -209,14 +214,6 @@
 }
 
 @media (width <= 1100px) {
-  .intro {
-    width: 69%;
-  }
-
-  .art {
-    left: 55%;
-  }
-
   .metric {
     padding-inline: 15px;
 
@@ -251,13 +248,9 @@
     padding-block: 31px 52px;
   }
 
-  .intro {
-    width: 100%;
-
-    h1 {
-      font-size: 30px;
-      margin-bottom: 18px;
-    }
+  .intro h1 {
+    font-size: 30px;
+    margin-bottom: 18px;
   }
 
   .art {
