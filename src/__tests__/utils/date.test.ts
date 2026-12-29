@@ -70,3 +70,14 @@ describe('Date methods tests', () => {
     expect(getCurrentYear()).toBe(2020)
   })
 })
+
+  it('carries rounded seconds into the next minute', async () => {
+    expect(parseTime(119500)).toBe('2 m 0 s')
+    expect(parseTime(120000)).toBe('2 m 0 s')
+    expect(parseTime(119000)).toBe('1 m 59 s')
+    expect(parseTime(61000)).toBe('1 m 1 s')
+    expect(parseTime(3600000)).toBe('1 h 0 m 0 s')
+    expect(parseTime(3659000)).toBe('1 h 0 m 59 s')
+    expect(parseTime(7200000)).toBe('2 h 0 m 0 s')
+    expect(parseTime(12233)).toBe('12.23 s')
+  })
