@@ -4,18 +4,6 @@ import '../../utils/i18n'
 import ThemeControl from '../../components/Header/ThemeControl'
 import { ThemeContext, useThemeSettings } from '../../theme'
 
-jest.mock(
-  '../../components/Popover',
-  () =>
-    ({ trigger, children }: React.PropsWithChildren<{ trigger: React.ReactNode }>) =>
-      (
-        <>
-          {trigger}
-          {children}
-        </>
-      ),
-)
-
 function Picker() {
   const theme = useThemeSettings()
   return (

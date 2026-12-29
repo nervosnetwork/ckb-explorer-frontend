@@ -6,6 +6,7 @@ import { Link } from '../../Link'
 import { MobileMenuItem } from './MobileMenuItem'
 import headerStyles from '../index.module.scss'
 import styles from './index.module.scss'
+import ThemeControl from '../ThemeControl'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
 import { IS_MAINNET } from '../../../constants/common'
@@ -202,6 +203,19 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
         <Wrench size={17} />
         {tools.name}
       </Link>
+      <button
+        type="button"
+        className={styles.link}
+        onClick={() => {
+          setOpen(false)
+          setNodeOpen(true)
+        }}
+      >
+        <Server size={17} />
+        {t('navbar.node')}
+        {isActivated && <span className={styles.nodeStatus} />}
+      </button>
+      <ThemeControl />
       <Link
         className={styles.link}
         to={`${removeI18nPrefix(pathname) || '/'}${search}${hash}`}
@@ -215,18 +229,6 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
           {t(`navbar.language_${targetLanguage}`)}
         </span>
       </Link>
-      <button
-        type="button"
-        className={styles.link}
-        onClick={() => {
-          setOpen(false)
-          setNodeOpen(true)
-        }}
-      >
-        <Server size={17} />
-        {t('navbar.node')}
-        {isActivated && <span className={styles.nodeStatus} />}
-      </button>
     </>
   )
 
@@ -237,6 +239,7 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
       ) : (
         <Popover
           forceClick
+          align="end"
           onOpenChange={setOpen}
           open={open}
           showArrow={false}

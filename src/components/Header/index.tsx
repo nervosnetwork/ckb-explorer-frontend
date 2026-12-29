@@ -11,7 +11,6 @@ import styles from './index.module.scss'
 import MaintainAlert from './MaintainAlert'
 import NodeAlert from './CKBNodeComp/NodeAlert'
 import Sheet from './Sheet'
-import ThemeControl from './ThemeControl'
 import { createGlobalState, useGlobalState } from '../../utils/state'
 import MobileMenu from './MobileMenu'
 import { useCKBNode } from '../../hooks/useCKBNode'
@@ -63,7 +62,6 @@ export default function Header() {
         <div className={styles.actions}>
           {(defaultSearchBarVisible || isShowSearchBar) && !menuOpen && <SearchComp />}
           <BlockchainComp />
-          <ThemeControl />
           {isMobile ? (
             <button
               className={styles.menuButton}

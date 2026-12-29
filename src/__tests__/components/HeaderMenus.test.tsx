@@ -116,6 +116,20 @@ it('offers native buttons for the desktop menus and settings', async () => {
   }
 })
 
+it.each([false, true])(
+  'places the inline theme picker above language at the end of More (mobile: %s)',
+  async isMobile => {
+    await renderMenus('/', isMobile)
+    const picker = screen.getByRole('group', { name: 'Appearance' })
+    const language = screen.getByRole('link', { name: 'Language 中文' })
+    expect(picker.previousElementSibling).toBe(screen.getByRole('button', { name: 'Node' }))
+    expect(picker.nextElementSibling).toBe(language)
+    expect(language.nextElementSibling).toBeNull()
+    expect(screen.getByRole('button', { name: 'System' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.queryByRole('button', { name: 'Appearance' })).toBeNull()
+  },
+)
+
 it('switches languages directly from the mobile menu and updates the tools link', async () => {
   await renderMenus('/zh/', true)
   const tools = screen.getByRole('link', { name: '工具箱' })
