@@ -35,10 +35,6 @@
   display: flex;
   align-items: center;
   gap: clamp(16px, 2vw, 28px);
-
-  @media (width < 430px) {
-    gap: 4px;
-  }
 }
 
 .headerLogoPanel {
@@ -74,10 +70,6 @@
   display: flex;
   align-items: center;
   gap: 4px;
-
-  @media (width < 430px) {
-    gap: 0;
-  }
 }
 
 .iconButton {
@@ -115,8 +107,7 @@
     min-width: 40px;
     height: 40px;
 
-    > span,
-    .languageIcon {
+    > span {
       display: none;
     }
   }

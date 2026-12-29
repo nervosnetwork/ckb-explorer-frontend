@@ -12,7 +12,6 @@ import MaintainAlert from './MaintainAlert'
 import NodeAlert from './CKBNodeComp/NodeAlert'
 import Sheet from './Sheet'
 import ThemeControl from './ThemeControl'
-import LanguageSwitch from './LanguageComp'
 import { createGlobalState, useGlobalState } from '../../utils/state'
 import MobileMenu from './MobileMenu'
 import { useCKBNode } from '../../hooks/useCKBNode'
@@ -64,7 +63,6 @@ export default function Header() {
         <div className={styles.actions}>
           {(defaultSearchBarVisible || isShowSearchBar) && !menuOpen && <SearchComp />}
           <BlockchainComp />
-          <LanguageSwitch />
           <ThemeControl />
           {isMobile ? (
             <button

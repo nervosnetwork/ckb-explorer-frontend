@@ -1,7 +1,7 @@
 import { memo, ReactElement, useState } from 'react'
 import { matchPath, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Ellipsis, Server, Wrench } from 'lucide-react'
+import { Ellipsis, Languages, Server, Wrench } from 'lucide-react'
 import { Link } from '../../Link'
 import { MobileMenuItem } from './MobileMenuItem'
 import headerStyles from '../index.module.scss'
@@ -10,7 +10,7 @@ import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
 import { IS_MAINNET } from '../../../constants/common'
 import { useCKBNode } from '../../../hooks/useCKBNode'
-import { removeI18nPrefix } from '../../../utils/i18n'
+import { removeI18nPrefix, useCurrentLanguage } from '../../../utils/i18n'
 import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
@@ -190,6 +190,8 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
   const current = useMenuAriaCurrent()
   const tools = { type: LinkType.Inner, name: t('footer.tools'), url: '/tools/address-conversion', aliases: ['/tools'] }
   const toolsCurrent = current(tools)
+  const { pathname, search, hash } = useLocation()
+  const targetLanguage = useCurrentLanguage() === 'zh' ? 'en' : 'zh'
   const { isActivated } = useCKBNode()
   const [open, setOpen] = useState(false)
   const [nodeOpen, setNodeOpen] = useState(false)
@@ -199,6 +201,19 @@ export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
       <Link className={styles.link} to={tools.url} aria-current={toolsCurrent} onClick={() => setOpen(false)}>
         <Wrench size={17} />
         {tools.name}
+      </Link>
+      <Link
+        className={styles.link}
+        to={`${removeI18nPrefix(pathname) || '/'}${search}${hash}`}
+        lng={targetLanguage}
+        hrefLang={targetLanguage}
+        onClick={() => setOpen(false)}
+      >
+        <Languages size={17} aria-hidden="true" />
+        {t('navbar.language')}
+        <span className={styles.languageTarget} lang={targetLanguage}>
+          {t(`navbar.language_${targetLanguage}`)}
+        </span>
       </Link>
       <button
         type="button"
