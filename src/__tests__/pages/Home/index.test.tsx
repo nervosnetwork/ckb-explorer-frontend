@@ -28,7 +28,7 @@ jest.mock('../../../services/ExplorerService', () => ({
 }))
 jest.mock('../../../components/Header', () => ({ useShowSearchBarInHeader: jest.fn() }))
 jest.mock('../../../components/Search', () => () => null)
-jest.mock('../../../pages/Home/Banner', () => () => null)
+jest.mock('../../../pages/Home/Banner', () => ({ __esModule: true, default: () => null, FiberLink: () => null }))
 jest.mock('../../../pages/Home/Banner/HalvingBanner', () => ({ HalvingBanner: () => null }))
 jest.mock('../../../pages/Home/TableCard', () => ({
   BlockCardItem: () => <div>Block row</div>,

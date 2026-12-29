@@ -26,6 +26,7 @@
 }
 
 .art {
+  pointer-events: none;
   overflow: hidden;
   position: absolute;
   inset: 0 calc(-1 * clamp(18px, 4vw, 64px)) 0 48%;
@@ -40,6 +41,35 @@
 
 .search {
   margin-bottom: 16px;
+}
+
+@media (width > variables.$mobileBreakPoint) {
+  .hero[data-knowledge='true'] {
+    > div {
+      display: grid;
+      grid-template-columns: min(62%, 740px) 1fr;
+      align-items: center;
+      min-height: 280px;
+      padding-block: 30px 64px;
+    }
+
+    .intro {
+      width: 100%;
+    }
+
+    .search {
+      margin-bottom: 0;
+    }
+
+    .art {
+      grid-column: 2;
+
+      // The center cell sits 32 units right of the midpoint of the 640 × 300 SVG.
+      inset: -6px 0 auto -36px;
+      height: 174px;
+      mask-image: radial-gradient(ellipse 52% 58% at 50% 43%, black 48%, transparent 96%);
+    }
+  }
 }
 
 .dashboard {

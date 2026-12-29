@@ -14,7 +14,7 @@ import { BlockCardItem, TransactionCardItem } from './TableCard'
 import Loading from '../../components/Loading/SmallLoading'
 import { useElementIntersecting, useIsMobile } from '../../hooks'
 import { useNodeLatestData } from '../../hooks/block'
-import Banner from './Banner'
+import Banner, { FiberLink } from './Banner'
 import { HalvingBanner } from './Banner/HalvingBanner'
 import Search from '../../components/Search'
 import styles from './index.module.scss'
@@ -57,7 +57,7 @@ const SearchHero = memo(({ showSummary }: { showSummary: boolean }) => {
   const visible = useElementIntersecting(ref, headerOffset, true)
   useShowSearchBarInHeader(!visible)
   return (
-    <div className={styles.hero}>
+    <div className={styles.hero} data-knowledge={showSummary}>
       <div className="container">
         <div className={styles.art}>
           <NetworkArt />
@@ -67,8 +67,9 @@ const SearchHero = memo(({ showSummary }: { showSummary: boolean }) => {
           <div ref={ref} className={styles.search}>
             <Search hasButton hero />
           </div>
-          {showSummary && <Banner />}
+          {!isMainnet() && <FiberLink />}
         </div>
+        {showSummary && <Banner />}
       </div>
     </div>
   )

@@ -108,7 +108,9 @@ $backgroundColor: #232323;
 }
 
 .summary {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  margin-top: 16px;
   align-items: center;
   gap: 8px;
   font-size: 13px;
@@ -116,14 +118,74 @@ $backgroundColor: #232323;
   font-weight: 400;
   flex-wrap: wrap;
 
-  strong {
-    color: #f6fffd;
-    font-weight: 500;
+  @media (width <= variables.$mobileBreakPoint) {
+    margin-block: 0 16px;
   }
 
   svg,
-  &:hover strong,
   &:hover {
     color: var(--brand-light);
+  }
+}
+
+.knowledge {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  place-self: end center;
+  color: #c4d6d9;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 6px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  svg,
+  small,
+  &:hover {
+    color: var(--brand-light);
+  }
+
+  strong {
+    color: #f6fffd;
+    font-size: clamp(28px, 2.7vw, 38px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  time {
+    color: #a3b7bf;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  small {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+
+  &:focus-visible {
+    outline-color: var(--brand-light);
+    outline-offset: 5px;
+  }
+
+  @media (width <= variables.$mobileBreakPoint) {
+    align-items: flex-start;
+    font-size: 13px;
+    gap: 2px;
+
+    strong {
+      font-size: 24px;
+    }
   }
 }
