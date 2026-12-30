@@ -26,12 +26,12 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
     if (isFetching && !aggregateSearchResults) {
       return (
         <div className="flex justify-center items-center py-4 text-lg w-full">
-          <Loader2 className="animate-spin text-gray-300" />
+          <Loader2 className="animate-spin text-ink-muted" />
         </div>
       )
     }
     if (aggregateSearchResults && aggregateSearchResults.length === 0 && !!searchValue) {
-      return <div className="px-3 py-4 text-sm w-full text-gray-400 text-center">{t('search.no_search_result')}</div>
+      return <div className="px-3 py-4 text-sm w-full text-ink-muted text-center">{t('search.no_search_result')}</div>
     }
     // KBar captures Enter globally when mounted. Let the input submit while suggestions are pending.
     if (!aggregateSearchResults?.length) return null
@@ -58,7 +58,7 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
           .flat()}
         onRender={({ item, active }) => {
           return typeof item === 'string' ? (
-            <div className="px-3 py-2 uppercase text-sm text-gray-500 font-bold">{item}</div>
+            <div className="px-3 py-2 uppercase text-sm text-ink-muted font-bold">{item}</div>
           ) : (
             <ResultItem result={item as unknown as AggregateSearchResult} active={active} keyword={keyword} />
           )
@@ -71,7 +71,7 @@ const KBarContent: FC<{ setOpenCount: Dispatch<SetStateAction<number>> }> = ({ s
     <KBarProvider options={{ enableHistory: false, callbacks: { onClose: close } }}>
       <KBarPortal container={document.body}>
         <KBarPositioner className="z-1">
-          <KBarAnimator className="max-w-[600px] w-full bg-white text-foreground rounded-lg overflow-hidden shadow-lg">
+          <KBarAnimator className="max-w-[600px] w-full bg-surface text-foreground rounded-lg overflow-hidden shadow-lg">
             <KBarSearch
               className="px-3 py-4 text-lg w-full"
               {...inputProps}

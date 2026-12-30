@@ -805,7 +805,7 @@ export default ({
         </div>
 
         <div className={styles.transactionDetailCellInfo}>
-          <TransactionCellInfo cell={cell}>Cell Info</TransactionCellInfo>
+          <TransactionCellInfo cell={cell}>{t('cell.cell_info')}</TransactionCellInfo>
         </div>
       </div>
     </div>

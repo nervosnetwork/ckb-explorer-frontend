@@ -43,7 +43,7 @@
         }
 
         path {
-          stroke: #999;
+          stroke: var(--ink-muted);
         }
       }
     }
@@ -95,7 +95,7 @@
 .cellTransactionsRoot {
   box-sizing: content-box;
   margin-top: 4px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--line);
   padding: 20px 0;
 }
 

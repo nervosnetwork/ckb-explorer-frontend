@@ -70,17 +70,18 @@ export const getCurrentYear = () => new Date().getFullYear()
 export const parseTime = (millisecond: number) => {
   let second = millisecond / 1000
   let minute = second / 60
-  const hour = second / 3600
-
-  if (hour >= 1) {
-    minute %= 60
-    second %= 60
-    return `${Math.floor(hour)} h ${Math.floor(minute)} m ${second.toFixed(0)} s`
-  }
 
   if (minute >= 1) {
+    second = Number(second.toFixed(0))
+    const hour = Math.floor(second / 3600)
+    minute = Math.floor((second % 3600) / 60)
     second %= 60
-    return `${Math.floor(minute)} m ${second.toFixed(0)} s`
+
+    if (hour >= 1) {
+      return `${hour} h ${minute} m ${second.toFixed(0)} s`
+    }
+
+    return `${minute} m ${second.toFixed(0)} s`
   }
   return `${second.toFixed(2)} s`
 }

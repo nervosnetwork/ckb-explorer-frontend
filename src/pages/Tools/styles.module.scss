@@ -20,6 +20,27 @@
 .toolsMain {
   display: block;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (width <= variables.$mobileBreakPoint) {
+    input,
+    textarea,
+    select {
+      min-width: 0;
+      max-width: 100%;
+      font-size: 16px;
+    }
+
+    [role='radiogroup'] {
+      flex-wrap: wrap;
+    }
+  }
 
   @media (width > variables.$mobileBreakPoint) {
     flex: 0 0 75%;
@@ -55,15 +76,16 @@
 .submenu {
   padding: 4px 12px;
   border-radius: 4px;
-  background: #fff;
-  color: #333;
+  background: var(--surface);
+  color: var(--ink);
   box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
 
   .link {
     display: block;
     padding: 12px 0;
-    border-top: 1px solid #e5e5e5;
-    line-height: 1;
+    min-height: 44px;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
 
     &:first-child {
       border-top: 0;
@@ -73,10 +95,10 @@
 
 .menuButton {
   border-radius: 6px;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
   padding: 16px;
-  background-color: #fff;
-  color: #000;
+  background-color: var(--surface);
+  color: var(--ink);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -92,11 +114,11 @@
 .panel {
   width: 100%;
   border-radius: 6px;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
   margin-top: 5px;
   padding: 16px;
-  background-color: #fff;
-  color: #000;
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 .panelTitle {

@@ -86,7 +86,7 @@ it.each<[string, number | undefined, string]>([
   tip.mockReturnValue({ data, isError: false })
   ;(api.fetchTransactionByHash as jest.Mock).mockResolvedValueOnce({ ...transaction, txStatus })
   openPage('/transaction/0x123')
-  await screen.findByText(expected)
+  await screen.findByText(expected, { selector: '[data-status]' })
   if (data == null) expect(screen.queryByText('0 Confirmation')).toBeNull()
 })
 

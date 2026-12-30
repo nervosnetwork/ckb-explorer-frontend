@@ -13,16 +13,27 @@
     gap: 64px;
     padding: 0 32px;
     overflow: auto;
-    background: #fff;
+    background: var(--surface);
     border-radius: 4px 4px 0 0;
     box-shadow: 0 4px 4px rgb(16 16 16 / 5%);
+
+    @media (width <= variables.$mobileBreakPoint) {
+      gap: 20px;
+      padding: 0 16px;
+      overscroll-behavior-inline: contain;
+    }
 
     .tab {
       position: relative;
       line-height: 56px;
       white-space: nowrap;
       font-size: 18px;
-      color: #000;
+      color: var(--ink);
+
+      @media (width <= variables.$mobileBreakPoint) {
+        line-height: 48px;
+        font-size: 14px;
+      }
 
       &.active {
         font-weight: bold;
@@ -44,12 +55,16 @@
 }
 
 .table {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+
   .headerRow,
   .row {
+    min-width: 760px;
     display: flex;
     align-items: center;
     font-size: 16px;
-    color: #333;
+    color: var(--ink);
   }
 
   .headerRow {
@@ -58,7 +73,7 @@
 
   .row {
     min-height: 64px;
-    border-top: 1px solid #e5e5e5;
+    border-top: 1px solid var(--line);
   }
 
   .cell {
@@ -77,16 +92,6 @@
   }
 }
 
-.transactionCardHeader {
-  background: white;
-  display: flex;
-  border-radius: 0 0 6px 6px;
-  padding: 5px 20px;
-  margin-top: 1px;
-  margin-bottom: 10px;
-  flex-flow: row wrap;
-}
-
 .transactionCardGroup {
   margin-top: 10px;
 }
@@ -99,8 +104,8 @@
 
 .transactionTable {
   margin-top: 4px;
-  padding: 0 40px;
-  background: #fff;
+  padding: 0 clamp(16px, 3vw, 40px);
+  background: var(--surface);
   box-shadow: 0 4px 4px rgb(16 16 16 / 5%);
 
   .colHash {

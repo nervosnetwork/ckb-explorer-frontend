@@ -24,19 +24,19 @@
 
 .depositorRankPanel {
   width: 100%;
-  background: white;
+  background: var(--surface);
   padding: 20px 40px;
   margin-top: 4px;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
 }
 
 .depositorFooterPanel {
   width: 100%;
-  background: white;
+  background: var(--surface);
   padding: 8px 40px;
   display: flex;
   margin-top: 4px;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
   border-radius: 0 0 6px 6px;
 }
 
@@ -73,7 +73,7 @@
 }
 
 .depositorSeparate {
-  background: #e2e2e2;
+  background: var(--line);
   height: 1px;
   width: 100%;
   margin-bottom: 10px;

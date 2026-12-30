@@ -1,15 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import { IOType } from '../../../constants/common'
 import TransactionCell from '../TransactionCell'
-import { ReactComponent as DeprecatedAddrOn } from './deprecated_addr_on.svg'
-import { ReactComponent as DeprecatedAddrOff } from './deprecated_addr_off.svg'
-import { ReactComponent as Warning } from './warning.svg'
 import styles from './styles.module.scss'
 import { Cell } from '../../../models/Cell'
 import { useIsDeprecatedAddressesDisplayed } from './useIsDeprecatedAddressesDisplayed'
 import { TransactionCellList } from './TransactionCellList'
-import Tooltip from '../../../components/Tooltip'
 
 export default ({
   total,
@@ -32,33 +27,12 @@ export default ({
 
   const [isDeprecatedAddressesDisplayed, addrFormatToggleURL] = useIsDeprecatedAddressesDisplayed()
 
-  const cellTitle = (() => {
-    const title = inputs ? t('transaction.input') : t('transaction.output')
-    return (
-      <div className={styles.cellListTitle}>
-        {`${title} (${total ?? '-'})`}
-        <Tooltip
-          trigger={
-            <Link className={styles.newAddrToggle} to={addrFormatToggleURL} role="presentation">
-              {!isDeprecatedAddressesDisplayed ? <DeprecatedAddrOff /> : <DeprecatedAddrOn />}
-            </Link>
-          }
-          placement="top"
-        >
-          {t(`address.view-deprecated-address`)}
-        </Tooltip>
-        {!isDeprecatedAddressesDisplayed ? null : (
-          <Tooltip trigger={<Warning />} placement="top">
-            {t('address.displaying-deprecated-address')}
-          </Tooltip>
-        )}
-      </div>
-    )
-  })()
-
   return (
     <TransactionCellList
-      title={cellTitle}
+      isInput={Boolean(inputs)}
+      count={total}
+      deprecated={isDeprecatedAddressesDisplayed}
+      toggleUrl={addrFormatToggleURL}
       extra={
         <>
           <div>{isCellbaseInput ? t('transaction.reward_info') : t('transaction.detail')}</div>

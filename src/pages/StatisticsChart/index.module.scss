@@ -12,13 +12,13 @@
 .chartsTitle {
   font-size: 24px;
   font-weight: 600;
-  color: #000;
+  color: var(--ink);
 }
 
 .chartsPanel {
   margin: 20px 0;
   padding: 20px;
-  background: white;
+  background: var(--surface);
   border-radius: 6px;
   box-shadow: 2px 2px 6px 0 rgb(0 0 0 / 12%);
 
@@ -29,27 +29,24 @@
   :global(.chartsCategoryTitle) {
     font-size: 20px;
     font-weight: 600;
-    color: #000;
-    margin-left: 10px;
+    color: var(--ink);
   }
 
   :global(.chartsCategoryPanel) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    margin: 0 3px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin-top: 16px;
   }
 }
 
 .chartCardPanel {
-  width: 280px;
-  height: 220px;
-  background: white;
-  margin: 20px 7px;
+  min-width: 0;
+  background: var(--surface);
   cursor: pointer;
 
-  @media (max-width: variables.$mobileBreakPoint) {
-    width: 100%;
+  > a {
+    display: block;
   }
 
   :global(.echarts-for-react) {
@@ -61,24 +58,25 @@
   :global(.chartCardTitlePenal) {
     display: flex;
     align-items: center;
-    padding-left: 12px;
-    background: #f8f9fa;
+    padding: 8px 12px;
+    gap: 8px;
+    background: var(--surface-muted);
     border-radius: 6px 6px 0 0;
-    border: 1px solid #e2e2e2;
+    border: 1px solid var(--line);
     border-width: 1px 1px 0;
-    height: 40px;
+    min-height: 40px;
 
     > img {
       width: 16px;
       height: 16px;
-      margin-left: 10px;
+      flex-shrink: 0;
     }
   }
 
   :global(.chartCardTitle) {
-    height: 40px;
-    line-height: 40px;
-    color: #000;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    color: var(--ink);
     font-size: 14px;
     font-weight: 600;
   }
@@ -87,6 +85,6 @@
     min-height: 202px;
     border-radius: 0 0 6px 6px;
     box-shadow: 2px 2px 10px 0 rgb(43 43 43 / 5%);
-    border: 1px solid #e2e2e2;
+    border: 1px solid var(--line);
   }
 }

@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js'
 import { useMemo, useState } from 'react'
 import { EChartsOption } from 'echarts'
-import type { TopLevelFormatterParams, YAXisOption } from 'echarts/types/dist/shared'
+import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
 import dayjs from 'dayjs'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
@@ -396,8 +396,8 @@ export const LastNDaysTransactionFeeRateChart = ({
               ...textStyleInChart,
               color: colors[0],
               margin: 2,
-              formatter: (value: string) => handleAxis(new BigNumber(value)),
-            } as YAXisOption['axisLabel'],
+              formatter: (value: number) => handleAxis(new BigNumber(value)),
+            },
             axisLine: {
               lineStyle: {
                 color: colors[0],

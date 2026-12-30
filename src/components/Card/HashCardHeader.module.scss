@@ -20,7 +20,7 @@
     .title {
       font-size: 24px;
       font-weight: 600;
-      color: #000;
+      color: var(--ink);
       white-space: nowrap;
 
       @media (width <= variables.$mobileBreakPoint) {
@@ -31,7 +31,7 @@
     .hash {
       min-width: 0;
       font-size: 18px;
-      color: #000;
+      color: var(--ink);
 
       @media (width <= variables.$mobileBreakPoint) {
         transform: translateY(2px);
@@ -56,7 +56,7 @@
       align-items: center;
       gap: 16px;
       margin-left: 32px;
-      color: #999;
+      color: var(--ink-muted);
 
       @media (width <= variables.$mobileBreakPoint) {
         gap: 12px;

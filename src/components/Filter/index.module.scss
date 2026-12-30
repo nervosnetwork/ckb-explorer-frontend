@@ -70,16 +70,16 @@
   background: rgb(255 255 255 / 0%);
   opacity: 1;
   border: 0 solid white;
-  color: #666;
+  color: var(--ink-soft);
   border-radius: 4px;
-  background-color: #f4f4f4;
+  background-color: var(--surface-muted);
 
   &.showReset {
     width: 530px;
   }
 
   &:focus {
-    color: #666;
+    color: var(--ink-soft);
     outline: none;
   }
 
@@ -114,8 +114,8 @@
 }
 
 .resetButtonPanel {
-  background: #f4f4f4;
-  color: #000;
+  background: var(--surface-muted);
+  color: var(--ink);
   border-radius: 2px;
   font-size: 12px;
   width: 55px;
@@ -124,7 +124,7 @@
   cursor: pointer;
 
   &:hover {
-    background: #ddd;
+    background: var(--line);
   }
 
   @media (max-width: variables.$mobileBreakPoint) {

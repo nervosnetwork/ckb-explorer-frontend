@@ -274,7 +274,7 @@ export const apiFetcher = {
       .then(res => toCamelcase<ChartItem.ContractResourceDistributed[]>(res.data)),
 
   fetchStatisticKnowledgeSize: () =>
-    v1GetUnwrappedList<ChartItem.KnowledgeSize>(`/daily_statistics/knowledge_size`).then(res =>
+    v1GetUnwrappedList<ChartItem.KnowledgeSize>(`daily_statistics/knowledge_size`).then(res =>
       res.map(i => ({ ...i, knowledgeSize: +shannonToCkb(i.knowledgeSize) })),
     ),
 

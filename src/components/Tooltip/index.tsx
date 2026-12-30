@@ -7,6 +7,7 @@ export interface TooltipProps {
   children: React.ReactNode
   trigger: React.ReactNode
   placement?: 'top' | 'bottom' | 'left' | 'right'
+  align?: 'start' | 'center' | 'end'
   open?: boolean
   onOpenChange?: (open: boolean) => void
   contentStyle?: React.CSSProperties
@@ -20,6 +21,7 @@ const Tooltip: FC<TooltipProps> = ({
   children,
   trigger,
   placement = 'top',
+  align,
   open,
   onOpenChange,
   contentStyle,
@@ -41,6 +43,7 @@ const Tooltip: FC<TooltipProps> = ({
         <Portal container={portalContainer}>
           <Content
             side={placement}
+            align={align}
             style={contentStyle}
             className={classNames(styles.content, contentClassName, { [styles.popover]: isPopover })}
           >
