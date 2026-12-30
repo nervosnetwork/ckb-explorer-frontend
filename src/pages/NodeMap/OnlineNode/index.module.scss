@@ -1,0 +1,35 @@
+.onlineNode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 90px;
+  background: linear-gradient(270.38deg, #0ff082 9.68%, #00aefc 97.16%), #fff;
+  border-radius: 16px;
+  margin: 20px 0;
+  color: #131417;
+
+  h1,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    color: #131417;
+  }
+}
+
+.onlineNodeLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #045647;
+}
+
+.helpIcon {
+  width: 18px;
+  height: 18px;
+  fill: #045647;
+  cursor: pointer;
+}

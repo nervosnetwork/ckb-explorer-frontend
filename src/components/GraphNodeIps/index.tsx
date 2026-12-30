@@ -1,8 +1,12 @@
+import { lazy, Suspense } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { explorerService } from '../../services/ExplorerService'
 import { fetchIpsInfo } from '../../services/UtilityService'
 import { getIpFromP2pAddr } from '../../utils/fiber'
-import NodesMap, { isValidIpPoint, type IpPoint } from './NodesMap'
+import { isValidIpPoint, type IpPoint } from './point'
+import styles from './index.module.scss'
+
+const NodesMap = lazy(() => import('./NodesMap'))
 
 const GraphNodeIps = () => {
   const { data: nodes } = useQuery({
@@ -44,7 +48,13 @@ const GraphNodeIps = () => {
       })
       .flat() ?? []
 
-  return <NodesMap ips={list} />
+  const placeholder = <div className={styles.container} />
+  if (!list.length) return placeholder
+  return (
+    <Suspense fallback={placeholder}>
+      <NodesMap ips={list} />
+    </Suspense>
+  )
 }
 
 export default GraphNodeIps

@@ -1,4 +1,4 @@
-import { BehaviorSubject, Subscription, map, switchMap, timer, catchError, of } from 'rxjs'
+import { BehaviorSubject, EMPTY, Subscription, catchError, defer, exhaustMap, timeout, timer } from 'rxjs'
 import {
   BLOCKCHAIN_ALERT_POLLING_TIME,
   BLOCK_POLLING_TIME,
@@ -8,7 +8,7 @@ import { APIReturn, apiFetcher } from './fetcher'
 import { networkErrMsgs$ } from './requester'
 import { CacheService, cacheService } from '../CacheService'
 
-const initStatistics: APIReturn<'fetchStatistics'> = {
+export const initStatistics: APIReturn<'fetchStatistics'> = {
   tipBlockNumber: '0',
   averageBlockTime: '0',
   currentEpochDifficulty: '0',
@@ -24,19 +24,41 @@ const initStatistics: APIReturn<'fetchStatistics'> = {
   reorgStartedAt: null,
 }
 
+interface PollState<T> {
+  data?: T
+  isError: boolean
+}
+
+// Catch each request inside the timer so a failed refresh never terminates the subscription.
+// Let slow responses finish without starting overlapping requests or waiting indefinitely.
+const poll = <T>(interval: number, request: () => Promise<T>, onError?: () => void) =>
+  timer(0, interval).pipe(
+    exhaustMap(() =>
+      defer(request).pipe(
+        timeout(30_000),
+        catchError(() => {
+          onError?.()
+          return EMPTY
+        }),
+      ),
+    ),
+  )
+
+function pollBlockMetric<T>(state: BehaviorSubject<PollState<T>>, request: () => Promise<T>) {
+  return poll(BLOCK_POLLING_TIME, request, () => {
+    if (!state.value.isError) state.next({ ...state.value, isError: true })
+  }).subscribe(data => {
+    if (state.value.isError || state.value.data !== data) state.next({ data, isError: false })
+  })
+}
+
 class ExplorerService {
   api = apiFetcher
 
-  // Here, we can use an `Observable` with `shareReplay` to automatically start the subscription.
-  // However, in order to get the value from the Observable, we must subscribe to it.
-  // This process usually makes the code asynchronous, and the Observable is a type that may have a null value,
-  // so we need to do related logic, which will make the overall code design complex.
-  // Therefore, we choose to implement it with a Subject here.
-  latestStatistics$ = new BehaviorSubject<APIReturn<'fetchStatistics'>>(initStatistics)
+  statisticsState$ = new BehaviorSubject<PollState<APIReturn<'fetchStatistics'>>>({ isError: false })
 
-  // Although the data is also available in latestStatistics$, it seems to have a longer caching time,
-  // so another API is used here to obtain it separately.
-  latestBlockNumber$ = new BehaviorSubject<number>(0)
+  // The tip endpoint has a shorter cache lifetime than the general statistics endpoint.
+  latestBlockNumberState$ = new BehaviorSubject<PollState<number>>({ isError: false })
 
   blockchainAlerts$ = new BehaviorSubject<string[]>([])
 
@@ -52,45 +74,29 @@ class ExplorerService {
     this.callbacksAtStop?.unsubscribe()
     this.callbacksAtStop = new Subscription()
 
+    this.callbacksAtStop.add(pollBlockMetric(this.statisticsState$, this.api.fetchStatistics))
     this.callbacksAtStop.add(
-      timer(0, BLOCK_POLLING_TIME)
-        .pipe(
-          switchMap(this.api.fetchStatistics),
-          catchError(() => of(initStatistics)),
-        )
-        .subscribe(this.latestStatistics$),
+      pollBlockMetric(this.latestBlockNumberState$, async () => {
+        const tip = await this.api.fetchTipBlockNumber()
+        const height = Number(tip)
+        if (tip == null || String(tip).trim() === '' || !Number.isSafeInteger(height) || height < 0) {
+          throw new Error('Invalid tip block number')
+        }
+        return height
+      }),
     )
 
     this.callbacksAtStop.add(
-      timer(0, BLOCK_POLLING_TIME)
-        .pipe(
-          switchMap(this.api.fetchTipBlockNumber),
-          map(tipBlockNumber => Number(tipBlockNumber)),
-          catchError(() => of(0)),
-        )
-        .subscribe(this.latestBlockNumber$),
+      poll(BLOCKCHAIN_ALERT_POLLING_TIME, async () => {
+        const wrapper = await this.api.fetchBlockchainInfo()
+        return (wrapper?.attributes.blockchainInfo.alerts ?? []).map(alert => alert.message)
+      }).subscribe(this.blockchainAlerts$),
     )
 
     this.callbacksAtStop.add(
-      timer(0, BLOCKCHAIN_ALERT_POLLING_TIME)
-        .pipe(
-          switchMap(this.api.fetchBlockchainInfo),
-          map(wrapper => (wrapper?.attributes.blockchainInfo.alerts ?? []).map(alert => alert.message)),
-        )
-        .subscribe(this.blockchainAlerts$),
-    )
-
-    this.callbacksAtStop.add(
-      timer(0, FLUSH_CHART_CACHE_POLLING_TIME)
-        .pipe(
-          switchMap(this.api.fetchFlushChartCache),
-          map(({ flushCacheInfo }) => {
-            if (flushCacheInfo.length === 0) return
-
-            this.cacheService.clear()
-          }),
-        )
-        .subscribe(),
+      poll(FLUSH_CHART_CACHE_POLLING_TIME, this.api.fetchFlushChartCache).subscribe(result => {
+        if (result?.flushCacheInfo?.length) this.cacheService.clear()
+      }),
     )
   }
 

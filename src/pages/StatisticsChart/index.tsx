@@ -1,42 +1,45 @@
-import { ReactNode } from 'react'
+import { Component, lazy, ReactNode, Suspense, useRef } from 'react'
 import 'default-passive-events'
 import { useTranslation } from 'react-i18next'
 import Content from '../../components/Content'
-import { DifficultyHashRateChart } from './mining/DifficultyHashRate'
-import { DifficultyUncleRateEpochChart } from './mining/DifficultyUncleRateEpoch'
-import { TransactionCountChart } from './activities/TransactionCount'
-import { AddressCountChart } from './activities/AddressCount'
-import { KnowledgeSizeChart } from './activities/KnowledgeSize'
-import { CellCountChart } from './activities/CellCount'
-import { CkbHodlWaveChart } from './activities/CkbHodlWave'
-import { TotalDaoDepositChart } from './nervosDao/TotalDaoDeposit'
-import { AddressBalanceRankChart } from './activities/AddressBalanceRank'
-import { DifficultyChart } from './mining/Difficulty'
-import { HashRateChart } from './mining/HashRate'
-import { UncleRateChart } from './mining/UncleRate'
-import { BalanceDistributionChart } from './activities/BalanceDistribution'
-import { ContractResourceDistributedChart } from './activities/ContractResourceDistributed'
-import { ActiveAddressesChart } from './activities/ActiveAddressesChart'
-import { AssetActivityChart } from './activities/AssetActivity'
-import { TxFeeHistoryChart } from './activities/TxFeeHistory'
-import { BlockTimeDistributionChart } from './block/BlockTimeDistribution'
-import { EpochTimeDistributionChart } from './block/EpochTimeDistribution'
-import { NewDaoDepositChart } from './nervosDao/NewDaoDeposit'
-import { CirculationRatioChart } from './nervosDao/CirculationRatio'
-import { AverageBlockTimeChart } from './block/AverageBlockTime'
-import { TotalSupplyChart } from './monetary/TotalSupply'
-import { AnnualPercentageCompensationChart } from './monetary/AnnualPercentageCompensation'
-import { SecondaryIssuanceChart } from './monetary/SecondaryIssuance'
-import { InflationRateChart } from './monetary/InflationRate'
-import { LiquidityChart } from './monetary/Liquidity'
-import { MinerAddressDistributionChart } from './mining/MinerAddressDistribution'
-import { MinerVersionDistributionChart } from './mining/MinerVersionDistribution'
-import { NodeCountryDistributionChart } from './mining/NodeCountryDistribution'
-import NodeGeoDistributionChart from './mining/NodeGeoDistribution'
-import { useIsMobile } from '../../hooks'
+import SmallLoading from '../../components/Loading/SmallLoading'
+import { useElementIntersecting, useIsMobile } from '../../hooks'
 import { HelpTip } from '../../components/HelpTip'
 import { Link } from '../../components/Link'
+import { QueryError } from '../../components/QueryResult'
 import styles from './index.module.scss'
+
+const DifficultyHashRateChart = lazy(() => import('./mining/DifficultyHashRate'))
+const DifficultyUncleRateEpochChart = lazy(() => import('./mining/DifficultyUncleRateEpoch'))
+const TransactionCountChart = lazy(() => import('./activities/TransactionCount'))
+const AddressCountChart = lazy(() => import('./activities/AddressCount'))
+const KnowledgeSizeChart = lazy(() => import('./activities/KnowledgeSize'))
+const CellCountChart = lazy(() => import('./activities/CellCount'))
+const CkbHodlWaveChart = lazy(() => import('./activities/CkbHodlWave'))
+const TotalDaoDepositChart = lazy(() => import('./nervosDao/TotalDaoDeposit'))
+const AddressBalanceRankChart = lazy(() => import('./activities/AddressBalanceRank'))
+const DifficultyChart = lazy(() => import('./mining/Difficulty'))
+const HashRateChart = lazy(() => import('./mining/HashRate'))
+const UncleRateChart = lazy(() => import('./mining/UncleRate'))
+const BalanceDistributionChart = lazy(() => import('./activities/BalanceDistribution'))
+const ContractResourceDistributedChart = lazy(() => import('./activities/ContractResourceDistributed'))
+const ActiveAddressesChart = lazy(() => import('./activities/ActiveAddressesChart'))
+const AssetActivityChart = lazy(() => import('./activities/AssetActivity'))
+const TxFeeHistoryChart = lazy(() => import('./activities/TxFeeHistory'))
+const BlockTimeDistributionChart = lazy(() => import('./block/BlockTimeDistribution'))
+const EpochTimeDistributionChart = lazy(() => import('./block/EpochTimeDistribution'))
+const NewDaoDepositChart = lazy(() => import('./nervosDao/NewDaoDeposit'))
+const CirculationRatioChart = lazy(() => import('./nervosDao/CirculationRatio'))
+const AverageBlockTimeChart = lazy(() => import('./block/AverageBlockTime'))
+const TotalSupplyChart = lazy(() => import('./monetary/TotalSupply'))
+const AnnualPercentageCompensationChart = lazy(() => import('./monetary/AnnualPercentageCompensation'))
+const SecondaryIssuanceChart = lazy(() => import('./monetary/SecondaryIssuance'))
+const InflationRateChart = lazy(() => import('./monetary/InflationRate'))
+const LiquidityChart = lazy(() => import('./monetary/Liquidity'))
+const MinerAddressDistributionChart = lazy(() => import('./mining/MinerAddressDistribution'))
+const MinerVersionDistributionChart = lazy(() => import('./mining/MinerVersionDistribution'))
+const NodeCountryDistributionChart = lazy(() => import('./mining/NodeCountryDistribution'))
+const NodeGeoDistributionChart = lazy(() => import('./mining/NodeGeoDistribution'))
 
 interface ChartData {
   title: string
@@ -57,14 +60,36 @@ const ChartTitle = ({ chartData }: { chartData: ChartData }) => (
   </div>
 )
 
-const ChartCard = ({ chartData }: { chartData: ChartData }) => {
-  const isMobile = useIsMobile()
+// A failed chunk should not take down the other charts or their detail links.
+class Thumbnail extends Component<{ children: ReactNode }, { failed: boolean }> {
+  constructor(props: { children: ReactNode }) {
+    super(props)
+    this.state = { failed: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    const { failed } = this.state
+    const { children } = this.props
+    return failed ? <QueryError /> : <Suspense fallback={<SmallLoading />}>{children}</Suspense>
+  }
+}
+
+// Keep one extra row mounted on each side of the viewport for smooth scrolling.
+const thumbnailOptions = { rootMargin: '260px 0px' }
+
+const ChartCard = ({ chartData, isMobile }: { chartData: ChartData; isMobile: boolean }) => {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const nearViewport = useElementIntersecting(cardRef, thumbnailOptions, typeof IntersectionObserver === 'undefined')
   return (
-    <div className={styles.chartCardPanel}>
+    <div className={styles.chartCardPanel} ref={cardRef}>
       {isMobile && <ChartTitle chartData={chartData} />}
       <Link to={chartData.path}>
         {!isMobile && <ChartTitle chartData={chartData} />}
-        <div className="chartCardBody">{chartData.chart}</div>
+        <div className="chartCardBody">{nearViewport && <Thumbnail>{chartData.chart}</Thumbnail>}</div>
       </Link>
     </div>
   )
@@ -278,6 +303,7 @@ const useChartsData = () => {
 export default () => {
   const { t } = useTranslation()
   const chartsData = useChartsData()
+  const isMobile = useIsMobile()
   return (
     <Content>
       <div className={`${styles.chartsContent} container`}>
@@ -287,7 +313,7 @@ export default () => {
             <div className="chartsCategoryTitle">{chartData.category}</div>
             <div className="chartsCategoryPanel">
               {chartData.charts.map(chart => (
-                <ChartCard chartData={chart} key={chart.title} />
+                <ChartCard chartData={chart} isMobile={isMobile} key={chart.path} />
               ))}
             </div>
           </div>

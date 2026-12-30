@@ -1,19 +1,18 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import { FC, memo, PropsWithChildren, useRef, useState } from 'react'
+import { memo, ReactElement, useState } from 'react'
+import { matchPath, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
-import dayjs from 'dayjs'
+import { Ellipsis, Languages, Server, Wrench } from 'lucide-react'
 import { Link } from '../../Link'
 import { MobileMenuItem } from './MobileMenuItem'
+import headerStyles from '../index.module.scss'
 import styles from './index.module.scss'
-import { LanguageModal } from '../LanguageComp/LanguageModal'
+import ThemeControl from '../ThemeControl'
 import { CKBNodeModal } from '../CKBNodeComp/CKBNodeModal'
 import { ReactComponent as ArrowIcon } from './arrow.svg'
 import { IS_MAINNET } from '../../../constants/common'
-import { ReactComponent as MenuIcon } from './menu.svg'
-import { ReactComponent as NewIcon } from './new.svg'
 import { useCKBNode } from '../../../hooks/useCKBNode'
-import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber } from './icons'
+import { removeI18nPrefix, useCurrentLanguage } from '../../../utils/i18n'
+import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
 
@@ -22,24 +21,33 @@ export enum LinkType {
   Outer,
 }
 
-interface MenuSeparator {
-  type: 'separator'
-}
-
-interface MenuItemLabel {
-  type: 'label'
-  name: string
-}
-
-type Attr = 'inset' | 'new' | 'hot' | 'hidden'
+type Attr = 'inset' | 'new' | 'hidden' | 'divider'
 
 interface MenuData {
   type: LinkType
   name: string
   url?: string
-  children?: (MenuItemLabel | MenuSeparator | MenuData)[]
-  icon?: React.ReactElement
+  aliases?: string[]
+  children?: MenuData[]
+  icon?: ReactElement
   attrs?: Attr[]
+}
+
+function useMenuAriaCurrent() {
+  const { pathname } = useLocation()
+  const path = removeI18nPrefix(pathname) || '/'
+
+  function current(item: MenuData): 'page' | 'location' | undefined {
+    if (item.type !== LinkType.Inner) return undefined
+    if (item.children?.some(child => child.type === LinkType.Inner && current(child))) return 'location'
+    if (!item.url) return undefined
+
+    const match = matchPath(path, { path: [item.url, ...(item.aliases ?? [])], exact: item.url === '/' })
+    if (!match) return undefined
+    return match.isExact && match.path === item.url ? 'page' : 'location'
+  }
+
+  return current
 }
 
 const useMenuDataList = () => {
@@ -95,31 +103,33 @@ const useMenuDataList = () => {
       icon: <Assets />,
       children: [
         { type: LinkType.Inner, name: t('navbar.coins'), url: '/udts', attrs: [] },
-        { type: 'separator' },
         {
           type: LinkType.Inner,
           name: t('navbar.xUDT'),
           url: '/xudts',
-          attrs: ['inset'],
+          aliases: ['/xudt', '/export-xudt-holders'],
+          attrs: ['divider', 'inset'],
         },
         {
           type: LinkType.Inner,
           name: t('navbar.sUDT'),
           url: '/tokens',
+          aliases: ['/sudt'],
           attrs: ['inset'],
         },
-        { type: 'separator' },
         {
           type: LinkType.Inner,
           name: t('navbar.inscriptions'),
           url: '/inscriptions',
+          aliases: ['/inscription'],
+          attrs: ['divider'],
         },
-        { type: 'separator' },
         {
           type: LinkType.Inner,
           name: t('navbar.nft_collections'),
           url: '/nft-collections',
-          attrs: [],
+          aliases: ['/dob-collections', '/nft-info', '/dob-info'],
+          attrs: ['divider'],
         },
       ],
     },
@@ -135,239 +145,178 @@ const useMenuDataList = () => {
       url: '/fee-rate-tracker',
       icon: <FeeRate />,
     },
+    {
+      type: LinkType.Inner,
+      name: t('navbar.nodes_map'),
+      url: '/nodes-map',
+      icon: <NodesMap />,
+    },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
   return list
 }
 
-const SubmenuDropdown: FC<
-  PropsWithChildren<{ menu: (MenuData | MenuItemLabel | MenuSeparator)[]; isMobile?: boolean }>
-> = ({ children, menu, isMobile, ...props }) => {
-  const portalContainer = useRef<HTMLDivElement>(null)
-
+function SubmenuDropdown({ menu, isMobile, trigger }: { menu: MenuData[]; isMobile: boolean; trigger: ReactElement }) {
+  const [open, setOpen] = useState(false)
+  const current = useMenuAriaCurrent()
   return (
     <Popover
-      {...props}
-      trigger={children}
+      trigger={trigger}
+      forceClick
+      open={open}
+      onOpenChange={setOpen}
       showArrow={false}
-      contentStyle={{
-        padding: 0,
-        fontSize: 14,
-        width: isMobile ? 'var(--radix-popper-anchor-width)' : 'auto',
-      }}
-      portalContainer={portalContainer.current}
+      contentClassName={styles.submenu}
+      contentStyle={{ width: isMobile ? 'var(--radix-popper-anchor-width)' : 'auto' }}
     >
-      <div className={styles.submenu} ref={portalContainer}>
-        {menu.map(menuItem => {
-          switch (menuItem.type) {
-            case 'separator':
-              return <div key={Math.random()} className={styles.separator} />
-            case 'label':
-              return (
-                <div key={menuItem.name} className={styles.label}>
-                  {menuItem.name}
-                </div>
-              )
-            case LinkType.Inner: {
-              const isHot = menuItem.attrs?.includes('hot')
-              const isInset = menuItem.attrs?.includes('inset')
-              return (
-                <Link key={menuItem.name} className={styles.link} to={menuItem.url ?? '/'} data-is-inset={isInset}>
-                  {menuItem.name}
-                  {/* {isHot ? <Hot className={styles.hot} title="HOT" /> : null} */}
-                  {isHot ? <img alt="hot" className={styles.hot} title="HOT" src="/images/Hot.gif" /> : null}
-                </Link>
-              )
-            }
-            default: {
-              return (
-                <a
-                  key={menuItem.name}
-                  className={styles.link}
-                  href={menuItem.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {menuItem.name}
-                </a>
-              )
-            }
-          }
-        })}
-      </div>
+      {menu.map(item => (
+        <Link
+          key={item.name}
+          className={styles.link}
+          to={item.url ?? '/'}
+          aria-current={current(item)}
+          data-inset={item.attrs?.includes('inset')}
+          data-divider={item.attrs?.includes('divider')}
+          onClick={() => setOpen(false)}
+        >
+          {item.name}
+        </Link>
+      ))}
     </Popover>
   )
 }
 
 export const MoreMenu = ({ isMobile = false }: { isMobile?: boolean }) => {
   const { t } = useTranslation()
+  const current = useMenuAriaCurrent()
+  const tools = { type: LinkType.Inner, name: t('footer.tools'), url: '/tools/address-conversion', aliases: ['/tools'] }
+  const toolsCurrent = current(tools)
+  const { pathname, search, hash } = useLocation()
+  const targetLanguage = useCurrentLanguage() === 'zh' ? 'en' : 'zh'
   const { isActivated } = useCKBNode()
   const [open, setOpen] = useState(false)
-  const [languageModalVisible, setLanguageModalVisible] = useState(false)
-  const [nodeModalVisible, setNodeModalVisible] = useState(false)
+  const [nodeOpen, setNodeOpen] = useState(false)
 
-  const Wrapper = isMobile ? MobileMenuItem : ({ children }: PropsWithChildren<{}>) => <>{children}</>
+  const items = (
+    <>
+      <Link className={styles.link} to={tools.url} aria-current={toolsCurrent} onClick={() => setOpen(false)}>
+        <Wrench size={17} />
+        {tools.name}
+      </Link>
+      <button
+        type="button"
+        className={styles.link}
+        onClick={() => {
+          setOpen(false)
+          setNodeOpen(true)
+        }}
+      >
+        <Server size={17} />
+        {t('navbar.node')}
+        {isActivated && <span className={styles.nodeStatus} />}
+      </button>
+      <ThemeControl />
+      <Link
+        className={styles.link}
+        to={`${removeI18nPrefix(pathname) || '/'}${search}${hash}`}
+        lng={targetLanguage}
+        hrefLang={targetLanguage}
+        onClick={() => setOpen(false)}
+      >
+        <Languages size={17} aria-hidden="true" />
+        {t('navbar.language')}
+        <span className={styles.languageTarget} lang={targetLanguage}>
+          {t(`navbar.language_${targetLanguage}`)}
+        </span>
+      </Link>
+    </>
+  )
 
   return (
-    <Wrapper>
-      <Popover
-        onOpenChange={setOpen}
-        open={open}
-        showArrow={false}
-        contentStyle={{
-          padding: 0,
-          width: isMobile ? 'var(--radix-popper-anchor-width)' : 'auto',
-        }}
-        trigger={
-          isMobile ? (
-            <span className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}>
-              {t('navbar.more')}
-              <ArrowIcon className={styles.icon} />
-            </span>
-          ) : (
-            <span
-              className={classNames(styles.clickable, styles.headerMenusItem, styles.submenuTrigger, styles.moreMenus)}
+    <>
+      {isMobile ? (
+        <MobileMenuItem>{items}</MobileMenuItem>
+      ) : (
+        <Popover
+          forceClick
+          align="end"
+          onOpenChange={setOpen}
+          open={open}
+          showArrow={false}
+          contentClassName={styles.submenu}
+          trigger={
+            <button
+              type="button"
+              className={headerStyles.iconButton}
+              aria-label={t('navbar.more')}
+              aria-current={toolsCurrent && 'location'}
             >
-              <MenuIcon className={styles.moreIcon} />
-              {/* TODO: remove this after 2024-08-01 */}
-              {dayjs().isBefore(dayjs('2024-08-01')) && <NewIcon className={styles.newIcon} />}
-            </span>
-          )
-        }
-      >
-        <div className={styles.submenu}>
-          <Link className={styles.link} to="/tools/address-conversion">
-            {t('footer.tools')}
-          </Link>
-          <span
-            className={classNames(styles.link, styles.clickable)}
-            onClick={() => {
-              setOpen(false)
-              setLanguageModalVisible(true)
-            }}
-          >
-            {t('navbar.language')}
-          </span>
-          <span
-            className={classNames(styles.link, styles.clickable, styles.linkWithBadge)}
-            onClick={() => {
-              setOpen(false)
-              setNodeModalVisible(true)
-            }}
-          >
-            {t('navbar.node')}
-            <span className={classNames(styles.nodeStatus, { [styles.activate]: isActivated })} />
-          </span>
-        </div>
-      </Popover>
-      {languageModalVisible ? <LanguageModal onClose={() => setLanguageModalVisible(false)} /> : null}
-      {nodeModalVisible ? <CKBNodeModal onClose={() => setNodeModalVisible(false)} /> : null}
-    </Wrapper>
+              <Ellipsis size={21} />
+              <span>{t('navbar.more')}</span>
+            </button>
+          }
+        >
+          {items}
+        </Popover>
+      )}
+      {nodeOpen && <CKBNodeModal onClose={() => setNodeOpen(false)} />}
+    </>
   )
 }
 
 export default memo(({ isMobile }: { isMobile: boolean }) => {
   const menuList = useMenuDataList()
+  const current = useMenuAriaCurrent()
 
-  return isMobile ? (
-    <MobileMenuItem>
-      {menuList
-        .filter(menu => menu.name !== undefined)
-        .map(menu => {
-          const isHidden = menu.attrs?.includes('hidden')
-          if (isHidden) return null
-          const isNew = menu.attrs?.includes('new')
-          if (menu.children) {
-            return (
-              <SubmenuDropdown key={menu.name} menu={menu.children} isMobile={isMobile}>
-                <span className={classNames(styles.mobileMenuOuterLink, styles.mobileSubmenuTrigger)}>
-                  {menu.icon}
-                  {menu.name}
-                  {isNew ? <NewBadge /> : null}
-                  <ArrowIcon className={styles.icon} />
-                </span>
-              </SubmenuDropdown>
-            )
-          }
-
-          if (menu.type === LinkType.Inner) {
-            return (
-              <Link className={styles.mobileMenuInnerLink} key={menu.name} to={menu.url ?? '/'}>
-                {menu.icon}
-                {menu.name}
-                {isNew ? <NewBadge /> : null}
-              </Link>
-            )
-          }
-          if (menu.type === LinkType.Outer) {
-            return (
-              <a
-                className={styles.mobileMenuOuterLink}
-                key={menu.name}
-                href={menu.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {menu.icon}
-                {menu.name}
-                {isNew ? <NewBadge /> : null}
-              </a>
-            )
-          }
-          return null
-        })}
-    </MobileMenuItem>
-  ) : (
-    <div className={styles.headerMenuPanel}>
+  return (
+    <nav className={isMobile ? styles.mobileNavigation : styles.headerMenuPanel}>
       {menuList.map(menu => {
-        const isHidden = menu.attrs?.includes('hidden')
-        if (isHidden) return null
-        const isNew = menu.attrs?.includes('new')
+        if (menu.attrs?.includes('hidden')) return null
+        const content = (
+          <>
+            {menu.icon}
+            {menu.name}
+            {menu.attrs?.includes('new') && <NewBadge />}
+          </>
+        )
         if (menu.children) {
           return (
-            <SubmenuDropdown key={menu.name} menu={menu.children}>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a className={classNames(styles.headerMenusItem, styles.submenuTrigger)} title={menu.name}>
-                {menu.icon}
-                <ArrowIcon className={styles.icon} />
-                {isNew ? <NewBadge /> : null}
-              </a>
-            </SubmenuDropdown>
-          )
-        }
-
-        if (menu.type === LinkType.Inner) {
-          return (
-            <Link
-              className={styles.headerMenusItem}
-              to={menu.url ?? '/'}
+            <SubmenuDropdown
               key={menu.name}
-              title={menu.name}
-              data-popup={menu.name}
-            >
-              {menu.icon}
-              {isNew ? <NewBadge /> : null}
-            </Link>
+              menu={menu.children}
+              isMobile={isMobile}
+              trigger={
+                <button type="button" className={styles.item} aria-label={menu.name} aria-current={current(menu)}>
+                  {content}
+                  <ArrowIcon className={styles.arrow} />
+                </button>
+              }
+            />
           )
         }
-        if (menu.type === LinkType.Outer) {
-          return (
-            <a
-              className={styles.headerMenusItem}
-              href={menu.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={menu.name}
-              title={menu.name}
-              data-popup={menu.name}
-            >
-              {menu.icon}
-              {isNew ? <NewBadge /> : null}
-            </a>
-          )
-        }
-        return null
+        return menu.type === LinkType.Inner ? (
+          <Link
+            className={styles.item}
+            key={menu.name}
+            aria-label={menu.name}
+            to={menu.url ?? '/'}
+            aria-current={current(menu)}
+          >
+            {content}
+          </Link>
+        ) : (
+          <a
+            className={styles.item}
+            key={menu.name}
+            aria-label={menu.name}
+            href={menu.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {content}
+          </a>
+        )
       })}
-    </div>
+    </nav>
   )
 })

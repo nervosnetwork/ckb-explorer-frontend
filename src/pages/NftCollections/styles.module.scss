@@ -24,7 +24,7 @@
   padding: 16px;
   font-size: 14px;
   box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
-  color: #333;
+  color: var(--ink);
 
   .tokenInfo {
     display: flex;
@@ -40,7 +40,7 @@
     }
 
     &:not(:last-child) {
-      border-bottom: 1px solid #f5f5f5;
+      border-bottom: 1px solid var(--line);
       padding-bottom: 16px;
     }
 
@@ -51,7 +51,7 @@
     .title {
       overflow: hidden;
       text-overflow: ellipsis;
-      color: var(--666666, #666);
+      color: var(--666666, var(--ink-soft));
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
@@ -65,7 +65,7 @@
     }
 
     .value {
-      color: var(--333333, #333);
+      color: var(--333333, var(--ink));
       font-size: 16px;
       font-style: normal;
       font-weight: 400;
@@ -91,7 +91,7 @@
   h5 {
     font-size: 24px;
     font-weight: bold;
-    color: #000;
+    color: var(--ink);
     margin: 0;
   }
 }
@@ -104,15 +104,15 @@
   table {
     table-layout: fixed;
     width: 100%;
-    background: #fff;
+    background: var(--surface);
     margin-bottom: 4px;
-    color: #333;
+    color: var(--ink);
     text-overflow: ellipsis;
   }
 
   thead {
     tr {
-      background: #fff;
+      background: var(--surface);
       border-bottom: 4px solid var(--table-separator-color);
     }
 
@@ -170,14 +170,14 @@
   }
 
   .defaultIcon {
-    background-color: #f0f0f0;
+    background-color: var(--surface-muted);
     justify-content: center;
     align-items: center;
     text-transform: capitalize;
   }
 
   .noRecord {
-    background-color: #fff;
+    background-color: var(--surface);
     text-align: center;
   }
 
@@ -207,7 +207,7 @@
   }
 
   .filter {
-    color: #999;
+    color: var(--ink-muted);
   }
 }
 
@@ -235,7 +235,7 @@
     }
 
     &[data-is-active='false'] {
-      color: #000;
+      color: var(--ink);
 
       svg {
         display: none;

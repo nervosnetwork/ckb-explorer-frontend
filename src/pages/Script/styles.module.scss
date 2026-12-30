@@ -17,7 +17,7 @@
   display: flex;
   gap: 2px;
   align-items: center;
-  color: #666;
+  color: var(--ink-soft);
   font-size: 16px;
   font-weight: 400;
 }
@@ -25,14 +25,14 @@
 .scriptTransactionsConfigPanel {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--surface);
   padding: 12px 40px;
 }
 
 .scriptTabs:not(
     [_='This `:not` selector is used to increase the specificity of the selector and serves no other purpose.']
   ) {
-  background-color: #fff;
+  background-color: var(--surface);
 
   > div[role='tablist'] {
     height: 56px;
@@ -55,7 +55,7 @@
     line-height: 1.2;
 
     tr {
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--line);
     }
 
     tbody tr:last-child {
@@ -65,7 +65,7 @@
     th {
       font-size: 1rem;
       font-weight: 500;
-      color: #333;
+      color: var(--ink);
     }
 
     th,
@@ -98,13 +98,13 @@
   margin-top: 4px;
   padding: 20px;
   text-align: center;
-  background: #fff;
+  background: var(--surface);
 }
 
 .scriptCellsPanel {
   padding: 0 40px;
   margin-top: 4px;
-  background: #fff;
+  background: var(--surface);
 
   @media (width <= variables.$extraLargeBreakPoint) {
     padding: 0 10px;
@@ -147,7 +147,7 @@
   }
 
   .action {
-    color: #999;
+    color: var(--ink-muted);
     cursor: pointer;
     flex-shrink: 0;
 
@@ -194,7 +194,7 @@
 }
 
 .unverifiedTooltip {
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .headerCard {
@@ -203,18 +203,18 @@
   align-items: center;
   gap: 16px;
   width: 100%;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
 
   .headerTitle {
     font-size: 24px;
     font-weight: 500;
-    color: #333;
+    color: var(--ink);
   }
 
   .headerSubTitle {
     font-size: 16px;
-    color: #666;
+    color: var(--ink-soft);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -258,7 +258,7 @@
 .headerDescription {
   padding: 12px 0;
   font-size: 16px;
-  color: #333;
+  color: var(--ink);
 }
 
 .notice {
@@ -270,7 +270,7 @@
   font-size: 14px;
   color: #ffb21e;
   border: 1px solid #ffdba6;
-  background-color: #fffcf2;
+  background-color: var(--warning-soft);
 }
 
 .scriptTabTitle {

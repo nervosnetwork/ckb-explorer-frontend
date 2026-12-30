@@ -3,137 +3,106 @@
 .container {
   background: #000;
   color: #acacac;
-  padding: 0 120px;
-  white-space: nowrap;
+  padding-inline: max(var(--page-gutter), (100% - 1320px) / 2);
+  padding-bottom: env(safe-area-inset-bottom);
+  overflow-wrap: anywhere;
+}
 
-  .navigations {
-    display: flex;
-    width: 100%;
-    padding: 44px 0 32px;
-    gap: 280px;
+.navigations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.3fr;
+  padding: 36px 0;
+  gap: 24px;
 
-    a,
-    button {
-      font-size: 18px;
+  .title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+  }
 
-      @media screen and (width < 1240px) {
-        font-size: 16px;
-      }
-    }
-
-    .title {
-      font-size: 1.75rem;
-      font-weight: 900;
-      color: #fff;
-    }
+  @media (width <= variables.$largeBreakPoint) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     .section:last-child {
-      flex-grow: 0;
-      flex-shrink: 0;
-    }
-
-    .section:nth-last-child(2) {
-      flex: 1;
-    }
-
-    @media screen and (width <1800px) {
-      gap: 160px;
-    }
-
-    @media screen and (width <1400px) {
-      gap: 120px;
-    }
-
-    @media screen and (width <1240px) {
-      gap: 80px;
-    }
-
-    @media screen and (width <variables.$largeBreakPoint) {
-      gap: 20px;
-      flex-flow: column wrap;
-      max-height: 500px;
-    }
-
-    @media screen and (width < 600px) {
-      max-height: 800px;
-    }
-
-    @media screen and (width < 450px) {
-      max-height: unset;
+      grid-column: 1 / -1;
     }
   }
 
-  .linkList {
+  @media (width <= 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 24px 0;
+
+    .section:nth-child(2) {
+      grid-row: span 2;
+    }
+
+    .title {
+      font-size: 16px;
+    }
+  }
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+
+  a {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-    margin-top: 8px;
-    line-height: 2;
+    align-items: center;
+    font-size: 14px;
+    min-height: 32px;
 
-    &[data-is-grid='true'] {
-      width: 240px;
-      flex-flow: row wrap;
-      gap: 40px 0;
-      margin-left: auto;
+    @media (width <= variables.$mobileBreakPoint) {
+      min-height: 40px;
+    }
+  }
 
-      a {
-        flex-basis: 70px;
-      }
+  &[data-is-grid='true'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 8px;
 
-      @media screen and (width < 450px) {
-        width: unset;
-        margin-left: 0;
-        gap: 10px;
-        justify-content: flex-start;
-      }
+    @media (width <= variables.$largeBreakPoint) {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    @media (width <= 600px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 8px;
     }
   }
 
   .iconLink {
-    display: flex;
     flex-direction: column;
     font-size: 12px;
+    gap: 4px;
+  }
+}
+
+.annotation {
+  padding: 16px 0;
+  font-size: 12px;
+  color: #acacac;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  a {
+    display: flex;
     align-items: center;
     gap: 4px;
   }
 
-  .annotation {
-    height: 52px;
-    font-size: 12px;
-    color: #acacac;
-    font-weight: 100;
-    border-top: 1px solid #333;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-
-    a {
-      font-weight: inherit;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media screen and (width < 500px) {
-      flex-direction: column;
-      height: auto;
-      padding: 16px 0;
-    }
-  }
-
-  @media screen and (width < variables.$xxlBreakPoint) {
-    padding: 0 100px;
-  }
-
-  @media screen and (width < variables.$extraLargeBreakPoint) {
-    padding: 0 45px;
-  }
-
-  @media screen and (width < variables.$mobileBreakPoint) {
-    padding: 0 18px;
+  @media (width <= 600px) {
+    flex-direction: column;
+    text-align: center;
   }
 }
 

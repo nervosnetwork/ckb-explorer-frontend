@@ -273,7 +273,7 @@ export const apiFetcher = {
       .then(res => toCamelcase<ChartItem.ContractResourceDistributed[]>(res.data)),
 
   fetchStatisticKnowledgeSize: () =>
-    v1GetUnwrappedList<ChartItem.KnowledgeSize>(`/daily_statistics/knowledge_size`).then(res =>
+    v1GetUnwrappedList<ChartItem.KnowledgeSize>(`daily_statistics/knowledge_size`).then(res =>
       res.map(i => ({ ...i, knowledgeSize: +shannonToCkb(i.knowledgeSize) })),
     ),
 
@@ -402,8 +402,9 @@ export const apiFetcher = {
     // TODO: When will it return an empty result?
     v1GetNullableWrapped<{ data: string }>(`/cell_output_data/${id}`).then(res => res?.attributes.data ?? null),
 
-  fetchAggregateSearchResult: (param: string) =>
+  fetchAggregateSearchResult: (param: string, signal?: AbortSignal) =>
     v1Get<AggregateSearchResult[]>('suggest_queries', {
+      signal,
       params: {
         q: param,
         filter_by: SearchQueryType.Aggregate,
@@ -636,18 +637,19 @@ export const apiFetcher = {
       items.filter((item, idx) => idx < items.length - 2 || item.avgDifficulty !== '0.0'),
     ),
 
-  fetchStatisticHashRate: () =>
-    v1GetUnwrappedList<ChartItem.HashRate>(`/daily_statistics/avg_hash_rate`).then(items => {
-      return (
-        items
-          // filter latest exceptional data out
-          .filter((item, idx) => idx < items.length - 2 || item.avgHashRate !== '0.0')
-          .map(item => ({
-            ...item,
-            avgHashRate: new BigNumber(item.avgHashRate).multipliedBy(1000).toString(),
-          }))
-      )
-    }),
+  fetchStatisticHashRate: async (limit?: number) => {
+    const { data } = await requesterV1.get<Response.Response<Response.Wrapper<unknown>[]>>(
+      'daily_statistics/avg_hash_rate',
+    )
+    // Either of the last two daily samples may be incomplete. Keep two extra before filtering.
+    const rows = limit ? data.data.slice(-(limit + 2)) : data.data
+    const items = toCamelcase<ChartItem.HashRate[]>(rows.map(row => row.attributes))
+    const valid = items.filter((item, idx) => idx < items.length - 2 || item.avgHashRate !== '0.0')
+    return (limit ? valid.slice(-limit) : valid).map(item => ({
+      ...item,
+      avgHashRate: new BigNumber(item.avgHashRate).multipliedBy(1000).toString(),
+    }))
+  },
 
   fetchStatisticUncleRate: () =>
     v1GetUnwrappedList<ChartItem.UncleRate>(`/daily_statistics/uncle_rate`).then(items => {
@@ -775,10 +777,14 @@ export const apiFetcher = {
       },
     ),
 
-  fetchStatisticAverageBlockTimes: () =>
-    v1GetUnwrapped<{ averageBlockTime: ChartItem.AverageBlockTime[] }>(`/distribution_data/average_block_time`).then(
-      res => res.averageBlockTime,
-    ),
+  fetchStatisticAverageBlockTimes: async (limit?: number) => {
+    const { data } = await requesterV1.get<Response.Response<Response.Wrapper<{ average_block_time: unknown[] }>>>(
+      'distribution_data/average_block_time',
+    )
+    // The API returns the entire hourly history. Convert and cache only the requested window.
+    const rows = data.data.attributes.average_block_time
+    return toCamelcase<ChartItem.AverageBlockTime[]>(limit ? rows.slice(-limit) : rows)
+  },
 
   fetchStatisticEpochTimeDistribution: () =>
     v1GetUnwrapped<{ epochTimeDistribution: string[][] }>(`/distribution_data/epoch_time_distribution`).then(
@@ -1309,57 +1315,6 @@ export const apiFetcher = {
   // ==================
   // Fiber
   // ==================
-  getFiberPeerList: (page = 1, pageSize = 10) => {
-    return requesterV2
-      .get(
-        `/fiber/peers?${new URLSearchParams({
-          page: page.toString(),
-          page_size: pageSize.toString(),
-        })}`,
-      )
-      .then(res =>
-        toCamelcase<
-          Response.Response<{
-            fiberPeers: Fiber.Peer.ItemInList[]
-            meta: {
-              total: number
-              pageSize: number
-            }
-          }>
-        >(res.data),
-      )
-  },
-
-  getFiberPeerDetail: (id: string) => {
-    return requesterV2
-      .get(`/fiber/peers/${id}`)
-      .then(res => toCamelcase<Response.Response<Fiber.Peer.Detail>>(res.data))
-  },
-
-  getFiberChannel: (id: string) => {
-    return requesterV2
-      .get(`/fiber/channels/${id}`)
-      .then(res => toCamelcase<Response.Response<Fiber.Channel.Detail>>(res.data))
-  },
-
-  addFiberPeer: (params: { rpc: string; id: string; name?: string }) => {
-    return requesterV2
-      .post(`/fiber/peers`, {
-        name: params.name,
-        rpc_listening_addr: params.rpc,
-        peer_id: params.id,
-      })
-      .catch(e => {
-        if (Array.isArray(e.response?.data)) {
-          const res = e.response.data[0]
-          if (res) {
-            throw new Error(res.title)
-          }
-        }
-        throw e
-      })
-  },
-
   getGraphNodes: ({
     addressHash,
     page = 1,

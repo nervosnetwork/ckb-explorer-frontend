@@ -635,50 +635,6 @@ export interface RGBTransaction {
 }
 
 export namespace Fiber {
-  export namespace Peer {
-    interface Base {
-      peerId: string
-      rpcListeningAddr: string[]
-      firstChannelOpenedAt: null // TODO
-      lastChannelUpdatedAt: null // TODO
-    }
-    export interface ItemInList extends Base {
-      name: string
-      channelsCount: number
-      totalLocalBalance: string // shannon amount
-    }
-
-    export interface Detail extends Base {
-      fiberChannels: {
-        peerId: string
-        channelId: string
-        stateName: string // TODO: should be enum
-        stateFlags: [] // TODO
-      }[]
-    }
-  }
-  export namespace Channel {
-    export interface Peer {
-      name?: string
-      peerId: string
-      rpcListeningAddr: string[]
-    }
-    export interface Detail {
-      channelId: string
-      stateName: string // TODO should be name
-      stateFlags: [] // TODO
-      shutdownAt: null // TODO
-      createdAt: string // utc time
-      updatedAt: string // utc time
-      localBalance: string // shannon
-      offeredTlcBalance: string // shannon
-      receivedTlcBalance: string // shannon
-      remoteBalance: string // shannon
-      localPeer: Peer
-      remotePeer: Peer
-    }
-  }
-
   export namespace Graph {
     interface UdtConfigInfo {
       args: string

@@ -8,7 +8,7 @@ function calculateBaseReward(epochIndex: number, epochNumber: number, consensus:
   return parseInt(consensus.initialPrimaryEpochReward, 16) / halvingTimes ** 2 / epochIndex
 }
 
-function useLatestBlocks(count = 15): ClientBlock[] {
+export function useNodeLatestData(count: number) {
   const { nodeService, isActivated } = useCKBNode()
   const { data: tipBlockNumber } = useQuery(['node', 'tipBlockNumber'], () => nodeService.rpc.getTip(), {
     refetchOnReconnect: true,
@@ -19,9 +19,10 @@ function useLatestBlocks(count = 15): ClientBlock[] {
     enabled: isActivated,
   })
 
-  const blockNumbers = tipBlockNumber
-    ? Array.from({ length: count }, (_, i) => parseInt(tipBlockNumber.toString(), 10) - i)
-    : []
+  const blockNumbers =
+    isActivated && tipBlockNumber
+      ? Array.from({ length: count }, (_, i) => parseInt(tipBlockNumber.toString(), 10) - i)
+      : []
 
   const queries = useQueries({
     queries: blockNumbers.map(blockNumber => ({
@@ -30,15 +31,12 @@ function useLatestBlocks(count = 15): ClientBlock[] {
     })),
   })
 
-  return queries.map(({ data }) => data).filter(b => !!b) as ClientBlock[]
-}
+  const blocks = queries.map(({ data }) => data).filter(b => !!b) as ClientBlock[]
+  const { data: consensus } = useQuery(['node', 'consensus'], () => nodeService.getConsensus(), {
+    enabled: isActivated,
+  })
 
-export function useNodeLatestBlocks(count = 15) {
-  const { nodeService } = useCKBNode()
-  const blocks = useLatestBlocks(count)
-  const { data: consensus } = useQuery(['node', 'consensus'], () => nodeService.getConsensus())
-
-  return blocks.map(block => ({
+  const latestBlocks = blocks.map(block => ({
     number: parseInt(block.header.number.toString(), 10),
     timestamp: parseInt(block.header.timestamp.toString(), 10),
     liveCellChanges: block.transactions.reduce((acc, tx) => acc + (tx.outputs.length - tx.inputs.length), 1).toString(),
@@ -52,20 +50,21 @@ export function useNodeLatestBlocks(count = 15) {
     transactionsCount: block.transactions.length,
     minerHash: encodeNewAddress(block.transactions[0].outputs[0].lock),
   }))
-}
 
-export function useNodeLatestTransactions(count = 15) {
-  const blocks = useLatestBlocks(count)
+  const transactions = []
+  for (const block of blocks) {
+    if (transactions.length >= count) break
+    for (let i = 0; i < block.transactions.length && transactions.length < count; i++) {
+      const tx = block.transactions[i]
+      transactions.push({
+        transactionHash: tx.hash(),
+        blockNumber: block.header.number.toString(),
+        blockTimestamp: block.header.timestamp.toString(),
+        capacityInvolved: tx.getOutputsCapacity().toString(),
+        liveCellChanges: ((i === 0 ? 1 : 0) + tx.outputs.length - tx.inputs.length).toString(),
+      })
+    }
+  }
 
-  const blockTransactions = blocks.flatMap(block =>
-    block.transactions.map((tx, i) => ({
-      transactionHash: tx.hash(),
-      blockNumber: block.header.number.toString(),
-      blockTimestamp: block.header.timestamp.toString(),
-      capacityInvolved: tx.getOutputsCapacity().toString(),
-      liveCellChanges: ((i === 0 ? 1 : 0) + tx.outputs.length - tx.inputs.length).toString(),
-    })),
-  )
-
-  return blockTransactions.slice(0, count)
+  return { blocks: latestBlocks, transactions }
 }

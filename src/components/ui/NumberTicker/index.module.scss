@@ -1,0 +1,17 @@
+.ticker {
+  display: inline-block;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+
+  > span[aria-hidden] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    user-select: none;
+  }
+
+  // Keep the final reading in the layout and accessible while digits roll over it.
+  > span:not(:empty) + span {
+    opacity: 0;
+  }
+}

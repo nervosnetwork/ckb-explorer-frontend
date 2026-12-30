@@ -4,12 +4,13 @@ const { DID_INDEXER_URL: didIndexerUrls } = config
 
 const didIndexerUrl = didIndexerUrls[0]
 
-export const getReverseAddresses = async (account: string): Promise<ReverseAddress[] | null> => {
+export const getReverseAddresses = async (account: string, signal?: AbortSignal): Promise<ReverseAddress[] | null> => {
   if (!didIndexerUrl) return null
 
   try {
     const response = await fetch(`${didIndexerUrl}/v1/account/reverse/address`, {
       method: 'POST',
+      signal,
       headers: {
         'Content-Type': 'application/json',
       },

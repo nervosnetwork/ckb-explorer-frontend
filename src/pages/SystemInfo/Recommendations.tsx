@@ -11,7 +11,7 @@ const Recommendations = () => {
   const data = [
     {
       title: t('system_info.recommendations.cpu.title'),
-      icon: <CpuIcon className="h-5 w-5 text-gray-600 mr-2" />,
+      icon: <CpuIcon className="h-5 w-5 text-ink-soft mr-2" />,
       items: [
         { label: t('system_info.recommendations.cpu.minimum'), value: '4 cores (2.4GHz+)' },
         { label: t('system_info.recommendations.cpu.recommended'), value: '8 cores (3.0GHz+)' },
@@ -21,7 +21,7 @@ const Recommendations = () => {
     },
     {
       title: t('system_info.recommendations.memory.title'),
-      icon: <MemoryIcon className="h-5 w-5 text-gray-600 mr-2" />,
+      icon: <MemoryIcon className="h-5 w-5 text-ink-soft mr-2" />,
       items: [
         { label: t('system_info.recommendations.memory.minimum'), value: '16GB' },
         { label: t('system_info.recommendations.memory.recommended'), value: '32GB' },
@@ -31,7 +31,7 @@ const Recommendations = () => {
     },
     {
       title: t('system_info.recommendations.storage.title'),
-      icon: <StorageIcon className="h-5 w-5 text-gray-600 mr-2" />,
+      icon: <StorageIcon className="h-5 w-5 text-ink-soft mr-2" />,
       items: [
         { label: t('system_info.recommendations.storage.current_block_size'), value: '~126GB' },
         { label: t('system_info.recommendations.storage.annual_growth'), value: '~5-10GB' },
@@ -41,7 +41,7 @@ const Recommendations = () => {
     },
     {
       title: t('system_info.recommendations.network.title'),
-      icon: <NetworkIcon className="h-5 w-5 text-gray-600 mr-2" />,
+      icon: <NetworkIcon className="h-5 w-5 text-ink-soft mr-2" />,
       items: [
         {
           label: t('system_info.recommendations.network.initial_sync'),
@@ -56,18 +56,18 @@ const Recommendations = () => {
   const colors = ['#F2A208', '#00CC9B', '#1CA2FB']
 
   return (
-    <div className="bg-white rounded-sm shadow-sm p-6">
+    <div className="bg-surface rounded-sm shadow-sm p-6">
       <div className="flex items-center mb-6 gap-1">
         <RecommendationsIcon className="h-6 w-6" />
-        <h2 className="text-xl font-semibold text-gray-900 mb-0!">{t('system_info.recommendations.title')}</h2>
+        <h2 className="text-xl font-semibold text-ink mb-0!">{t('system_info.recommendations.title')}</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {data.map(i => (
-          <div key={i.title} className="bg-[#F5F5F5] rounded-lg px-4 py-3">
+          <div key={i.title} className="bg-muted rounded-lg px-4 py-3">
             <div className="flex items-center mb-3">
               {i.icon}
-              <h3 className="font-medium text-gray-900 mb-0!">{i.title}</h3>
+              <h3 className="font-medium text-ink mb-0!">{i.title}</h3>
             </div>
             <div className="space-y-2">
               {i.items.map((config, index) => (
@@ -78,7 +78,7 @@ const Recommendations = () => {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-500 mt-2! mb-0!">*{i.note}</p>
+            <p className="text-xs text-ink-muted mt-2! mb-0!">*{i.note}</p>
           </div>
         ))}
       </div>

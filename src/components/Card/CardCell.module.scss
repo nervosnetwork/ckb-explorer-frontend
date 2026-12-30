@@ -24,7 +24,7 @@
       display: flex;
       align-items: center;
       font-size: 16px;
-      color: rgb(0 0 0 / 60%);
+      color: var(--ink-soft);
     }
   }
 
@@ -33,7 +33,7 @@
     display: flex;
     align-items: center;
     font-size: 16px;
-    color: #000;
+    color: var(--ink);
     min-width: 0;
   }
 
@@ -42,12 +42,23 @@
     justify-content: initial;
     align-items: initial;
     height: auto;
-    padding: 16px 0;
+    padding: 12px 0;
+    gap: 4px;
+    overflow-wrap: anywhere;
+
+    .left .title {
+      font-size: 13px;
+    }
 
     .right {
       margin-left: 0;
-      word-wrap: break-word;
-      word-break: break-all;
+      font-size: 14px;
+      flex-wrap: wrap;
+
+      > * {
+        min-width: 0;
+        max-width: 100%;
+      }
     }
   }
 }

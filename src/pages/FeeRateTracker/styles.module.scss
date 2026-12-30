@@ -10,7 +10,7 @@
     font-weight: 500;
     font-size: 24px;
     line-height: 28px;
-    color: #333;
+    color: var(--ink);
     margin: 40px 12px 16px;
   }
 
@@ -26,7 +26,7 @@
       display: flex;
       width: calc(50% - 24px);
       height: 375px;
-      background-color: #fff;
+      background-color: var(--surface);
       flex-direction: column;
       justify-content: center;
       box-shadow: 0 4px 4px rgb(16 16 16 / 5%);
@@ -42,7 +42,7 @@
         font-weight: 400;
         font-size: 14px;
         line-height: 16px;
-        color: #666;
+        color: var(--ink-soft);
         position: absolute;
         top: 0;
         right: 0;
@@ -87,7 +87,7 @@
           }
 
           > .shannonsPerByte {
-            color: #333;
+            color: var(--ink);
             font-weight: 500;
             font-size: 16px;
             line-height: 18px;
@@ -96,7 +96,7 @@
           }
 
           > .secs {
-            color: #666;
+            color: var(--ink-soft);
             font-weight: 400;
             font-size: 14px;
             line-height: 16px;
@@ -110,14 +110,14 @@
 
           > .priority {
             color: #23bff0;
-            background-color: #e8f9ff;
+            background-color: var(--info-soft);
           }
         }
 
         .card.average {
           border-left: 1px solid;
           border-right: 1px solid;
-          border-image: linear-gradient(to bottom, transparent 36%, #e5e5e5 36%, #e5e5e5 64%, transparent 64%) 1;
+          border-image: linear-gradient(to bottom, transparent 36%, var(--line) 36%, var(--line) 64%, transparent 64%) 1;
 
           > .icon > svg > path {
             fill: #00cc9b;
@@ -125,7 +125,7 @@
 
           > .priority {
             color: #00cc9b;
-            background-color: #e8fff1;
+            background-color: var(--primary-hover-bg-color);
           }
         }
 
@@ -136,7 +136,7 @@
 
           > .priority {
             color: #ff5656;
-            background-color: #ffe8e8;
+            background-color: var(--danger-soft);
           }
         }
       }
@@ -146,7 +146,7 @@
       display: flex;
       justify-content: center;
       text-align: center;
-      color: #333;
+      color: var(--ink);
       width: 100%;
       font-weight: 400;
       font-size: 16px;
@@ -160,8 +160,8 @@
       height: 100%;
       width: 100%;
       font-size: 13px;
-      background-color: #fff;
-      box-shadow: 2px 2px 0 0 #dfdfdf;
+      background-color: var(--surface);
+      box-shadow: 2px 2px 0 0 var(--shadow-edge);
     }
   }
 
@@ -207,7 +207,7 @@
           .card.average {
             border-width: 1px 0;
             border-style: solid;
-            border-image: linear-gradient(to right, transparent 6%, #e5e5e5 6%, #e5e5e5 94%, transparent 94%) 1;
+            border-image: linear-gradient(to right, transparent 6%, var(--line) 6%, var(--line) 94%, transparent 94%) 1;
           }
         }
       }

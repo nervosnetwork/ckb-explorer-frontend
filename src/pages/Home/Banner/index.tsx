@@ -1,189 +1,54 @@
 import { useQuery } from '@tanstack/react-query'
-import { BarChartIcon } from '@radix-ui/react-icons'
+import dayjs from 'dayjs'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import React, { useState, useCallback, useRef, useEffect } from 'react'
 import { Link } from '../../../components/Link'
-import config from '../../../config'
-import styles from './index.module.scss'
-import { getKnowledgeSize } from './utils'
 import { NumberTicker } from '../../../components/ui/NumberTicker'
-import { IS_MAINNET } from '../../../constants/common'
-import HardforkBanner from './Hardfork'
-import ForceBridge from './ForceBridge'
-import Tooltip from '../../../components/Tooltip'
+import config from '../../../config'
+import { ONE_HOUR_MILLISECOND } from '../../../constants/common'
+import { explorerService } from '../../../services/ExplorerService'
+import { getKnowledgeSize } from './utils'
+import styles from './index.module.scss'
 
-const { BACKUP_NODES: backupNodes } = config
+const backupNodes = config.BACKUP_NODES.filter(Boolean)
 
-// 定义轮播图内容类型
-type BannerItem = {
-  key: string
-  component: React.ReactNode
-  isHidden?: boolean
-}
-
-export default () => {
-  const [t] = useTranslation()
-  const { data: size } = useQuery(
-    ['backnode_tip_header'],
-    async () => {
-      try {
-        if (backupNodes.length === 0) return null
-
-        const size = await Promise.race(backupNodes.map(getKnowledgeSize))
-
-        return size
-      } catch {
-        return null
-      }
+export default function Banner() {
+  const { t } = useTranslation()
+  const tip = useQuery(
+    ['backnode_tip_header', config.CHAIN_TYPE],
+    ({ signal }) => getKnowledgeSize(backupNodes, signal),
+    {
+      enabled: backupNodes.length > 0,
+      refetchInterval: 12 * 1000,
+      retry: false,
     },
-    { refetchInterval: 12 * 1000 },
   )
 
-  const banners: BannerItem[] = [
+  // Share the chart's daily snapshot only when the network has no usable RPC.
+  const showDaily = !backupNodes.length || tip.errorUpdatedAt > tip.dataUpdatedAt
+  const { data: daily } = useQuery(
+    ['SmartChartPage', 'fetchStatisticKnowledgeSize'],
+    explorerService.api.fetchStatisticKnowledgeSize,
     {
-      key: 'hardfork',
-      component: <HardforkBanner />,
-      isHidden: true,
+      enabled: showDaily,
+      select: rows => rows[rows.length - 1],
+      staleTime: ONE_HOUR_MILLISECOND,
+      refetchInterval: ONE_HOUR_MILLISECOND,
+      retry: false,
     },
-    {
-      key: 'knowledge',
-      component: (
-        <div className={styles.root}>
-          <div className={styles.knowledgeBase}>
-            <span>Knowledge Size</span>
-            <br />
-            <div className={styles.ticker}>
-              <NumberTicker value={size ? +size : null} />
-              <span>CKBytes</span>
-              <Link to="/charts/knowledge-size">
-                <BarChartIcon color="white" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      ),
-      isHidden: !IS_MAINNET,
-    },
-    {
-      key: 'force-bridge',
-      component: <ForceBridge />,
-      isHidden: true,
-    },
-    {
-      key: 'fiber',
-      component: (
-        <div className={styles.fiberBanner}>
-          <div className={styles.slogan}>
-            <h1>{t(`banner.fiber_title`)}</h1>
-            <h3>{t(`banner.fiber_subtitle`)}</h3>
-          </div>
-          <div className={styles.links}>
-            <Link to="https://www.fiber.world/" target="_blank" rel="noopener noreferrer">
-              <span>{t(`banner.learn_more`)}</span>
-            </Link>
-            <Tooltip
-              trigger={
-                <Link
-                  to="/fiber/graph/nodes"
-                  aria-disabled
-                  onClick={(e: React.SyntheticEvent<HTMLAnchorElement>) => {
-                    e.preventDefault()
-                  }}
-                >
-                  <span>{t('banner.find_nodes')}</span>
-                </Link>
-              }
-            >
-              {t('banner.coming_soon')}
-            </Tooltip>
-          </div>
-        </div>
-      ),
-      isHidden: IS_MAINNET,
-    },
-  ].filter(b => !b.isHidden)
-
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [exitingIndex, setExitingIndex] = useState<number | null>(null)
-  const exitingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  const goToBanner = useCallback(
-    (index: number) => {
-      if (banners.length <= 1) return
-
-      if (exitingIndex !== null) return
-      if (index === currentIndex) return
-
-      setExitingIndex(currentIndex)
-
-      setCurrentIndex(index)
-
-      if (autoPlayRef.current) {
-        clearInterval(autoPlayRef.current)
-      }
-
-      if (exitingTimeoutRef.current) {
-        clearTimeout(exitingTimeoutRef.current)
-      }
-
-      exitingTimeoutRef.current = setTimeout(() => {
-        setExitingIndex(null)
-        startAutoPlay()
-      }, 800)
-    },
-    /* eslint-disable-next-line react-hooks/exhaustive-deps */
-    [currentIndex, banners.length, exitingIndex],
   )
-
-  const startAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) {
-      clearInterval(autoPlayRef.current)
-    }
-
-    autoPlayRef.current = setInterval(() => {
-      goToBanner((currentIndex + 1) % banners.length)
-    }, 7000)
-  }, [goToBanner, currentIndex, banners.length])
-
-  useEffect(() => {
-    startAutoPlay()
-  }, [startAutoPlay])
+  const size = showDaily ? daily?.knowledgeSize : tip.data
 
   return (
-    <div className={styles.bannerCarousel}>
-      <div className={styles.bannerContainer}>
-        {banners.map((banner, index) => {
-          const isActive = index === currentIndex || index === exitingIndex
-          if (!isActive) return null
-
-          return (
-            <div
-              key={banner.key}
-              className={`
-                ${styles.bannerItem}
-                ${index === currentIndex ? styles.currentBanner : ''}
-                ${index === exitingIndex ? styles.exitingBanner : ''}
-              `}
-            >
-              {banner.component}
-              {index === exitingIndex && <div className={styles.pixelDissolve} />}
-            </div>
-          )
-        })}
-      </div>
-
-      {banners.length > 1 && (
-        <div className={styles.carouselDots}>
-          {banners.map((banner, index) => (
-            <div
-              key={banner.key}
-              className={`${styles.dot} ${index === currentIndex ? styles.activeDot : ''}`}
-              onClick={() => goToBanner(index)}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+    <Link className={styles.knowledge} to="/charts/knowledge-size">
+      <span>
+        {t('statistic.knowledge_size')}
+        {showDaily && daily && <time>{dayjs.unix(+daily.createdAtUnixtimestamp).format('YYYY-MM-DD')}</time>}
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </span>
+      <strong>
+        <NumberTicker value={size == null ? null : Math.floor(size)} /> <small>CKBytes</small>
+      </strong>
+    </Link>
   )
 }

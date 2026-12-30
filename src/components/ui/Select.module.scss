@@ -1,16 +1,16 @@
-$border-color: #e2e8f0;
+$border-color: var(--line);
 $input-bg: transparent;
 $input-bg-dark: rgb(255 255 255 / 10%);
 $input-bg-dark-hover: rgb(255 255 255 / 20%);
-$text-muted: #6b7280;
-$text-foreground: #1f2937;
-$accent-bg: #f3f4f6;
-$accent-foreground: #111827;
+$text-muted: var(--ink-muted);
+$text-foreground: var(--ink);
+$accent-bg: var(--surface-muted);
+$accent-foreground: var(--ink);
 $ring-color: #3b82f6;
 $destructive: #ef4444;
 $shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
-$popover-bg: #fff;
-$popover-foreground: #1f2937;
+$popover-bg: var(--surface);
+$popover-foreground: var(--ink);
 
 .trigger {
   display: flex;

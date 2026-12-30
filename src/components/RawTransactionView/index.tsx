@@ -30,7 +30,7 @@ const RawTransactionView: FC<{ hash: string }> = ({ hash }) => {
       style={{
         borderRadius: 4,
         marginTop: 10,
-        background: '#f5f5f5',
+        background: 'var(--surface-muted)',
         padding: 8,
         overflow: 'auto',
       }}
@@ -55,15 +55,15 @@ const RawTransactionView: FC<{ hash: string }> = ({ hash }) => {
         }
       }}
       theme={{
-        base00: 'white',
-        base01: '#ddd',
-        base02: '#ddd',
-        base03: '#444',
-        base04: 'purple',
-        base05: '#444',
-        base06: '#444',
-        base07: '#444',
-        base08: '#444',
+        base00: 'var(--surface)',
+        base01: 'var(--line)',
+        base02: 'var(--line)',
+        base03: 'var(--ink)',
+        base04: 'var(--chart-secondary)',
+        base05: 'var(--ink)',
+        base06: 'var(--ink)',
+        base07: 'var(--ink)',
+        base08: 'var(--ink)',
         base09: 'var(--primary-color)',
         base0A: 'var(--primary-color)',
         base0B: 'var(--primary-color)',

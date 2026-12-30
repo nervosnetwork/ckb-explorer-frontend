@@ -34,8 +34,8 @@
 .transactionPanel {
   width: 100%;
   margin-top: 4px;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
-  background-color: #fff;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
+  background-color: var(--surface);
   padding: 10px 40px 15px;
   display: flex;
   flex-direction: column;
@@ -77,7 +77,7 @@
     }
 
     :global(.transactionItemBlock) {
-      color: #000;
+      color: var(--ink);
 
       @media (max-width: variables.$mobileBreakPoint) {
         font-weight: normal;
@@ -87,7 +87,7 @@
 
   &::after {
     content: '';
-    background: #e2e2e2;
+    background: var(--line);
     height: 1px;
     width: 100%;
     display: block;
@@ -140,7 +140,7 @@
 
   :global(.transactionItemOutputEmpty) {
     font-size: 16px;
-    color: #666;
+    color: var(--ink-soft);
     margin-top: 18px;
 
     @media (max-width: variables.$mobileBreakPoint) {

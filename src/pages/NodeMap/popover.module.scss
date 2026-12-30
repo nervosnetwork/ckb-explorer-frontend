@@ -1,0 +1,75 @@
+.markdownWrapper {
+  display: flex;
+  margin: 10px 0;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: 'Cascadia Mono', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  .markdownHLine {
+    width: 8px;
+    background-color: #3f4452;
+  }
+
+  .markdownContentContainer {
+    color: #fff;
+    background-color: #23262f;
+    padding-bottom: 6px;
+
+    .markdownText {
+      font-size: 12px;
+      font-weight: 300;
+      padding-left: 15px;
+      color: #fff;
+
+      span {
+        color: #6ce37c;
+        font-weight: 400;
+      }
+
+      .textItem {
+        margin-bottom: 10px;
+
+        p {
+          margin: 4px 0;
+        }
+
+        a {
+          font-size: 12px;
+          color: #00a7f1;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+
+  .tipsHeader {
+    display: flex;
+    align-items: center;
+    margin: 10px 8px 16px 10px;
+    font-size: 16px;
+
+    img {
+      width: 24px;
+      height: 24px;
+      margin-right: 7px;
+    }
+  }
+}
+
+.unknownNodesTitle {
+  color: #6ce37c;
+
+  span {
+    font-size: 16px;
+  }
+}
+
+.unknownNodesContent {
+  color: #fff;
+
+  a {
+    color: #00a7f1;
+    text-decoration: none;
+  }
+}
+

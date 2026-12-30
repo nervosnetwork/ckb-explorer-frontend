@@ -7,7 +7,7 @@
   flex-direction: column;
   justify-content: flex-start;
   padding: 0 40px;
-  background: #fff;
+  background: var(--surface);
 
   &.shadow {
     box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
@@ -29,7 +29,7 @@
     padding: 0 16px;
 
     &.shadow {
-      box-shadow: 1px 1px 3px 0 #dfdfdf;
+      box-shadow: 1px 1px 3px 0 var(--shadow-edge);
     }
   }
 }

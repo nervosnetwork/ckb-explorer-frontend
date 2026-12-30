@@ -13,12 +13,13 @@ import SearchInput from './SearchInput'
 import { isMac } from '../../utils/util'
 
 const Search: FC<{
+  hero?: boolean
   content?: string
   hasButton?: boolean
   onEditEnd?: () => void
   onClear?: () => void
-}> = memo(({ content, hasButton, onEditEnd, onClear }) => {
-  const { keyword, searchValue, setKeyword, handleSearch, isFetching, aggregateSearchResults } = useSearch({
+}> = memo(({ hero, content, hasButton, onEditEnd, onClear }) => {
+  const { keyword, searchValue, clear, handleSearch, isFetching, aggregateSearchResults, inputProps } = useSearch({
     content,
     onEditEnd,
     onClear,
@@ -27,13 +28,7 @@ const Search: FC<{
   const isMobile = useIsMobile()
 
   return (
-    <div
-      className={styles.searchPanel}
-      style={{
-        height: hasButton ? '40px' : '32px',
-        paddingRight: hasButton ? '0' : '8px',
-      }}
-    >
+    <div className={classNames(styles.searchPanel, { [styles.withButton]: hasButton, [styles.hero]: hero })}>
       {isFetching ? (
         <SpinnerIcon className={classNames(styles.preIcon, styles.spinner)} />
       ) : (
@@ -41,26 +36,23 @@ const Search: FC<{
       )}
 
       <SearchInput
-        autoFocus={!isMobile}
-        loading={isFetching}
+        {...inputProps}
+        autoFocus={!isMobile && !hero}
         value={keyword}
-        onChange={event => setKeyword(event.target.value)}
-        onEnter={handleSearch}
-        placeholder={t('navbar.search_placeholder')}
+        aria-label={t('navbar.search_placeholder')}
+        placeholder={hero ? t(isMobile ? 'home.search_short' : 'home.search_hint') : t('navbar.search_placeholder')}
       />
 
       {searchValue && (
-        <SimpleButton className={styles.clear} title="clear" onClick={() => setKeyword('')}>
+        <SimpleButton className={styles.clear} title="clear" onClick={clear}>
           <ClearIcon />
         </SimpleButton>
       )}
-      <div className="text-xs text-gray-500 border border-gray-200 rounded-md px-1 py-0.5 ml-1">
-        {isMac() ? '⌘+K' : 'Ctrl+K'}
-      </div>
+      <kbd className={styles.shortcut}>{isMac() ? '⌘+K' : 'Ctrl+K'}</kbd>
       {hasButton && (
-        <div className={styles.searchButton} onClick={handleSearch}>
+        <button type="button" className={styles.searchButton} onClick={handleSearch}>
           {t('search.search')}
-        </div>
+        </button>
       )}
 
       {(isFetching || aggregateSearchResults) && (

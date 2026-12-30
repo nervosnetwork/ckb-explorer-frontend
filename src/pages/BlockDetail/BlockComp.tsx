@@ -23,7 +23,7 @@ import styles from './styles.module.scss'
 import AddressText from '../../components/AddressText'
 import ComparedToMaxTooltip from '../../components/Tooltip/ComparedToMaxTooltip'
 import Filter from '../../components/Filter'
-import { RawBtcRPC, useLatestBlockNumber } from '../../services/ExplorerService'
+import { RawBtcRPC, useLatestBlockNumberState } from '../../services/ExplorerService'
 import { Transaction } from '../../models/Transaction'
 import { CardHeader } from '../../components/Card/CardHeader'
 import { useCKBNode } from '../../hooks/useCKBNode'
@@ -132,8 +132,8 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
   const isMobile = useIsMobile()
   const { t } = useTranslation()
   const setToast = useSetToast()
-  const backendTipBlockNumber = useLatestBlockNumber()
-  const { data: nodeTipBlockNumber = 0 } = useQuery(
+  const { data: backendTipBlockNumber } = useLatestBlockNumberState()
+  const { data: nodeTipBlockNumber } = useQuery(
     ['node', 'tipBlockNumber'],
     () => nodeService.rpc.getTip().then(tip => parseInt(tip.toString(), 10)),
     {
@@ -152,9 +152,12 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
     content: <div className="monospace truncate">{block.transactionsRoot}</div>,
   }
   const epochStartNumber = Number(block.number) - block.epochIndex
-  const rewardPending = tipBlockNumber - Number(block.number) < DELAY_BLOCK_NUMBER
-  const sentBlockNumber = `${Number(block.number) + DELAY_BLOCK_NUMBER}`
   const blockNumber = Number(block.number)
+  const rewardPending =
+    tipBlockNumber != null && tipBlockNumber >= blockNumber
+      ? tipBlockNumber - blockNumber < DELAY_BLOCK_NUMBER
+      : undefined
+  const sentBlockNumber = `${blockNumber + DELAY_BLOCK_NUMBER}`
 
   const toHexString = (num: number, length: number) => `0x${num.toString(16).padStart(length, '0')}`
   const EpochInfoTooltip = () => (
@@ -175,7 +178,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
       <div className="grid grid-cols-4 gap-2 text-nowrap">
         <span>Epoch length</span>
         <span className="text-right">{localeNumberString(block.epochLength)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochLength), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"
@@ -190,7 +193,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
 
         <span>Epoch index</span>
         <span className="text-right">{localeNumberString(block.epochIndex)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochIndex), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"
@@ -205,7 +208,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
 
         <span>Block index</span>
         <span className="text-right">{numberToOrdinal(Number(block.epochIndex) + 1)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochIndex + 1), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"
@@ -246,7 +249,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
               <Link
                 to={`/block/${blockNumber + 1}`}
                 className={styles.next}
-                data-disabled={!blockNumber || +blockNumber >= +tipBlockNumber}
+                data-disabled={!blockNumber || tipBlockNumber == null || blockNumber >= tipBlockNumber}
               >
                 <LeftArrow />
               </Link>
@@ -355,13 +358,16 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
           {
             title: t('block.miner_reward'),
             tooltip: t('glossary.miner_reward'),
-            content: (
-              <BlockMinerReward
-                value={rewardPending ? t('block.pending') : <Capacity capacity={shannonToCkb(block.minerReward)} />}
-                tooltip={rewardPending ? t('block.pending_tip') : t('block.reward_sent_tip')}
-                sentBlockNumber={sentBlockNumber}
-              />
-            ),
+            content:
+              rewardPending == null ? (
+                '—'
+              ) : (
+                <BlockMinerReward
+                  value={rewardPending ? t('block.pending') : <Capacity capacity={shannonToCkb(block.minerReward)} />}
+                  tooltip={rewardPending ? t('block.pending_tip') : t('block.reward_sent_tip')}
+                  sentBlockNumber={sentBlockNumber}
+                />
+              ),
           },
         ]
       : []),

@@ -1,6 +1,13 @@
 {
   "translation": {
+    "appearance": {
+      "title": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "common": {
+      "close": "Close",
       "copied": "Copied",
       "copy": "Copy",
       "detail": "Detail",
@@ -18,6 +25,10 @@
       "seconds": "SECS",
       "minaraTime": "Est May 10th 2022",
       "extra": "Extra",
+      "load_failed": "Could not load data.",
+      "refresh_failed": "Refresh failed. Showing the last available data.",
+      "retry": "Retry",
+      "stats_retrying": "Network statistics could not be updated. Retrying automatically.",
       "no_data": "No Data"
     },
     "unit": {
@@ -196,6 +207,7 @@
       "wallet": "Wallet",
       "charts": "Charts",
       "fee_rate": "Fee Rate",
+      "nodes_map": "Nodes Map",
       "nervos_dao": "Nervos DAO",
       "faucet": "Faucet",
       "rgbpp": "RGB++",
@@ -210,8 +222,8 @@
       "mainnet": "LINA",
       "testnet": "TESTNET",
       "language": "Language",
-      "language_en": "EN",
-      "language_zh": "简体中文",
+      "language_en": "English",
+      "language_zh": "中文",
       "node": "Node",
       "home": "Home",
       "wallets": "Wallets",
@@ -319,6 +331,24 @@
       "node_count": "Node Count",
       "node_distribution": "Node Distribution",
       "node_geo_distribution": "Node Geo Distribution",
+      "node_geo": {
+        "globe_link": "3D Globe",
+        "map_link": "2D Map",
+        "overview": "Node overview",
+        "located": "Mapped nodes",
+        "locations": "Locations",
+        "legend": "Larger dots indicate more nodes",
+        "drag": "Drag to rotate",
+        "zoom": "<keycap>Ctrl</keycap> / <keycap>⌘ Cmd</keycap> + scroll to zoom",
+        "zoom_help": "Hold <keycap>Ctrl</keycap> or <keycap>⌘ Cmd</keycap> and scroll to zoom",
+        "controls": "Map controls",
+        "pause": "Pause animation",
+        "play": "Play animation",
+        "arcs": "Arcs",
+        "reset": "Reset view",
+        "unavailable": "The 3D map requires a browser with WebGL support.",
+        "load_error": "Could not load node data. Please try again later."
+      },
       "total_supply": "Total Supply",
       "circulating_supply": "Circulating Supply",
       "burnt": "Burnt",
@@ -408,6 +438,9 @@
       }
     },
     "home": {
+      "search_hint": "Search by address, transaction hash, block, or token",
+      "search_short": "Address, tx hash, block…",
+      "tx_count": "TXs",
       "height": "Height",
       "transactions": "Transactions",
       "block_reward": "Reward (CKB)",

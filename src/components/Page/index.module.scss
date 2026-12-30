@@ -1,7 +1,8 @@
 .pagePanel {
   width: 100%;
-  min-height: 100%;
-  background-color: #f9f9f9;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--canvas);
   box-sizing: border-box;
   position: relative;
   display: flex;

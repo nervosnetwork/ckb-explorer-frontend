@@ -3,20 +3,21 @@
 .container {
   width: 100%;
   margin-top: 4px;
-  border-radius: 4px;
-  box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--panel-shadow);
   overflow: hidden;
   font-size: 1rem;
 }
 
 .item {
-  background: #fff;
+  background: var(--surface);
 
   &:not(:last-child) {
     margin-bottom: 4px;
   }
 
-  padding: 1.25rem 2.5rem;
+  padding: 18px clamp(12px, 2vw, 28px);
 
   .address {
     max-width: 100%;
@@ -44,7 +45,7 @@
     .label {
       flex: 1;
       display: flex;
-      align-items: 4px;
+      align-items: center;
       gap: 6px;
 
       span {
@@ -52,7 +53,7 @@
         padding: 5px 8px;
         font-size: 0.75rem;
         line-height: 1;
-        color: #ffa800;
+        color: #8a5200;
         border: 1px solid #ffdba6;
         background-color: #fffcf2;
 
@@ -90,7 +91,7 @@
 
     .asset,
     .parenthesis {
-      color: #999;
+      color: var(--ink-muted);
 
       &[data-diff-status='positive'] {
         color: var(--primary-color);
@@ -105,11 +106,11 @@
   .multipleAsset {
     display: flex;
     justify-content: space-between;
-    background: rgb(250 250 250);
+    background: var(--surface-muted);
     padding: 0 8px;
 
     .asset {
-      color: #999;
+      color: var(--ink-muted);
 
       &[data-diff-status='positive'] {
         color: var(--primary-color);
