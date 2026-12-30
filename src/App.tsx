@@ -6,14 +6,9 @@ import { DASQueryContextProvider } from './hooks/useDASAccount'
 import { CKBNodeProvider } from './hooks/useCKBNode'
 import Decoder from './components/Decoder'
 import config from './config'
+import { ThemeContext, useThemeSettings } from './theme'
 
 const { BACKUP_NODES: backupNodes } = config
-
-const appStyle = {
-  width: '100vw',
-  height: '100vh',
-  maxWidth: '100%',
-}
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,9 +23,10 @@ const queryClient = new QueryClient({
 })
 
 const App = () => {
+  const theme = useThemeSettings()
   return (
-    <>
-      <div style={appStyle} data-net={isMainnet() ? 'mainnet' : 'testnet'}>
+    <ThemeContext.Provider value={theme}>
+      <div data-net={isMainnet() ? 'mainnet' : 'testnet'}>
         <QueryClientProvider client={queryClient}>
           <CKBNodeProvider defaultEndpoint={backupNodes[0]}>
             <DASQueryContextProvider>
@@ -41,7 +37,7 @@ const App = () => {
         </QueryClientProvider>
       </div>
       <Decoder />
-    </>
+    </ThemeContext.Provider>
   )
 }
 

@@ -1,0 +1,70 @@
+.networkButton {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 44px;
+  color: var(--nav-accent);
+  cursor: pointer;
+
+  @media (width >= 1024px) {
+    margin-right: 24px;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  svg {
+    transform: rotate(180deg);
+  }
+
+  @media (width < 460px) {
+    font-size: 12px;
+  }
+}
+
+.version {
+  min-height: 12px;
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 400;
+}
+
+.networkMenu.networkMenu {
+  width: max-content;
+  min-width: var(--radix-popper-anchor-width);
+  padding: 4px;
+  border-radius: 8px;
+  background: #1a1c1e;
+  color: #d8d8d8;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
+
+  a {
+    display: block;
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    text-transform: capitalize;
+    border-radius: 4px;
+
+    & + a {
+      margin-top: 4px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 7%);
+      color: var(--brand-light);
+    }
+  }
+}

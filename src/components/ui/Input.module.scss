@@ -1,8 +1,8 @@
-$borderInput: #e2e8f0;
+$borderInput: var(--line);
 $background: transparent;
 $inputDark: rgb(255 255 255 / 10%);
-$textForeground: #1f2937;
-$textMutedForeground: #6b7280;
+$textForeground: var(--ink);
+$textMutedForeground: var(--ink-muted);
 $primary: #3b82f6;
 $primaryForeground: #fff;
 $ring: #3b82f6;

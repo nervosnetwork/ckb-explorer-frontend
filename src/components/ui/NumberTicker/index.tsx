@@ -1,52 +1,58 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import classnames from 'classnames'
+import { useMediaQuery } from '../../../hooks/browser'
+import styles from './index.module.scss'
 
 interface NumberTickerProps {
   value: number | null
-  duration?: number // duration in milliseconds
+  duration?: number
   className?: string
 }
 
-export function NumberTicker({
-  value,
-  duration = 1000, // default animation duration: 1 second
-  className = '',
-}: NumberTickerProps) {
-  const [displayValue, setDisplayValue] = useState(value)
-  const prevValueRef = useRef(value ?? 0) // Store the previous value
-  const animationFrame = useRef<number>()
+const formatter = new Intl.NumberFormat('en-US')
 
-  useEffect(() => {
-    if (typeof value !== 'number') {
+export function NumberTicker({ value, duration = 1000, className }: NumberTickerProps) {
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const counter = useRef<HTMLSpanElement>(null)
+  const current = useRef(0)
+
+  useLayoutEffect(() => {
+    const el = counter.current
+    const start = current.current
+    if (!el || value == null || reducedMotion || duration <= 0 || start === value) {
+      current.current = value ?? 0
       return
     }
-    const startValue = prevValueRef.current // Previous value
-    const targetValue = value // New value
+
     const startTime = performance.now()
-
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime
-      const progress = Math.min(elapsed / duration, 1) // Progress between 0 and 1
-
-      // Calculate interpolated value
-      const interpolatedValue = Math.floor(startValue + (targetValue - startValue) * progress)
-      setDisplayValue(interpolatedValue)
-
-      if (progress < 1) {
-        animationFrame.current = requestAnimationFrame(animate)
+    let frame: number
+    const animate = (now: number) => {
+      const progress = Math.min(1, Math.max(0, (now - startTime) / duration))
+      const next = Math.round(value + (start - value) * (1 - progress) ** 3)
+      if (progress === 1 || next === value) {
+        current.current = value
+        el.textContent = ''
+        return
       }
+      if (next !== current.current) {
+        el.textContent = formatter.format(next)
+        current.current = next
+      }
+      frame = requestAnimationFrame(animate)
     }
 
-    // Start animation
-    if (animationFrame.current) cancelAnimationFrame(animationFrame.current)
-    animationFrame.current = requestAnimationFrame(animate)
-
-    // Update the previous value reference
-    prevValueRef.current = value
-
+    el.textContent = formatter.format(start)
+    frame = requestAnimationFrame(animate)
     return () => {
-      if (animationFrame.current) cancelAnimationFrame(animationFrame.current)
+      cancelAnimationFrame(frame)
+      el.textContent = ''
     }
-  }, [value, duration])
+  }, [value, duration, reducedMotion])
 
-  return <span className={className}>{displayValue?.toLocaleString('en') ?? '--,---,---'}</span>
+  return (
+    <span className={classnames(styles.ticker, className)}>
+      <span ref={counter} aria-hidden="true" />
+      <span>{value == null ? '—' : formatter.format(value)}</span>
+    </span>
+  )
 }

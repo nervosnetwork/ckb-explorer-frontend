@@ -15,12 +15,12 @@
 
 .daoTabBarPanel {
   width: 100%;
-  background: white;
+  background: var(--surface);
   display: flex;
   margin-top: 20px;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 2px 2px 6px 0 #dfdfdf;
+  box-shadow: 2px 2px 6px 0 var(--shadow-edge);
   padding: 10px 40px;
   font-size: 18px;
   border-radius: 6px 6px 0 0;
@@ -75,7 +75,7 @@
     :global(.tabBarNormal) {
       width: 140px;
       text-align: center;
-      color: #000;
+      color: var(--ink);
       font-weight: normal;
       font-size: 18px;
 
@@ -88,7 +88,7 @@
       width: 140px;
       text-align: center;
       font-size: 18px;
-      color: #000;
+      color: var(--ink);
       font-weight: bold;
       border-bottom: 3px solid var(--primary-color);
 

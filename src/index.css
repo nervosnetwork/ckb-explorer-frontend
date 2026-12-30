@@ -3,6 +3,12 @@
 
 @theme inline {
   --color-primary: var(--primary-color);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
 }
 
 
@@ -34,8 +40,8 @@ html {
 
 body {
   font-feature-settings: "tnum","tnum";
-  background-color: #fff;
-  color: #000000d9;
+  background-color: var(--canvas);
+  color: var(--ink);
   font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
   font-size: 14px;
   font-variant: tabular-nums;
@@ -53,7 +59,7 @@ hr {
 }
 
 h1,h2,h3,h4,h5,h6 {
-  color: #000000d9;
+  color: var(--ink);
   font-weight: 500;
   margin-bottom: .5em;
   margin-top: 0

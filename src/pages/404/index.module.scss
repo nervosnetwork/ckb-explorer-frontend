@@ -7,12 +7,12 @@
 
 .notFoundImage {
   width: 1038px;
-  height: 480px;
+  max-width: 100%;
+  height: auto;
   margin: 0 auto;
   display: block;
 
   @media (width <= variables.$mobileBreakPoint) {
     width: 282px;
-    height: 130px;
   }
 }

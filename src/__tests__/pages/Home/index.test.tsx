@@ -28,7 +28,7 @@ jest.mock('../../../services/ExplorerService', () => ({
 }))
 jest.mock('../../../components/Header', () => ({ useShowSearchBarInHeader: jest.fn() }))
 jest.mock('../../../components/Search', () => () => null)
-jest.mock('../../../pages/Home/Banner', () => () => null)
+jest.mock('../../../pages/Home/Banner', () => ({ __esModule: true, default: () => null, FiberLink: () => null }))
 jest.mock('../../../pages/Home/Banner/HalvingBanner', () => ({ HalvingBanner: () => null }))
 jest.mock('../../../pages/Home/TableCard', () => ({
   BlockCardItem: () => <div>Block row</div>,
@@ -79,7 +79,7 @@ it('fetches only the displayed rows and leaves full pagination to the list pages
   expect(nodeService.rpc.getTip).not.toHaveBeenCalled()
   expect(nodeService.getConsensus).not.toHaveBeenCalled()
 
-  const more = screen.getAllByText(/more/i)
+  const more = screen.getAllByText(/view all/i)
   fireEvent.click(more[0])
   expect(screen.getByRole('status').textContent).toMatch(/\/block\/list$/)
   fireEvent.click(more[1])

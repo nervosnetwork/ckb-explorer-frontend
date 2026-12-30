@@ -1,358 +1,224 @@
-@use '../../styles/variables.module';
+.addressContentPanel {
+  display: flex;
+  flex-direction: column;
+  margin-block: clamp(20px, 3vw, 38px) 40px;
+  color: var(--ink);
+
+  h2 {
+    font-weight: 600;
+    font-size: 19px;
+    margin: 0;
+  }
+}
+
+.addressOverviewCard,
+.transactionListOptionsCard {
+  padding: clamp(14px, 2vw, 26px);
+  box-shadow: var(--panel-shadow);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.addressOverviewCard h2 {
+  margin-bottom: 16px;
+}
+
+.addressLockScriptPanel {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.addressWidthModify {
+  width: 100%;
+}
+
+.addressLockScriptController {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 42px;
+  font-weight: 600;
+  background: none;
+  cursor: pointer;
+  color: var(--brand-ink);
+  border: none;
+  padding: 0;
+}
+
+.scriptToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scriptHash {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.addressUDTAssetsPanel {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+
+  [data-slot='tabs-list'] [data-slot='tabs-trigger'] {
+    color: var(--ink-soft);
+    background-color: transparent;
+
+    &[data-state='active'] {
+      color: var(--brand-ink);
+    }
+  }
+}
+
+.addressAssetsTabPaneTitle {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.assetCardList {
+  background: var(--surface-muted);
+  padding: 4px clamp(8px, 1.5vw, 18px);
+  border-radius: 10px;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 16px;
+
+  > * {
+    min-width: 0;
+  }
+}
 
 .inscriptions {
-  overflow-x: auto;
+  overflow: auto;
   width: 100%;
-  scrollbar-gutter: stable;
-
-  @media (width >= variables.$extraLargeBreakPoint) {
-    max-height: 220px;
-  }
-
-  @media (width <= variables.$extraLargeBreakPoint) {
-    max-height: 310px;
-  }
+  max-height: 310px;
 
   ul {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
     gap: 1rem;
   }
 }
 
-.addressOverviewCard:not(
-    [_='This `:not` selector is used to increase the specificity of the selector and serves no other purpose.']
-  ) {
-  margin-top: 24px;
-  padding-bottom: 40px;
-
-  .cardTitle {
-    display: flex;
-    align-items: center;
-    height: 56px;
-    color: #333;
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  @media (width <= variables.$mobileBreakPoint) {
-    margin-top: 20px;
-    padding-bottom: 16px;
-  }
-}
-
-.addressUDTAssetsPanel + .addressLockScriptPanel {
-  margin-top: 24px;
-}
-
-.addressWidthModify {
-  max-width: 80%;
-
-  @media (width <= variables.$extraLargeBreakPoint) {
-    max-width: 40%;
-  }
-
-  @media (width <= variables.$mobileBreakPoint) {
-    max-width: 100%;
-  }
+.transactionListOptionsCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding-block: 12px;
+  gap: 14px;
+  border-radius: 14px 14px 0 0;
 }
 
 .txHeaderLabels {
-  height: 80px;
   display: flex;
-  align-items: stretch;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    height: 50px;
-  }
+  gap: 20px;
+  white-space: nowrap;
+  overflow-x: auto;
 
   a {
     display: flex;
     align-items: center;
-    position: relative;
-    height: 100%;
-    font-size: 20px;
-    font-weight: 400;
-    white-space: nowrap;
+    min-height: 46px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    border-bottom: 3px solid transparent;
 
-    &[data-is-active='true'] {
+    &[aria-current='page'] {
       font-weight: 600;
-    }
-
-    &:hover {
-      color: var(--primary-color-hover);
+      color: var(--brand-ink);
+      border-color: var(--primary-color);
     }
   }
 }
 
-.transactionListOptionsCard:not(
-    [_='This `:not` selector is used to increase the specificity of the selector and serves no other purpose.']
-  ) {
-  margin-top: 24px;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    padding-bottom: 16px;
-  }
-
-  .cardHeader {
-    padding: 0;
-    overflow: auto;
-    scrollbar-gutter: stable;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-}
-
-.searchOptionsAndModeSwitch {
-  display: flex;
-  gap: 40px;
-
-  @media (width <= variables.$extraLargeBreakPoint) {
-    gap: 1rem;
-  }
-
-  @media (width <= variables.$mobileBreakPoint) {
-    flex-direction: column-reverse;
-    align-items: flex-end;
-  }
-}
-
-.sortAndFilter {
-  display: flex;
-  align-items: center;
-
-  svg {
-    cursor: pointer;
-  }
-
-  &[data-is-active='true'] {
-    svg {
-      path {
-        fill: var(--primary-color);
-      }
-    }
-  }
-}
-
-.layoutButtons {
-  width: 240px;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    width: 100%;
-  }
-}
-
-.liteTransactionHeader {
-  display: flex;
+.addressTransactionsPanel {
   width: 100%;
-  background-color: #fff;
   margin-top: 4px;
-  padding: 23px 40px 22px;
-  flex-direction: row;
-  align-items: center;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 19px;
-  color: #333;
-
-  > div {
-    &:first-child {
-      width: 28%;
-    }
-
-    &:nth-child(2) {
-      width: 13%;
-    }
-
-    &:nth-child(3) {
-      width: 20%;
-    }
-
-    &:nth-child(4) {
-      width: 20%;
-    }
-
-    &:last-child {
-      width: 19%;
-      text-align: right;
-      padding: 0;
-    }
-  }
 }
 
 .openInNew {
-  display: flex;
+  display: inline-flex;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 100%;
+  width: 40px;
+  height: 40px;
+  color: var(--ink-soft);
 
   &:hover {
-    color: var(--primary-color-hover);
+    color: var(--brand-ink);
   }
 }
 
 .dasAccount {
   display: flex;
   align-items: center;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
   height: 32px;
-  border-radius: 4px;
-  padding: 0 4px;
-  margin-left: 20px;
-  max-width: 152px;
-  font-size: 16px;
+  border-radius: 20px;
+  padding: 0 9px;
+  max-width: 180px;
+  font-size: 14px;
   font-weight: 500;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    max-width: 90px;
-    font-size: 13px;
-  }
+  color: var(--ink-soft);
 
   img {
     width: 20px;
     height: 20px;
-    margin-right: 2px;
     border-radius: 50%;
   }
 
   span {
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #333;
   }
 }
 
-.noRecords {
+.noRecords,
+.cardFooterPanel,
+.notice {
   display: flex;
-  background: #fff;
   justify-content: center;
   align-items: center;
-  height: 3rem;
-  font-size: 1rem;
-}
-
-.assetCardList {
-  margin-top: 10px;
-  background-color: #f1f1f1;
-  padding: 6px 25px;
-  border-radius: 4px;
-  width: 100%;
-  display: flex;
-  flex-flow: row wrap;
-  gap: 1rem;
-}
-
-.scriptToggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.scriptHash {
-  margin-top: 12px;
-  padding: 12px 24px;
-  background: #f7f7f7;
-  word-break: break-all;
-}
-
-.cardFooterPanel {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 50px;
-  background: white;
-  flex-direction: row;
-  justify-content: center;
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 2px 6px 0 rgb(0 0 0 / 12%);
-}
-
-.cardFooterButton {
-  height: 30px;
-  line-height: 30px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  background: rgb(245 245 245);
-  letter-spacing: 1px;
-  color: rgb(0 0 0);
-  pointer-events: auto;
+  background: var(--surface);
+  color: var(--ink-muted);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
 }
 
 .notice {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 12px;
+  border-radius: 0;
   font-size: 14px;
-  color: #ffb21e;
-  border: 1px solid #ffdba6;
-  background-color: #fffcf2;
 }
 
-.professionalLiteBox {
-  margin-left: 10px;
-
-  @media (width <= variables.$mobileBreakPoint) {
-    width: 100%;
-  }
-
-  .button {
-    height: 40px;
-    width: 120px;
-    text-align: center;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 38px;
-    color: #333;
-    background: #fff;
-    border: 1px solid #e5e5e5;
-    cursor: pointer;
-    box-shadow: none !important;
-
-    &:first-child {
-      border-radius: 4px 0 0 4px;
-    }
-
-    &:last-child {
-      border-radius: 0 4px 4px 0;
-    }
-
-    @media (width <= variables.$mobileBreakPoint) {
-      height: 40px;
-      width: 50%;
-    }
-  }
-
-  .selected {
-    color: #fff;
-    background: #333;
-    border-color: #333 !important;
-
-    &:hover {
-      background: #333;
-    }
-  }
-
-  @media (width <= variables.$mobileBreakPoint) {
-    border-top: 1px solid #e5e5e5;
-    padding-top: 16px;
-    margin: 0;
-  }
+.cardFooterButton {
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
 }
 
 .copyCodeHash {
   display: flex;
   align-items: center;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--line);
   margin-top: 4px;
   padding-top: 4px;
 }
@@ -362,95 +228,31 @@
   height: 16px;
   cursor: pointer;
   margin-left: auto;
-  color: #f1f1f1;
-  transition: color 0.1s ease;
-
-  &:hover {
-    color: var(--primary-color-hover) !important;
-  }
-}
-
-.addressLockScriptPanel {
-  display: flex;
-  flex-direction: column;
-}
-
-.addressContentPanel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 25px;
-  margin-bottom: 40px;
-
-  @media (max-width: variables.$mobileBreakPoint) {
-    margin: 0;
-    padding: 20px;
-  }
-}
-
-.addressLockScriptController {
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--primary-color);
-  display: flex;
-  align-items: center;
-
-  > img {
-    width: 12px;
-    height: 12px;
-    margin: 2px 0 0 5px;
-  }
-
-  @media (max-width: variables.$mobileBreakPoint) {
-    font-size: 14px;
-    margin-top: 0;
-
-    > img {
-      margin: 0 0 0 5px;
-    }
-  }
-}
-
-.addressTransactionsPanel {
-  width: 100%;
-  margin-top: 4px;
-
-  @media (max-width: variables.$mobileBreakPoint) {
-    :global(.transactionPanel):first-child {
-      margin-top: 0;
-      box-shadow: none;
-    }
-  }
-}
-
-.addressAssetsTabPaneTitle {
-  font-family: Roboto, sans-serif;
-  color: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 19px;
-  letter-spacing: 0;
-  text-align: left;
-}
-
-.addressUDTAssetsPanel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  @media (max-width: variables.$mobileBreakPoint) {
-    padding-top: 16px;
-    border-top: 1px solid #f5f5f5;
-  }
 }
 
 .scriptIcon {
   display: flex;
   white-space: nowrap;
   gap: 1ch;
+}
 
-  svg {
-    fill: #666;
+@media (width <= 760px) {
+  .transactionListOptionsCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .txHeaderLabels {
+    gap: 14px;
+
+    a {
+      font-size: 14px;
+      white-space: normal;
+    }
+  }
+
+  .scriptHash {
+    font-size: 13px;
   }
 }

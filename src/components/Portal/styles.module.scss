@@ -19,7 +19,7 @@
     top: 2px;
     bottom: 2px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--surface);
     opacity: 0.6;
   }
 
@@ -97,7 +97,7 @@
       }
 
       50% {
-        background: #eee;
+        background: var(--line);
       }
 
       100% {
@@ -128,7 +128,7 @@
       }
 
       50% {
-        background: #eee;
+        background: var(--line);
       }
 
       100% {

@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */
+import { ChevronDown } from 'lucide-react'
 import classNames from 'classnames'
 import { useEffect, useState } from 'react'
 import OutsideClickHandler from 'react-outside-click-handler'
 import styles from './index.module.scss'
-import Arrow from '../../assets/arrow_down_black.png'
 
 type Option = Record<'label' | 'value', string>
 type Props = {
@@ -78,7 +78,7 @@ function CommonSelect({ options, onChange, value: parentValue, defaultValue, pla
       <div onClick={toggleExpand} className={classNames(styles.select, className)}>
         <div className={styles.value}>
           {parentValue ?? value ?? placeholder}
-          <img src={Arrow} alt="arrow" className={styles.arrow} data-is-flipped={isExpanded} />
+          <ChevronDown aria-hidden size={16} className={styles.arrow} data-is-flipped={isExpanded} />
         </div>
         {isExpanded && (
           <div className={styles.options}>

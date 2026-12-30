@@ -6,7 +6,7 @@
   height: 20px;
   justify-content: space-between;
   margin-bottom: 15px;
-  color: #000;
+  color: var(--ink);
 
   @media (max-width: variables.$mobileBreakPoint) {
     margin: 5px 10px;
@@ -34,7 +34,7 @@
   :global(.transactionRewardTitle) {
     margin-left: 10px;
     margin-top: 12px;
-    color: #666;
+    color: var(--ink-soft);
 
     @media (min-width: variables.$mobileBreakPoint) {
       display: none;

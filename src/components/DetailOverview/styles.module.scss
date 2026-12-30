@@ -1,0 +1,239 @@
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  color: var(--ink);
+}
+
+.identity,
+.actions,
+.symbol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.identity {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(23px, 2.1vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    font-weight: 650;
+  }
+}
+
+.symbol {
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-radius: 11px;
+}
+
+.hash {
+  grid-column: 1 / -1;
+  line-height: 1.6;
+  font-size: 14px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.actions {
+  gap: 8px;
+  flex-wrap: wrap;
+
+  button,
+  > a,
+  label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--brand-ink);
+      background: var(--brand-soft);
+    }
+  }
+
+  > div {
+    width: auto;
+  }
+
+  canvas {
+    z-index: 5;
+  }
+}
+
+.metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  font-variant-numeric: tabular-nums;
+
+  &[data-kind='transaction'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &[data-kind='balances'] .metric:first-child {
+    background: var(--brand-soft);
+    border-radius: 10px;
+    color: var(--brand-ink);
+
+    dt {
+      color: inherit;
+    }
+
+    dd {
+      font-size: clamp(20px, 1.65vw, 24px);
+    }
+  }
+}
+
+.metric {
+  padding: 16px;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  dt,
+  dd {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    line-height: 1.45;
+  }
+
+  dt {
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  dd {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 7px 0 0;
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  [data-type='value'] {
+    font-size: inherit;
+    flex-wrap: wrap;
+    white-space: normal;
+    min-width: 0;
+  }
+}
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  gap: 3px;
+
+  button {
+    flex: 1 0 auto;
+    font-size: 14px;
+    font-weight: 550;
+    background: none;
+    color: var(--ink-soft);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--brand-ink);
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--brand-ink);
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: var(--panel-shadow);
+    }
+  }
+}
+
+@media (700px < width <= 1120px) {
+  .metrics[data-kind='balances'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 920px) {
+  .metrics[data-kind='transaction'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 700px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 16px;
+  }
+
+  .hash {
+    grid-row: 2;
+    font-size: 13px;
+  }
+
+  .metric {
+    padding: 11px 10px;
+
+    dd {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+  }
+
+  .metrics[data-kind='activity'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .switcher {
+    width: 100%;
+
+    button {
+      min-height: 38px;
+    }
+  }
+}
+
+@media (width <= 520px) {
+  .metrics[data-kind='transaction'] {
+    .metric[data-wide='true'] {
+      grid-column: 1 / -1;
+    }
+
+    .metric dd {
+      font-size: 15px;
+    }
+  }
+}
+
+@media (width < 370px) {
+  .metrics[data-kind='transaction'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

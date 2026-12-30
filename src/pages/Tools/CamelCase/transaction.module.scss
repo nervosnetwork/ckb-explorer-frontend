@@ -20,14 +20,14 @@
   .content {
     position: relative;
     padding: 8px 24px 8px 8px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--line);
     border-radius: 4px;
 
     .copy {
       position: absolute;
       top: 8px;
       right: 8px;
-      color: #999;
+      color: var(--ink-muted);
       width: 16px;
       cursor: pointer;
 
@@ -44,7 +44,7 @@
     button {
       padding: 8px 16px;
       font-weight: 500;
-      color: #fff;
+      color: var(--on-primary);
       background-color: var(--primary-color);
       border: none;
       cursor: pointer;

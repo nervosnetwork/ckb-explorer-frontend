@@ -28,7 +28,7 @@ const _BlockCardItem: FC<{
   const parsedBlockCreateAt = useParsedDate(block.timestamp)
 
   return (
-    <div className={styles.blockCardPanel}>
+    <div className={styles.row}>
       <div className="blockCardHeight">
         <div>
           <span>#</span>
@@ -40,7 +40,7 @@ const _BlockCardItem: FC<{
       <div className="blockCardMiner">
         <div>
           <span className="blockCardMinerHash">{t('home.miner')}</span>
-          <TableMinerContentItem content={deprecatedAddrToNewAddr(block.minerHash)} fontSize="14px" />
+          <TableMinerContentItem content={deprecatedAddrToNewAddr(block.minerHash)} fontSize="13px" />
         </div>
         <div className="blockCardReward">
           <span>{`${t('home.reward')}`}</span>
@@ -48,12 +48,13 @@ const _BlockCardItem: FC<{
             <span data-role="int">{int}</span>
             {dec ? <span data-role="dec" className="monospace">{`.${dec}`}</span> : null}
             {isDelayBlock ? <span data-role="suffix">+</span> : null}
+            <span data-role="unit">CKB</span>
           </div>
         </div>
       </div>
 
       <div className="blockCardTransaction">
-        <span className="blockCardTransactionCount">{`${block.transactionsCount} TXs`}</span>
+        <span className="blockCardTransactionCount">{`${block.transactionsCount} ${t('home.tx_count')}`}</span>
         <span className="blockCardLiveCells">
           {`${liveCellChanges >= 0 ? '+' : '-'}${Math.abs(liveCellChanges)} ${t('home.cells')}`}
         </span>
@@ -87,7 +88,7 @@ const _TransactionCardItem: FC<{
 
   const [int, dec] = new BigNumber(shannonToCkb(transaction.capacityInvolved)).toFormat(2).split('.')
   return (
-    <div className={styles.transactionCardPanel}>
+    <div className={`${styles.row} ${styles.transaction}`}>
       <div className="transactionCardHash">
         <AddressText
           linkProps={{

@@ -21,7 +21,7 @@
   width: 112px;
   height: 8px;
   border-radius: 8px;
-  background: #f5f5f5;
+  background: var(--surface-muted);
   overflow: hidden;
 
   .block {
@@ -42,14 +42,14 @@
   display: flex;
   align-items: center;
   font-size: 16px;
-  color: #333;
+  color: var(--ink);
 }
 
 .tokensCard {
   margin-top: 10px;
   padding: 0 24px;
   font-size: 14px;
-  color: #333;
+  color: var(--ink);
 }
 
 .tokenInfo {
@@ -57,7 +57,7 @@
   grid-template-columns: 40px 16px min-content 16px auto;
   grid-template-rows: 20px;
   padding: 16px 0;
-  border-bottom: 1px solid #f5f5f5;
+  border-bottom: 1px solid var(--line);
 
   .icon {
     width: auto;
@@ -78,7 +78,7 @@
     margin-top: 2px;
     font-size: 12px;
     line-height: normal;
-    color: #999;
+    color: var(--ink-muted);
 
     .helpIcon {
       width: 16px;
@@ -91,7 +91,7 @@
     margin-top: 4px;
     font-size: 12px;
     line-height: 20px;
-    color: #666;
+    color: var(--ink-soft);
   }
 
   .progress {
@@ -130,7 +130,7 @@
   overflow: hidden;
   line-height: 1.5715;
   font-size: 14px;
-  color: #333;
+  color: var(--ink);
   max-width: 100%;
 
   /* stylelint-disable-next-line selector-class-pattern */
@@ -143,11 +143,11 @@
   border-collapse: collapse;
 
   thead tr {
-    border-bottom: 4px solid #e5e5e5;
+    border-bottom: 4px solid var(--line);
   }
 
   tbody {
-    background-color: #fff;
+    background-color: var(--surface);
   }
 
   tbody tr {
@@ -161,7 +161,7 @@
       display: block;
       width: calc(100% - $paddingX * 2);
       height: 1px;
-      background: #e5e5e5;
+      background: var(--line);
     }
 
     .colCreatedTime {
@@ -171,7 +171,7 @@
   }
 
   th {
-    background: #fff;
+    background: var(--surface);
     font-weight: 600;
     text-align: left;
 
@@ -227,7 +227,7 @@
           align-items: center;
           line-height: normal;
           font-size: 14px;
-          color: #333;
+          color: var(--ink);
           overflow: hidden;
 
           .link {
@@ -240,7 +240,7 @@
           .name {
             margin-left: 8px;
             font-size: 12px;
-            color: #999;
+            color: var(--ink-muted);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -256,7 +256,7 @@
         .description {
           line-height: normal;
           font-size: 12px;
-          color: #666;
+          color: var(--ink-soft);
           margin-top: 8px;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -273,7 +273,7 @@
       display: flex;
       align-items: center;
       font-size: 14px;
-      color: #000;
+      color: var(--ink);
 
       .mintStatus {
         width: 88px;
@@ -305,7 +305,7 @@
 }
 
 .pagination {
-  border-top: 4px solid #e5e5e5;
+  border-top: 4px solid var(--line);
 
   @media (width <= variables.$mobileBreakPoint) {
     border-top: 0;
@@ -330,7 +330,7 @@
 
   .currentPath {
     font-size: 14px;
-    color: #333;
+    color: var(--ink);
     font-weight: normal;
   }
 
@@ -346,7 +346,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #333;
+    color: var(--ink);
     border: 1px solid #8a8a8a;
     border-radius: 14px;
 
@@ -361,7 +361,7 @@
   height: 100px;
   line-height: 100px;
   width: 100%;
-  background-color: #fff;
+  background-color: var(--surface);
   text-align: center;
   font-size: 16px;
   margin-top: 4px;
@@ -387,7 +387,7 @@
     margin-top: 4px;
     border-radius: 0 0 6px 6px;
     box-shadow: 0 2px 6px 0 rgb(0 0 0 / 12%);
-    background-color: #fff;
+    background-color: var(--surface);
   }
 }
 
@@ -413,7 +413,7 @@
     }
 
     > span {
-      color: #000;
+      color: var(--ink);
       font-size: 24px;
       font-weight: bold;
     }

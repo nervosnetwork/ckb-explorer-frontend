@@ -19,7 +19,6 @@ import { Column, Table } from './Table'
 import { RouteState } from '../../routes/state'
 import { assert } from '../../utils/error'
 // import { ReactComponent as SortIcon } from '../../assets/sort_icon.svg'
-import { TableTitleRowItem } from '../../components/Table/TableComp'
 import { Transaction } from '../../models/Transaction'
 import { CardCellFactory, CardListWithCellsList } from '../../components/CardList'
 
@@ -28,17 +27,12 @@ type TxStatus = 'confirmed' | 'pending'
 type ConfirmedSortByType = 'height' | 'capacity'
 type PendingSortByType = 'capacity' | 'time' | 'fee'
 
-interface SortItemCardData<T> extends CardCellFactory<T> {
-  sortRule?: ConfirmedSortByType | PendingSortByType
-}
-
 const TransactionCardGroup: FC<{
   transactions: Transaction[]
   type: TxStatus
-  sortButton: (sortRule?: ConfirmedSortByType | PendingSortByType) => ReactNode
-}> = ({ transactions, type, sortButton }) => {
+}> = ({ transactions, type }) => {
   const { t } = useTranslation()
-  const itemHash: SortItemCardData<Transaction> = {
+  const itemHash: CardCellFactory<Transaction> = {
     title: t('transaction.transaction_hash'),
     content: transaction => (
       <AddressText
@@ -53,19 +47,17 @@ const TransactionCardGroup: FC<{
       </AddressText>
     ),
   }
-  const itemCapacity: SortItemCardData<Transaction> = {
+  const itemCapacity: CardCellFactory<Transaction> = {
     title: t('transaction.capacity'),
-    sortRule: 'capacity',
     content: transaction => (
       <Capacity capacity={shannonToCkb(transaction.capacityInvolved)} layout="responsive" unit={null} />
     ),
   }
 
-  const confirmedItems: SortItemCardData<Transaction>[] = [
+  const confirmedItems: CardCellFactory<Transaction>[] = [
     itemHash,
     {
       title: t('transaction.height'),
-      sortRule: 'height',
       content: transaction => (
         <Link to={`/block/${transaction.blockNumber}`}>
           <span>{localeNumberString(transaction.blockNumber)}</span>
@@ -79,12 +71,11 @@ const TransactionCardGroup: FC<{
     },
   ]
 
-  const pendingItems: SortItemCardData<Transaction>[] = [
+  const pendingItems: CardCellFactory<Transaction>[] = [
     itemHash,
     itemCapacity,
     {
       title: t('transaction.time'),
-      sortRule: 'time',
       content: transaction => {
         assert(transaction.createTimestamp != null)
         return parseSimpleDate(transaction.createTimestamp)
@@ -92,7 +83,6 @@ const TransactionCardGroup: FC<{
     },
     {
       title: t('transaction.transaction_fee'),
-      sortRule: 'fee',
       content: transaction => <Capacity capacity={shannonToCkb(transaction.transactionFee)} layout="responsive" />,
     },
   ]
@@ -100,25 +90,13 @@ const TransactionCardGroup: FC<{
   const items = type === 'confirmed' ? confirmedItems : pendingItems
 
   return (
-    <>
-      <div className={styles.transactionCardHeader}>
-        {items
-          .filter(data => data.sortRule)
-          .map((data: SortItemCardData<Transaction>) => (
-            <TableTitleRowItem width="fit-content" key={typeof data.title === 'string' ? data.title : ''}>
-              {typeof data.title === 'function' ? null : <div>{data.title}</div>}
-              {sortButton(data.sortRule)}
-            </TableTitleRowItem>
-          ))}
-      </div>
-      <CardListWithCellsList
-        className={styles.transactionCardGroup}
-        dataSource={transactions}
-        getDataKey={transaction => transaction.transactionHash}
-        cells={items}
-        cardProps={{ className: styles.transactionCard }}
-      />
-    </>
+    <CardListWithCellsList
+      className={styles.transactionCardGroup}
+      dataSource={transactions}
+      getDataKey={transaction => transaction.transactionHash}
+      cells={items}
+      cardProps={{ className: styles.transactionCard }}
+    />
   )
 }
 
@@ -283,7 +261,7 @@ const TransactionsPanel: FC<{ type: TxStatus }> = ({ type }) => {
         return (
           <>
             {isMobile ? (
-              <TransactionCardGroup type={type} transactions={data.transactions} sortButton={sortButton} />
+              <TransactionCardGroup type={type} transactions={data.transactions} />
             ) : (
               <TransactionTable type={type} transactions={data.transactions} sortButton={sortButton} />
             )}
