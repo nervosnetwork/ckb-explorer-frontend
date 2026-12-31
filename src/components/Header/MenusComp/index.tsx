@@ -12,7 +12,7 @@ import { ReactComponent as ArrowIcon } from './arrow.svg'
 import { IS_MAINNET } from '../../../constants/common'
 import { useCKBNode } from '../../../hooks/useCKBNode'
 import { removeI18nPrefix, useCurrentLanguage } from '../../../utils/i18n'
-import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap } from './icons'
+import { NervosDao, RGBPP, Faucet, Home, Charts, Assets, FeeRate, Fiber, NodesMap, Quantum } from './icons'
 import NewBadge from './NewBadge'
 import Popover from '../../Popover'
 
@@ -150,6 +150,13 @@ const useMenuDataList = () => {
       name: t('navbar.nodes_map'),
       url: '/nodes-map',
       icon: <NodesMap />,
+    },
+    {
+      type: LinkType.Inner,
+      name: t('navbar.quantum'),
+      url: '/quantum',
+      icon: <Quantum />,
+      attrs: IS_MAINNET ? ['hidden'] : [],
     },
     ...(IS_MAINNET ? [] : [FiberMenuItem, FaucetMenuItem]),
   ]
