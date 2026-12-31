@@ -9,8 +9,8 @@
   width: 100%;
   max-height: 292px;
   overflow-y: auto;
-  background: white;
-  color: black;
+  background: var(--surface);
+  color: var(--ink);
   border-radius: 4px;
   box-shadow: 0 4px 4px 0 rgb(16 16 16 / 5%);
 }
@@ -29,7 +29,7 @@
   padding: 28px 0;
   text-align: center;
   font-size: 16px;
-  color: #333;
+  color: var(--ink);
 }
 
 .searchResult {
@@ -37,7 +37,7 @@
   width: 100%;
   padding: 4px 0;
   cursor: pointer;
-  border-bottom: solid 1px #e5e5e5;
+  border-bottom: solid 1px var(--line);
 
   &:last-child {
     border-bottom: none;
@@ -46,7 +46,7 @@
   &.highlightedWhenHover {
     &:hover,
     &:focus-within {
-      background: #f5f5f5;
+      background: var(--surface-muted);
     }
   }
 }
@@ -72,12 +72,12 @@
 
 .tokenSymbol {
   font-size: 16px;
-  color: #333;
+  color: var(--ink);
 }
 
 .secondaryText {
   font-size: 14px;
-  color: #666;
+  color: var(--ink-soft);
 }
 
 .subTitle {
@@ -88,12 +88,12 @@
 }
 
 .categoryTitle {
-  color: #666;
+  color: var(--ink-soft);
   font-size: 0.65rem;
   letter-spacing: 0.5px;
   font-weight: 700;
   padding: 12px 12px 6px;
-  background-color: #f5f5f5;
+  background-color: var(--surface-muted);
 }
 
 .categoryList {
@@ -118,7 +118,7 @@
 }
 
 .searchCategoryTag {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--line);
   border-radius: 24px;
   padding: 4px 12px;
   cursor: pointer;
@@ -131,7 +131,7 @@
 }
 
 .rgbPlus {
-  color: #333;
+  color: var(--ink);
   display: flex;
   padding: 4px;
   border-radius: 4px;

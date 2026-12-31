@@ -29,7 +29,7 @@ const fetchKnowledgeSize = async (nodeUrl: string, signal: AbortSignal) => {
     .match(/\w{16}/g)
     .map((i: string) => i.match(/\w{2}/g)?.reverse().join('') ?? '')
   const total = BigNumber(`0x${u}`).minus(EXCLUDE).div(CKB_DECIMAL).toNumber()
-  if (!Number.isFinite(total)) throw new Error('Invalid tip header')
+  if (!Number.isFinite(total) || total < 0) throw new Error('Invalid tip header')
   return total
 }
 

@@ -1,7 +1,7 @@
 @use '../../../styles/variables.module';
 
 .contentWrapper {
-  background-color: white;
+  background-color: var(--surface);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,7 +26,7 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  color: #333;
+  color: var(--ink);
   font-weight: 600;
   font-size: 16px;
   line-height: 20px;
@@ -38,7 +38,7 @@
 }
 
 .languageSelect {
-  color: #333;
+  color: var(--ink);
 }
 
 .closeBtn {
@@ -63,7 +63,7 @@
   align-items: center;
 
   label {
-    color: black;
+    color: var(--ink);
   }
 }
 
@@ -94,7 +94,7 @@
   margin-top: 32px;
   gap: 16px;
   width: 100%;
-  color: black;
+  color: var(--ink);
 
   label {
     display: block;
@@ -108,8 +108,8 @@
     padding: 12px;
     margin-bottom: 16px;
     border-radius: 4px;
-    border: 1px solid #e5e5e5;
-    background: white;
+    border: 1px solid var(--line);
+    background: var(--surface);
   }
 }
 
@@ -119,7 +119,7 @@
   user-select: none;
   font-size: 16px;
   padding: 8px 24px;
-  color: white;
+  color: var(--on-primary);
   border: none;
   border-radius: 4px;
 }
@@ -142,7 +142,7 @@
   padding: 8px;
   border-radius: 4px;
   transition: all 0.2s;
-  background-color: #fafafa;
+  background-color: var(--surface-muted);
 
   input[type='checkbox'] {
     cursor: pointer;
@@ -157,7 +157,7 @@
   .nodeAlias {
     font-size: 16px;
     font-weight: bold;
-    color: black;
+    color: var(--ink);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -174,7 +174,7 @@
   align-items: center;
   border: none;
   background: transparent;
-  color: black;
+  color: var(--ink);
 
   &:hover {
     color: var(--primary-color-hover);

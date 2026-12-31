@@ -178,7 +178,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
       <div className="grid grid-cols-4 gap-2 text-nowrap">
         <span>Epoch length</span>
         <span className="text-right">{localeNumberString(block.epochLength)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochLength), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"
@@ -193,7 +193,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
 
         <span>Epoch index</span>
         <span className="text-right">{localeNumberString(block.epochIndex)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochIndex), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"
@@ -208,7 +208,7 @@ export const BlockOverviewCard: FC<BlockOverviewCardProps> = ({ block }) => {
 
         <span>Block index</span>
         <span className="text-right">{numberToOrdinal(Number(block.epochIndex) + 1)}</span>
-        <span className="col-span-2 text-[#ccc] gap-1 flex items-center">
+        <span className="col-span-2 text-ink-muted gap-1 flex items-center">
           {toHexString(Number(block.epochIndex + 1), 4)}
           <ClipboardCopy
             className="cursor-pointer text-primary min-w-[14px]"

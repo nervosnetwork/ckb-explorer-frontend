@@ -15,15 +15,18 @@
     .filters {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 6px;
 
       button {
-        width: 20px;
-        height: 20px;
+        width: 38px;
+        height: 38px;
+        padding: 9px;
+        border-radius: 8px;
+        background: var(--surface);
         appearance: none;
         border: none;
         cursor: pointer;
-        color: #999;
+        color: var(--ink-muted);
 
         &:hover {
           color: var(--primary-color-hover);
@@ -68,7 +71,7 @@
   .cardsContainer {
     @media screen and (max-width: variables.$mobileBreakPoint) {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
       gap: 1rem;
       font-weight: 500;
     }
@@ -85,15 +88,15 @@
 
 .card {
   min-height: 86px;
-  background: #fff;
-  border-radius: 4px;
+  background: var(--surface);
+  border-radius: 8px;
 
   h5 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--primary-color);
-    color: #fff;
+    background: var(--brand-ink);
+    color: var(--surface);
     height: 1.875rem;
     padding: 8px;
     white-space: nowrap;
@@ -157,7 +160,7 @@
 
     .itemContent {
       flex: 0 0 auto;
-      min-width: 250px;
+      min-width: min(100%, 250px);
       padding: 8px;
       display: flex;
       line-height: 1;
@@ -206,22 +209,22 @@
 .tableContainer {
   table {
     width: 100%;
-    background: #fff;
-    border: 1px solid #e5e5e5;
+    background: var(--surface);
+    border: 1px solid var(--line);
 
     thead tr th {
-      background: #fff;
+      background: var(--surface);
       position: sticky;
       top: -1px;
     }
 
     th,
     td {
-      border: 1px solid #e5e5e5;
+      border: 1px solid var(--line);
       text-align: center;
       padding: 0 24px;
       font-size: 14px;
-      color: #333;
+      color: var(--ink);
     }
 
     th {

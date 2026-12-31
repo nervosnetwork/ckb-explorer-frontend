@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import Content from '../../components/Content'
 import { NodeAddressOverviewCard, NodeAddressTransactions } from './AddressComp'
 import { useDeprecatedAddr, useNewAddr } from '../../hooks'
-import { Card, HashCardHeader } from '../../components/Card'
+import { DetailHeader } from '../../components/DetailOverview'
 import { ReactComponent as ShareIcon } from './share.svg'
 import styles from './styles.module.scss'
 import { Link } from '../../components/Link'
@@ -23,33 +23,33 @@ export const NodeAddressPage = () => {
   return (
     <Content>
       <div className={classNames(styles.addressContentPanel, 'container')}>
-        <Card>
-          <HashCardHeader
-            title={t('address.address')}
-            hash={address}
-            customActions={[
-              <Qrcode text={address} />,
-              counterpartAddr ? (
-                <Tooltip
-                  trigger={
-                    <Link
-                      className={styles.openInNew}
-                      to={`/address/${counterpartAddr}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ShareIcon />
-                    </Link>
-                  }
-                  placement="top"
+        <DetailHeader
+          kind="address"
+          title={t('address.address')}
+          hash={address}
+          rightContent={<DASInfo address={address} />}
+        >
+          {' '}
+          <Qrcode text={address} size={18} />
+          {counterpartAddr ? (
+            <Tooltip
+              trigger={
+                <Link
+                  className={styles.openInNew}
+                  aria-label={t(`address.${newAddr === address ? 'visit-deprecated-address' : 'view-new-address'}`)}
+                  to={`/address/${counterpartAddr}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {t(`address.${newAddr === address ? 'visit-deprecated-address' : 'view-new-address'}`)}
-                </Tooltip>
-              ) : null,
-            ]}
-            rightContent={<DASInfo address={address} />}
-          />
-        </Card>
+                  <ShareIcon />
+                </Link>
+              }
+              placement="top"
+            >
+              {t(`address.${newAddr === address ? 'visit-deprecated-address' : 'view-new-address'}`)}
+            </Tooltip>
+          ) : null}
+        </DetailHeader>
 
         <NodeAddressOverviewCard address={address} />
 

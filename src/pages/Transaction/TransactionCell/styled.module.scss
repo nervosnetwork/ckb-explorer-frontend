@@ -12,7 +12,7 @@
   align-items: center;
   margin: 10px 0;
   font-size: 16px;
-  color: #000;
+  color: var(--ink);
   text-align: center;
 
   &.isCellbase {
@@ -66,7 +66,7 @@
 
 .transactionCellInfoPanel {
   :global(.transactionCellInfoContent) {
-    color: rgb(0 0 0 / 60%);
+    color: var(--ink-soft);
     cursor: pointer;
     width: 45px;
 
@@ -75,7 +75,7 @@
     }
 
     :global(.transactionCellInfoSeparate) {
-      background: rgb(0 0 0 / 60%);
+      background: var(--ink-soft);
       width: 45px;
       height: 1px;
       transform: scaleY(0.5);
@@ -102,7 +102,7 @@
 
   :global(.transactionCellIndex) {
     margin-right: 3px;
-    color: #666;
+    color: var(--ink-soft);
 
     > div {
       width: 70px;
@@ -116,7 +116,7 @@
 }
 
 .transactionCellHashPanel {
-  color: #000;
+  color: var(--ink);
   text-align: center;
   flex: 1;
   min-width: 0;
@@ -155,7 +155,7 @@
   }
 
   :global(.transactionCellAddressNoLink) {
-    color: #000;
+    color: var(--ink);
   }
 }
 
@@ -197,16 +197,16 @@
 .transactionCellCardSeparate {
   width: 100%;
   height: 1px;
-  background: #ccc;
+  background: var(--line);
   margin: 8px 0;
   transform: scaleY(0.5);
 }
 
 .transactionCellDetailModal {
-  background-color: #fff;
+  background-color: var(--surface);
   margin: 15% auto 0;
   padding: 20px 40px;
-  border: 1px solid #888;
+  border: 1px solid var(--ink-soft);
   width: 75%;
 
   @media (max-width: variables.$mobileBreakPoint) {
@@ -236,14 +236,14 @@
     flex: 1;
     min-width: 0;
     font-size: 16px;
-    color: #666;
+    color: var(--ink-soft);
     margin-top: 3px;
   }
 
   :global(.transactionCellCardValue) {
     display: flex;
     font-size: 16px;
-    color: #000;
+    color: var(--ink);
   }
 
   a {

@@ -1,37 +1,14 @@
-/* eslint-disable react/no-array-index-key */
-import { useState, FC } from 'react'
+import { FC } from 'react'
 import BigNumber from 'bignumber.js'
 import { useTranslation } from 'react-i18next'
-import { Link } from '../../../components/Link'
-import Capacity from '../../../components/Capacity'
-import SimpleButton from '../../../components/SimpleButton'
 import ComparedToMaxTooltip from '../../../components/Tooltip/ComparedToMaxTooltip'
 import { LayoutLiteProfessional } from '../../../constants/common'
 import { parseSimpleDate } from '../../../utils/date'
-import { localeNumberString } from '../../../utils/number'
-import { shannonToCkb, useFormatConfirmation } from '../../../utils/util'
-import { explorerService, useLatestBlockNumberState } from '../../../services/ExplorerService'
+import { explorerService } from '../../../services/ExplorerService'
 import { Transaction } from '../../../models/Transaction'
-import { Card, CardCellInfo, CardCellsLayout, HashCardHeader } from '../../../components/Card'
-import RawTransactionView from '../../../components/RawTransactionView'
-import { ReactComponent as DownloadIcon } from './download.svg'
 import { useSetToast } from '../../../components/Toast'
-import { useIsMobile } from '../../../hooks'
-import styles from './TransactionOverview.module.scss'
-import TransactionParameters from '../../../components/TransactionParameters'
-import Tooltip from '../../../components/Tooltip'
-import baseStyles from './styles.module.scss'
 
-const showTxStatus = (txStatus: string) => txStatus?.replace(/^\S/, s => s.toUpperCase()) ?? '-'
-const TransactionBlockHeight = ({ blockNumber, txStatus }: { blockNumber: number; txStatus: string }) => (
-  <div className={baseStyles.transactionBlockHeightPanel}>
-    {txStatus === 'committed' ? (
-      <Link to={`/block/${blockNumber}`}>{localeNumberString(blockNumber)}</Link>
-    ) : (
-      <span>{showTxStatus(txStatus)}</span>
-    )}
-  </div>
-)
+import { TransactionSummary } from './TransactionSummary'
 
 export const TransactionOverviewCard: FC<{
   txHash: string
@@ -39,8 +16,6 @@ export const TransactionOverviewCard: FC<{
   layout: LayoutLiteProfessional
   isRGB?: boolean
 }> = ({ txHash, transaction, layout, isRGB }) => {
-  const [detailTab, setDetailTab] = useState<'params' | 'raw' | null>(null)
-  const { data: tipBlockNumber } = useLatestBlockNumberState()
   const {
     blockNumber,
     blockTimestamp,
@@ -56,48 +31,7 @@ export const TransactionOverviewCard: FC<{
   } = transaction
 
   const { t } = useTranslation()
-  const isMobile = useIsMobile()
-  const formatConfirmation = useFormatConfirmation()
-  const confirmation = tipBlockNumber != null && blockNumber != null ? tipBlockNumber - Number(blockNumber) : undefined
   const isProfessional = layout === LayoutLiteProfessional.Professional
-
-  const blockHeightData: CardCellInfo = {
-    title: t('block.block_height'),
-    tooltip: t('glossary.block_height'),
-    // FIXME: the type conversion should be removed once the type declaration is fixed to number
-    content: <TransactionBlockHeight blockNumber={Number(blockNumber)} txStatus={txStatus} />,
-    className: styles.firstCardCell,
-  }
-  const timestampData: CardCellInfo = {
-    title: t('block.timestamp'),
-    tooltip: t('glossary.timestamp'),
-    content: parseSimpleDate(blockTimestamp),
-  }
-  const feeWithFeeRateData: CardCellInfo = {
-    title: `${t('transaction.transaction_fee')} | ${t('transaction.fee_rate')}`,
-    content: (
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-        <Capacity capacity={shannonToCkb(transactionFee)} />
-        <span
-          style={{
-            whiteSpace: 'pre',
-          }}
-        >{` | ${new BigNumber(transactionFee).multipliedBy(1000).dividedToIntegerBy(bytes).toFormat({
-          groupSeparator: ',',
-          groupSize: 3,
-        })} shannons/kB`}</span>
-      </div>
-    ),
-  }
-  const txFeeData: CardCellInfo = {
-    title: t('transaction.transaction_fee'),
-    content: <Capacity capacity={shannonToCkb(transactionFee)} />,
-  }
-  const txStatusData: CardCellInfo = {
-    title: t('transaction.status'),
-    tooltip: t('glossary.transaction_status'),
-    content: confirmation != null && confirmation >= 0 ? formatConfirmation(confirmation) : '—',
-  }
 
   const liteTxSizeDataContent = bytes ? (
     <div
@@ -121,12 +55,8 @@ export const TransactionOverviewCard: FC<{
       </ComparedToMaxTooltip>
     </div>
   ) : (
-    ''
+    '—'
   )
-  const liteTxSizeData: CardCellInfo = {
-    title: t('transaction.size'),
-    content: liteTxSizeDataContent,
-  }
   const liteTxCyclesDataContent = cycles ? (
     <div
       style={{
@@ -144,77 +74,8 @@ export const TransactionOverviewCard: FC<{
       />
     </div>
   ) : (
-    '-'
+    '—'
   )
-  const liteTxCyclesData: CardCellInfo = {
-    title: t('transaction.cycles'),
-    content: liteTxCyclesDataContent,
-  }
-  const overviewItems: CardCellInfo<'left' | 'right'>[] = []
-  switch (txStatus) {
-    case 'committed': {
-      overviewItems.push(blockHeightData, timestampData)
-      if (isProfessional) {
-        overviewItems.push(bytes ? feeWithFeeRateData : txFeeData)
-      }
-      overviewItems.push(txStatusData)
-      break
-    }
-    case 'rejected': {
-      overviewItems.push(
-        blockHeightData,
-        {
-          ...timestampData,
-          content: 'Rejected',
-        },
-        {
-          ...txStatusData,
-          content: t('transaction.status_label.rejected.label'),
-          contentTooltip: detailedMessage,
-        },
-      )
-      break
-    }
-    case 'pending': {
-      // pending
-      overviewItems.push(
-        {
-          ...blockHeightData,
-          content: '···',
-        },
-        {
-          ...timestampData,
-          content: '···',
-        },
-        {
-          ...txStatusData,
-          content: t('transaction.status_label.pending.label'),
-          contentTooltip: t('transaction.status_label.pending.tooltip'),
-        },
-      )
-      break
-    }
-    default: {
-      // unknown
-      overviewItems.push({
-        ...txStatusData,
-        content: t('transaction.status_label.untracked.label'),
-        contentTooltip: t('transaction.status_label.untracked.tooltip'),
-      })
-    }
-  }
-
-  if (isProfessional) {
-    overviewItems.push(liteTxSizeData, liteTxCyclesData)
-  }
-
-  if (transaction.rgbTransferStep) {
-    overviewItems.push({
-      title: 'RGB++',
-      content: t(`rgbpp.transaction.step.${transaction.rgbTransferStep}`),
-    })
-  }
-
   const setToast = useSetToast()
 
   const handleExportTxClick = async () => {
@@ -231,61 +92,31 @@ export const TransactionOverviewCard: FC<{
     document.body.append(link)
     link.click()
     link.remove()
+    URL.revokeObjectURL(link.href)
   }
 
   return (
-    <Card className={styles.transactionOverviewCard}>
-      <HashCardHeader
-        title={t('transaction.transaction')}
-        hash={txHash}
-        customActions={[
-          <Tooltip
-            trigger={
-              <SimpleButton className={styles.exportTxAction} onClick={handleExportTxClick}>
-                <DownloadIcon />
-              </SimpleButton>
-            }
-            placement="top"
-          >
-            {t(`transaction.export-transaction`)}
-          </Tooltip>,
-        ]}
-        rightContent={
-          isRGB ? (
-            <div className={styles.rgbPlus}>
-              <span>RGB++</span>
-            </div>
-          ) : null
-        }
-      />
-
-      {(txStatus !== 'committed' || Number(blockTimestamp) > 0) && (
-        <div className={baseStyles.transactionOverviewPanel}>
-          <CardCellsLayout type="left-right" cells={overviewItems} borderTop={!isMobile} />
-          {isProfessional && (
-            <div>
-              <div className={styles.toggles}>
-                <SimpleButton
-                  className={styles.paramsToggle}
-                  onClick={() => setDetailTab(p => (p === 'params' ? null : 'params'))}
-                >
-                  <div>{t('transaction.transaction_parameters')}</div>
-                  <div className={styles.expandArrow} data-expanded={detailTab === 'params'} />
-                </SimpleButton>
-                <SimpleButton
-                  className={styles.paramsToggle}
-                  onClick={() => setDetailTab(p => (p === 'raw' ? null : 'raw'))}
-                >
-                  <div>{t('transaction.raw_transaction')}</div>
-                  <div className={styles.expandArrow} data-expanded={detailTab === 'raw'} />
-                </SimpleButton>
-              </div>
-              {detailTab === 'params' ? <TransactionParameters hash={txHash} /> : null}
-              {detailTab === 'raw' ? <RawTransactionView hash={txHash} /> : null}
-            </div>
-          )}
-        </div>
-      )}
-    </Card>
+    <TransactionSummary
+      hash={txHash}
+      status={txStatus}
+      reason={detailedMessage}
+      blockNumber={blockNumber != null ? Number(blockNumber) : undefined}
+      timestamp={Number(blockTimestamp) > 0 ? parseSimpleDate(blockTimestamp) : '—'}
+      fee={transactionFee}
+      feeRate={
+        bytes
+          ? new BigNumber(transactionFee)
+              .multipliedBy(1000)
+              .dividedToIntegerBy(bytes)
+              .toFormat({ groupSeparator: ',', groupSize: 3 })
+          : undefined
+      }
+      size={liteTxSizeDataContent}
+      cycles={liteTxCyclesDataContent}
+      professional={isProfessional}
+      rgb={isRGB}
+      rgbStep={transaction.rgbTransferStep ?? undefined}
+      onExport={handleExportTxClick}
+    />
   )
 }

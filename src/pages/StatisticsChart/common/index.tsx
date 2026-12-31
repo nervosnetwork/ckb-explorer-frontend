@@ -30,6 +30,7 @@ import { useIsMobile, useWindowResize } from '../../../hooks'
 import { isDeepEqual } from '../../../utils/util'
 import { HelpTip } from '../../../components/HelpTip'
 import { ChartColor, ChartColorConfig } from '../../../constants/common'
+import { useIsDark } from '../../../theme'
 import styles from './index.module.scss'
 
 echarts.use([
@@ -49,6 +50,25 @@ echarts.use([
   PieChart,
   ScatterChart,
 ])
+
+// These colors are also used for axis labels and tooltip keys. Keep their series order.
+const darkSeries = (colors: string[]) =>
+  colors.map(color => {
+    if (color === ChartColor.colors[0]) return '#b29bff'
+    if (color === ChartColor.colors[2]) return '#9bb2c0'
+    return color
+  })
+
+const darkChartColor: ChartColorConfig = {
+  ...ChartColor,
+  colors: darkSeries(ChartColor.colors),
+  moreColors: darkSeries(ChartColor.moreColors),
+  cellCount: darkSeries(ChartColor.cellCount),
+  totalSupplyColors: darkSeries(ChartColor.totalSupplyColors),
+  daoColors: darkSeries(ChartColor.daoColors),
+  secondaryIssuanceColors: darkSeries(ChartColor.secondaryIssuanceColors),
+  liquidityColors: darkSeries(ChartColor.liquidityColors),
+}
 
 const LoadingComp = ({ isThumbnail }: { isThumbnail?: boolean }) => (isThumbnail ? <SmallLoading /> : <Loading show />)
 
@@ -89,6 +109,7 @@ const ReactChartCore = ({
   style?: CSSProperties
   className?: string
 }) => {
+  const isDark = useIsDark()
   const chartRef = useRef<HTMLDivElement>(null)
   const chartInstanceRef = useRef<echarts.ECharts | null>(null)
   const appliedOption = useRef<EChartsOption>()
@@ -96,10 +117,12 @@ const ReactChartCore = ({
   useEffect(() => {
     if (!chartRef.current) return undefined
 
-    const chart = chartInstanceRef.current ?? echarts.init(chartRef.current)
+    const chart = chartInstanceRef.current ?? echarts.init(chartRef.current, isDark ? 'dark' : undefined)
     try {
       if (!chartInstanceRef.current || !isDeepEqual(appliedOption.current, option, ['formatter'])) {
-        chart.setOption(option, { notMerge, lazyUpdate })
+        // Use the card surface underneath the canvas instead of the built-in dark theme's background.
+        const displayOption = isDark ? { backgroundColor: 'transparent', ...option } : option
+        chart.setOption(displayOption, { notMerge, lazyUpdate })
         appliedOption.current = option
       }
       chartInstanceRef.current = chart
@@ -116,14 +139,15 @@ const ReactChartCore = ({
       appliedOption.current = undefined
     }
     return undefined
-  }, [onClick, lazyUpdate, notMerge, option])
+  }, [isDark, onClick, lazyUpdate, notMerge, option])
 
   useEffect(
     () => () => {
       chartInstanceRef.current?.dispose()
       chartInstanceRef.current = null
+      appliedOption.current = undefined
     },
-    [],
+    [isDark],
   )
 
   const resize = useCallback(() => chartInstanceRef.current?.resize(), [])
@@ -243,14 +267,16 @@ export function SmartChartPage<T>({
     }
   }, [onFetched, query.data])
 
-  const option = getEChartOption(dataList, ChartColor, isMobile, isThumbnail)
+  const isDark = useIsDark()
+  const option = getEChartOption(dataList, isDark ? darkChartColor : ChartColor, isMobile, isThumbnail)
   const finalOption = {
     ...option,
     tooltip: isThumbnail
       ? option.tooltip
       : {
-          backgroundColor: 'rgba(50, 50, 50, 0.7)',
-          borderWidth: 0,
+          backgroundColor: isDark ? 'rgba(16, 32, 38, 0.97)' : 'rgba(50, 50, 50, 0.7)',
+          borderWidth: isDark ? 1 : 0,
+          borderColor: isDark ? '#38515b' : undefined,
           textStyle: {
             color: '#fff',
           },

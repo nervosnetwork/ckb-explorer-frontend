@@ -1,5 +1,5 @@
-import { useState, memo } from 'react'
-import classNames from 'classnames'
+import { memo } from 'react'
+import { useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { ChainName, MAINNET_URL, ONE_DAY_MILLISECOND, TESTNET_URL } from '../../../constants/common'
 import { explorerService } from '../../../services/ExplorerService'
@@ -7,13 +7,7 @@ import { cacheService } from '../../../services/CacheService'
 import { useChainName } from '../../../hooks/useCKBNode'
 import Popover from '../../Popover'
 import { ReactComponent as ArrowIcon } from '../MenusComp/arrow.svg'
-
-const handleVersion = (nodeVersion: string) => {
-  if (nodeVersion && nodeVersion.indexOf('(') !== -1) {
-    return `v${nodeVersion.slice(0, nodeVersion.indexOf('('))}`
-  }
-  return nodeVersion
-}
+import styles from './index.module.scss'
 
 export default memo(() => {
   const query = useQuery(
@@ -24,43 +18,32 @@ export default memo(() => {
       return version
     },
     {
-      keepPreviousData: true,
+      staleTime: ONE_DAY_MILLISECOND,
       initialData: () => cacheService.get<string>('node_version'),
     },
   )
-  const nodeVersion = query.data ?? ''
-  const [open, setOpen] = useState(false)
-
+  const { locale } = useParams<{ locale?: string }>()
+  const root = locale ? `/${locale}/` : '/'
   const chainName = useChainName()
+  const version = query.data?.split('(')[0].trim().replace(/^v/i, '')
 
   return (
     <Popover
-      onOpenChange={setOpen}
-      open={open}
+      forceClick
       showArrow={false}
-      contentStyle={{
-        padding: 4,
-        minWidth: 'var(--radix-popper-anchor-width)',
-        width: 'fit-content',
-      }}
+      contentClassName={styles.networkMenu}
       trigger={
-        <div className="flex flex-col md:mx-0 md:mt-0 md:mr-[50px] mx-[56px] mt-[22px]">
-          <div className="flex items-center justify-between text-primary uppercase">
-            <span className="leading-[1]">{chainName}</span>
-            <ArrowIcon className={classNames('h-[10px] ml-1 rotate-180')} />
-          </div>
-          <div className="text-[8px] text-primary">{handleVersion(nodeVersion)}</div>
-        </div>
+        <button type="button" className={styles.networkButton}>
+          <span className={styles.name}>
+            {chainName}
+            <ArrowIcon aria-hidden="true" />
+          </span>
+          <span className={styles.version}>{version && `v${version}`}</span>
+        </button>
       }
     >
-      <div className="flex flex-col gap-1 capitalize">
-        <a className="py-1 px-2 hover:bg-[#f4f4f5]! rounded-sm" href={MAINNET_URL}>
-          {`${ChainName.Mainnet} Mainnet`}
-        </a>
-        <a className="py-1 px-2 hover:bg-[#f4f4f5]! rounded-sm" href={TESTNET_URL}>
-          {`${ChainName.Testnet} Testnet`}
-        </a>
-      </div>
+      <a href={MAINNET_URL + root}>{`${ChainName.Mainnet} Mainnet`}</a>
+      <a href={TESTNET_URL + root}>{`${ChainName.Testnet} Testnet`}</a>
     </Popover>
   )
 })

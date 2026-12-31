@@ -13,11 +13,12 @@ import SearchInput from './SearchInput'
 import { isMac } from '../../utils/util'
 
 const Search: FC<{
+  hero?: boolean
   content?: string
   hasButton?: boolean
   onEditEnd?: () => void
   onClear?: () => void
-}> = memo(({ content, hasButton, onEditEnd, onClear }) => {
+}> = memo(({ hero, content, hasButton, onEditEnd, onClear }) => {
   const { keyword, searchValue, clear, handleSearch, isFetching, aggregateSearchResults, inputProps } = useSearch({
     content,
     onEditEnd,
@@ -27,29 +28,27 @@ const Search: FC<{
   const isMobile = useIsMobile()
 
   return (
-    <div
-      className={styles.searchPanel}
-      style={{
-        height: hasButton ? '40px' : '32px',
-        paddingRight: hasButton ? '0' : '8px',
-      }}
-    >
+    <div className={classNames(styles.searchPanel, { [styles.withButton]: hasButton, [styles.hero]: hero })}>
       {isFetching ? (
         <SpinnerIcon className={classNames(styles.preIcon, styles.spinner)} />
       ) : (
         <SearchIcon className={styles.preIcon} />
       )}
 
-      <SearchInput {...inputProps} autoFocus={!isMobile} value={keyword} placeholder={t('navbar.search_placeholder')} />
+      <SearchInput
+        {...inputProps}
+        autoFocus={!isMobile && !hero}
+        value={keyword}
+        aria-label={t('navbar.search_placeholder')}
+        placeholder={hero ? t(isMobile ? 'home.search_short' : 'home.search_hint') : t('navbar.search_placeholder')}
+      />
 
       {searchValue && (
         <SimpleButton className={styles.clear} title="clear" onClick={clear}>
           <ClearIcon />
         </SimpleButton>
       )}
-      <div className="text-xs text-gray-500 border border-gray-200 rounded-md px-1 py-0.5 ml-1">
-        {isMac() ? '⌘+K' : 'Ctrl+K'}
-      </div>
+      <kbd className={styles.shortcut}>{isMac() ? '⌘+K' : 'Ctrl+K'}</kbd>
       {hasButton && (
         <button type="button" className={styles.searchButton} onClick={handleSearch}>
           {t('search.search')}

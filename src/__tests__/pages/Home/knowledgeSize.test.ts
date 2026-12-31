@@ -40,3 +40,8 @@ it('stops trying nodes when the banner unmounts', async () => {
   await expect(result).rejects.toThrow('cancelled')
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
+
+it('rejects an invalid header that would give a negative knowledge size', async () => {
+  fetchMock.mockResolvedValue({ ok: true, json: async () => ({ result: { dao: `0x${'0'.repeat(64)}` } }) })
+  await expect(getKnowledgeSize(nodes)).rejects.toThrow('Invalid tip header')
+})

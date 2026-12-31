@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import * as echarts from 'echarts/core'
 import '../../utils/i18n'
+import { ThemeContext } from '../../theme'
 import { explorerService } from '../../services/ExplorerService'
 import StatisticsChart from '../../pages/StatisticsChart'
 import { ReactChartCore, SmartChartPage } from '../../pages/StatisticsChart/common'
@@ -77,6 +78,32 @@ it('replaces click handlers and releases the chart and resize listener on unmoun
   expect(chart.dispose).toHaveBeenCalledTimes(1)
   fireEvent.resize(window)
   expect(chart.resize).toHaveBeenCalledTimes(1)
+})
+
+it('reapplies unchanged options and listeners to a new canvas only when the theme changes', () => {
+  const light = mockChart()
+  const dark = mockChart()
+  const onClick = jest.fn()
+  const option = { dataset: { source: [[1, 2]] } }
+  const chart = (dark: boolean) => (
+    <ThemeContext.Provider value={{ preference: 'system', dark, changeTheme: jest.fn() }}>
+      <ReactChartCore option={option} onClick={onClick} />
+    </ThemeContext.Provider>
+  )
+  const { rerender, unmount } = render(chart(false))
+  expect(light.setOption).toHaveBeenCalledWith(option, expect.anything())
+
+  rerender(chart(true))
+  expect(light.off).toHaveBeenCalledWith('click', onClick)
+  expect(light.dispose).toHaveBeenCalledTimes(1)
+  expect(echarts.init).toHaveBeenLastCalledWith(expect.any(HTMLElement), 'dark')
+  expect(dark.setOption).toHaveBeenCalledWith({ ...option, backgroundColor: 'transparent' }, expect.anything())
+  expect(dark.on).toHaveBeenCalledWith('click', onClick)
+  fireEvent.resize(window)
+  expect(light.resize).not.toHaveBeenCalled()
+  expect(dark.resize).toHaveBeenCalledTimes(1)
+  unmount()
+  expect(dark.dispose).toHaveBeenCalledTimes(1)
 })
 
 it('loads only nearby thumbnails and recreates their charts from cached data when scrolling back', async () => {

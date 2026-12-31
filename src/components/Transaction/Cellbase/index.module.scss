@@ -24,7 +24,7 @@
   }
 
   :global(.cellbaseContent) {
-    color: #000;
+    color: var(--ink);
   }
 
   a {

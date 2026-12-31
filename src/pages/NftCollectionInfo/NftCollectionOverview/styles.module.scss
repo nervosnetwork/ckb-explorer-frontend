@@ -2,10 +2,10 @@
 
 .container {
   margin: 40px 120px 24px;
-  background-color: #fff;
+  background-color: var(--surface);
   margin-bottom: 18px;
   padding: 20px 40px;
-  box-shadow: #dfdfdf 2px 2px 6px 0;
+  box-shadow: var(--shadow-edge) 2px 2px 6px 0;
   border-radius: 6px;
 
   .header {
